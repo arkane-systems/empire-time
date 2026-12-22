@@ -2,16 +2,7 @@ import type { ImperialDate, ImperialDateInput } from "./calendar.ts";
 import type { ImperialTime } from "./clock.ts";
 import { MOMENTS_PER_PULSE } from "./constants.ts";
 import { requireInteger, requireSafeInteger } from "./integers.ts";
-import {
-  HOURS,
-  type HourName,
-  INTERCALARIES,
-  type Intercalary,
-  MONTHS,
-  WATCHES,
-  type WatchName,
-  type Weekday,
-} from "./names.ts";
+import { HOURS, type HourOrWatch, INTERCALARIES, type Intercalary, MONTHS, WATCHES, type Weekday } from "./names.ts";
 
 /** Which symbols to write. The two choices are independent, and parsers accept them all whatever is chosen. */
 export interface SymbolOptions {
@@ -43,7 +34,7 @@ const LETTER_DIGITS = "0123456789AB";
 const TURNED_DIGITS = "0123456789↊↋";
 const PULSES_PER_GROUP = 1728;
 
-const SEGMENTS = [...HOURS, ...WATCHES];
+const DIVISIONS = [...HOURS, ...WATCHES];
 
 function arrowOf(rising: boolean, options: SymbolOptions): string {
   if (options.arrows === "ascii") {
@@ -82,7 +73,7 @@ export function formatLong(fields: ImperialDate & ImperialTime, options: LongFor
 
 /** Write the compact form, such as `8161:164:SHT→34:55.4`. */
 export function formatCompact(fields: ImperialDate & ImperialTime, options: SymbolOptions): string {
-  const token = SEGMENTS.find(({ name }) => name === fields.name)?.token;
+  const token = DIVISIONS.find(({ name }) => name === fields.name)?.token;
   const arrow = arrowOf(fields.rising, options);
   const moment = momentDigit(fields.moment, options);
   return `${fields.year}:${pad(fields.dayOfYear, 3)}:${token}${arrow}${pad(fields.minute, 2)}:${pad(fields.pulse, 2)}.${moment}`;
@@ -131,14 +122,14 @@ function momentOf(digit: string): number {
 /** Read the compact form into fields, whose ranges are not yet checked. */
 export function parseCompact(text: string): ImperialDateInput & ImperialTime {
   const [, year, dayOfYear, token, arrow, minute, pulse, moment = ""] = match(COMPACT, text, text, "compact");
-  const segment = SEGMENTS.find((candidate) => candidate.token === token);
-  if (segment === undefined) {
+  const division = DIVISIONS.find((candidate) => candidate.token === token);
+  if (division === undefined) {
     throw new RangeError(`There is no hour or watch with the token ${token}.`);
   }
   return {
     year: Number(year),
     dayOfYear: Number(dayOfYear),
-    name: segment.name,
+    name: division.name,
     rising: isRising(arrow),
     minute: Number(minute),
     pulse: Number(pulse),
@@ -162,7 +153,7 @@ export function parseLong(text: string): ImperialDateInput & ImperialTime & { re
     ...parseLongDate(dateText, text),
     // Checked against the date, with the rest, when the instant is made.
     ...(weekday === undefined ? {} : { weekday: weekday as Weekday }),
-    name: name as HourName | WatchName,
+    name: name as HourOrWatch,
     rising: isRising(arrow),
     minute: Number(minute),
     pulse: Number(pulse),

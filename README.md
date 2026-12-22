@@ -17,6 +17,7 @@ are written; nothing is published yet. See [the plan](docs/plan.md).
 | [`spec/empire-time-spec.md`](spec/empire-time-spec.md) | How the time system works. The authority for everything here |
 | [`spec/test-vectors.json`](spec/test-vectors.json) | Results that every library must reproduce |
 | [`libs/typescript`](libs/typescript/README.md) | The TypeScript library |
+| [`docs/api.md`](docs/api.md) | The libraries side by side |
 | [`docs/plan.md`](docs/plan.md) | The order of work, and the questions still open |
 
 ## Licence

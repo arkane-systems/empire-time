@@ -14,6 +14,7 @@ result both matter.
 | `spec/empire-time-spec.md` | **The authority.** Read the sections you need before writing code |
 | `spec/test-vectors.json` | Results every library must reproduce. Generated; never edit it by hand |
 | `spec/generate_vectors.py` | Generates the vectors. Not normative, and not a source to port from |
+| `docs/api.md` | What each library offers, and its name in each language. Follow it, and change all three together |
 | `docs/plan.md` | Phases, steps, open questions. Says what is being worked on |
 | `tools/` | Checks shared by the whole repository (Python, standard library only) |
 | `libs/typescript` | The TypeScript library, an npm workspace of the root `package.json` |

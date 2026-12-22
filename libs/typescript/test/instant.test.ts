@@ -48,16 +48,17 @@ describe("range", () => {
   });
 
   it("has fields and a way back at its very ends", () => {
-    for (const moments of [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]) {
-      const instant = ImperialInstant.fromMoments(moments);
+    assert.equal(ImperialInstant.MIN.moments, Number.MIN_SAFE_INTEGER);
+    assert.equal(ImperialInstant.MAX.moments, Number.MAX_SAFE_INTEGER);
+    for (const instant of [ImperialInstant.MIN, ImperialInstant.MAX]) {
       assert.ok(ImperialInstant.fromFields(instant.toFields()).equals(instant));
       assert.throws(() => instant.toUnixMilliseconds(), RangeError);
     }
   });
 
   it("fails rather than going past them", () => {
-    const last = ImperialInstant.fromMoments(Number.MAX_SAFE_INTEGER);
-    const first = ImperialInstant.fromMoments(Number.MIN_SAFE_INTEGER);
+    const last = ImperialInstant.MAX;
+    const first = ImperialInstant.MIN;
     assert.throws(() => last.addMoments(1), RangeError);
     assert.throws(() => first.addCycles(-1), RangeError);
     assert.throws(() => last.momentsSince(first), RangeError);

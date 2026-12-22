@@ -37,6 +37,11 @@ const MAX_DATE_MILLISECONDS = 8.64e15;
  * Instants can be compared with `<` and `>`. Use `equals` to test for the same instant, since `===` compares objects.
  */
 export class ImperialInstant {
+  /** The earliest instant, about 18 million years before the epoch. */
+  static readonly MIN = new ImperialInstant(Number.MIN_SAFE_INTEGER);
+  /** The latest instant, about 18 million years after the epoch. */
+  static readonly MAX = new ImperialInstant(Number.MAX_SAFE_INTEGER);
+
   /** Whole moments since the Harmonious Epoch; negative before it. */
   readonly moments: number;
 
