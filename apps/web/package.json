@@ -1,0 +1,19 @@
+{
+  "name": "@arkane-systems/empire-time-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A web page that shows the time in the Empire of the Star.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node build.mjs",
+    "test": "tsc --noEmit && node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@arkane-systems/empire-time": "0.1.0"
+  },
+  "devDependencies": {
+    "@fontsource/federo": "^5.3.1",
+    "@fontsource/josefin-sans": "^5.3.1"
+  }
+}

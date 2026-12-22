@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "libs/typescript"
+    "libs/typescript",
+    "apps/web"
   ],
   "engines": {
     "node": ">=24"

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The time in the Empire of the Star</title>
+<meta name="description" content="A working clock and calendar for the Empire of the Star, in Alistair Young's Associated Worlds.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d2f33">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports": {"@arkane-systems/empire-time": "./empire-time/index.js"}}</script>
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<main>
+  <section class="clock">
+    <div class="reading">
+      <h1>The time in the Empire of the Star</h1>
+      <p class="time" id="time">&nbsp;</p>
+      <p class="date" id="date">&nbsp;</p>
+      <p class="season" id="season">&nbsp;</p>
+      <dl>
+        <div><dt>On Underside</dt><dd id="underside"></dd></div>
+        <div><dt>In weavetime</dt><dd id="weavetime"></dd></div>
+        <div><dt>In short</dt><dd id="compact"></dd></div>
+        <div><dt>Where you are</dt><dd id="local"></dd></div>
+      </dl>
+      <div class="moon">
+        <svg viewBox="-46 -46 92 92" aria-hidden="true"><circle r="43" fill="#c1913c"/><circle r="40" fill="#1a2858"/><path id="moon-lit" fill="#eef2f6"/></svg>
+        <p><b>Seléne</b> <span id="moon"></span></p>
+      </div>
+      <noscript><p>The clock is worked out in your browser, and needs JavaScript to run.</p></noscript>
+    </div>
+  </section>
+
+  <section class="arrows" aria-labelledby="arrows-title">
+    <div>
+      <h2 id="arrows-title">An hour has its name in the middle</h2>
+      <p>Imperial minutes count up to the name of the hour, then back down away from it. The arrow points towards the name, or away from it.</p>
+      <ul>
+        <li><b><span class="arrow">←</span> Rising.</b> The hour is still to come. <i>Courtly←12</i> is 12 minutes after the hour began.</li>
+        <li><b><span class="arrow">→</span> Falling.</b> The hour has passed. <i>Courtly→12</i> is 12 minutes before it ends.</li>
+      </ul>
+      <p>Minutes fall, but pulses always count up. A minute has 72 pulses, each about three quarters of a second.</p>
+    </div>
+    <svg viewBox="-20 0 680 216" role="img" aria-label="A hill. Minutes rise from 0 at its left foot to the name of the hour at the top, then fall to 0 at its right foot.">
+      <path d="M0 170L320 50V170Z" fill="#2f7350"/><path d="M640 170L320 50V170Z" fill="#93431f"/>
+      <path d="M0 170L320 50L640 170" fill="none" stroke="#e9c56c" stroke-width="5" stroke-linejoin="round"/>
+      <g fill="#fdf3d8" text-anchor="middle"><text id="strip-name" x="320" y="30" font-size="32"></text><text x="0" y="205" font-size="26">0</text><text id="strip-peak" x="320" y="205" font-size="26"></text><text x="640" y="205" font-size="26">0</text><text x="225" y="152" font-size="28">← rising</text><text x="415" y="152" font-size="28">falling →</text></g>
+      <circle id="strip-now" r="13" fill="#ffd257" stroke="#33230b" stroke-width="4"/>
+    </svg>
+  </section>
+
+  <section class="facts" aria-label="About the day and the year">
+    <div><h3>A cycle is 26 of our hours</h3><p>Twelve hours of daylight, then six watches of the night. The date changes at dawn, not at midnight, so Imperial dawn comes two hours later by your clock each day.</p></div>
+    <div><h3>A year is 333 cycles</h3><p>Twelve months of 27, with nine days outside the months at the turn of the year and at midsummer. Leap years add Calibration Day, which has no weekday either.</p></div>
+    <div><h3>Underside is the other face of the world</h3><p>Its day is Upperside’s night. The date is the same, and the names are exchanged: when it is Mistful above, it is Wineglass below.</p></div>
+  </section>
+
+  <section class="libraries" aria-labelledby="libraries-title">
+    <h2 id="libraries-title">Keep this time in your own programs</h2>
+    <p>The calendar and clock are free libraries in three languages, which agree to the moment.</p>
+    <ul>
+      <li><a href="https://github.com/arkane-systems/empire-time/tree/master/libs/typescript">TypeScript and JavaScript</a></li>
+      <li><a href="https://github.com/arkane-systems/empire-time/tree/master/libs/dotnet">C# and .NET</a></li>
+      <li><a href="https://github.com/arkane-systems/empire-time/tree/master/libs/python">Python</a></li>
+    </ul>
+    <p><a href="https://github.com/arkane-systems/empire-time/blob/master/spec/empire-time-spec.md">How the time system works</a>, in full.</p>
+  </section>
+</main>
+<footer><p>The Empire of the Star belongs to the Associated Worlds, a setting by Alistair Young.</p></footer>
+</body>
+</html>
