@@ -3,6 +3,7 @@
 import { HOURS, MONTHS, WATCHES, WEEKDAYS } from "@arkane-systems/empire-time";
 import { moonPath } from "../moon.ts";
 import type { ClockState } from "../state.ts";
+import { describe, YEAR } from "../year.ts";
 import type { Face, MoveFace } from "./face.ts";
 import {
   arcText,
@@ -39,6 +40,7 @@ const INK = "#33230b";
 const LINE = "#4a3210";
 const LIT = "#ff5a3c";
 const FLEURON = "❦";
+const CALIBRATION_DAY = "Calibration Day";
 /** Enamels for the seasons, in the library's order: Stone, Air, Water, Fire, Wood and Metal. */
 const ENAMELS = ["#4f5b6b", "#4d7f92", "#1f6f7a", "#a63f26", "#56662a", "#7a5a29"] as const;
 const enamel = (season: number): string => ENAMELS[season] ?? ENAMELS[0];
@@ -226,6 +228,24 @@ const bezel = (): string => {
   ].join("");
 };
 
+/** Clear shapes over the bezel, larger than what they cover, that say what each month and jewel is. */
+const tips = (): string => {
+  const area = (outline: string, words: string, more = ""): string =>
+    `<path d="${outline}" data-tip="${words}" fill="transparent" ${more}/>`;
+  const months = YEAR.filter(({ meaning }) => meaning !== null).map((month, i) => {
+    const start = MONTH_STARTS[i] ?? 0;
+    return area(sector(478, 430, start, start + 27), describe(month));
+  });
+  const outside = YEAR.filter(({ meaning }) => meaning === null);
+  const everyYear = outside.filter(({ name }) => name !== CALIBRATION_DAY);
+  const days = everyYear.map((day, i) => {
+    const angle = JEWELS[i] ?? 0;
+    return area(sector(478, 430, angle - 2, angle + 2), describe(day));
+  });
+  const calibration = sector(500, 474, CALIBRATION_JEWEL - 2.5, CALIBRATION_JEWEL + 2.5);
+  return [...months, ...days, area(calibration, CALIBRATION_DAY, 'data-part="calibration-tip"')].join("");
+};
+
 /** The two rings, engraved for reading at the crown or, turned over, at the foot. */
 const engraving = (flip: boolean): string => {
   const side = flip ? "below" : "above";
@@ -379,6 +399,7 @@ const draw = (svg: SVGSVGElement): MoveFace => {
     glass(),
     carriage(),
     hands(),
+    tips(),
   ].join("");
 
   const part = parts(svg);
@@ -411,6 +432,7 @@ const draw = (svg: SVGSVGElement): MoveFace => {
       fill(`jewel${i}`, i === places.jewel ? LIT : "url(#wg-pearl)");
     });
     show("calibration", places.calibration !== "absent");
+    show("calibration-tip", places.calibration !== "absent");
     fill("calibration", places.calibration === "lit" ? LIT : "#f7e2a0");
     setAttribute(part("moon"), "d", moonPath(moon.phase, 14));
 

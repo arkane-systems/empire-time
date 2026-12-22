@@ -196,6 +196,40 @@ a:hover {
 .face-key dd {
   margin: 4px 0 0;
 }
+.face-key h3 {
+  margin-top: 40px;
+}
+#year {
+  columns: 250px;
+  column-gap: 48px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#year li {
+  padding: 5px 0 5px 20px;
+  break-inside: avoid;
+}
+#year .month {
+  border-left: 5px solid #c1913c;
+}
+#year .outside {
+  border-left: 5px dotted #e8dcc0;
+}
+[data-tip] {
+  cursor: help;
+}
+#tip {
+  position: fixed;
+  z-index: 1;
+  max-width: calc(100vw - 16px);
+  padding: 8px 14px 5px;
+  border: 1px solid #7a5418;
+  background: #fdf3d8;
+  color: #33230b;
+  font-weight: 600;
+  pointer-events: none;
+}
 .facts {
   background: #14264f;
 }

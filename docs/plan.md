@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** steps 5.1 to 5.3, in review: the page works, with the water garden on
-it. **Next:** step 5.4.
+**Now:** steps 5.1 to 5.4, in review, which complete the web page.
+**Next:** step 6.1.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -141,6 +141,12 @@ year and a leap year, by day and by night, and compare it with the library.
 
 **5.4 Finish.** Text alternatives, reduced motion, contrast, keyboard use,
 relative paths tested from a subdirectory, and a check on real phones.
+
+Alistair tried the page on an older iPhone on 2026-12-22: the lettering on the
+rings is small but readable. The page shows no moments, at their request: they
+change too fast to read or copy, and are in base 12 beside numbers in base 10.
+Months and jewels have tooltips, and the same names and meanings are listed on
+the page for keyboards and screen readers.
 
 *Done when* every "must have" in section 7 is met. Names stay in one
 replaceable table, ready for ideographs later.
