@@ -4,74 +4,57 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 0.1, in review. **Next:** Alistair's answers to Q1 to Q5,
-then step 1.1.
+**Now:** phase 1, in review. **Next:** step 2.1, which needs the npm package
+name (Q7).
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
 applications follow libraries, as Alistair asked.
 
-## Where we start from
-
-The vectors were checked on 2026-12-22 against a second implementation,
-written from the spec's text alone. All 33 instants, 19 year starts and 14
-leap years agreed. So did the year formula, compared with counting year by
-year from -200 to 9100, and the conversion to milliseconds and back for
-every moment of a cycle. The two UTC dates in section 1.2 are right.
-
-So the vectors can be trusted, but they are thin. A library could pass them
-all with a misspelt month. They never show:
-
-- 5 of the 12 months, 10 of the 18 hours and watches, 3 of the 9 weekdays,
-  or 5 of the 10 intercalary days (counting Calibration Day);
-- the waning gibbous moon, or the lit fraction;
-- week or season, which section 6 requires;
-- anything for the parsers beyond ten bad compact strings: no bad long
-  forms or weavetimes, and no odd but acceptable input.
-
-Phase 1 mends this before three libraries are built on it.
-
 ## Questions for Alistair
-
-Each has a proposed answer. A plain "yes to all" is enough to start.
 
 | # | Question | Proposed answer | Needed by |
 |---|---|---|---|
-| Q1 | Section 6 asks for the **week**, but nothing says how weeks are numbered. | Week of the year, 1 to 37. Also the row within the month, 1 to 4, which the face's second ring needs (7.1). Both empty on Calibration Day; the row empty on every intercalary day. | 1.1 |
-| Q2 | The long form may show the **weekday** (4.2), but where? | After the date: `8161, Telenith 26, Sulamis, Sunheight→34:55.4`. It then simply drops out on Calibration Day. | 1.1 |
-| Q3 | Do parsers accept text with **parts left out**? | Yes in the long form: missing pulses or moment count as zero, and a weekday, if given, must be the right one. The compact form is always complete. | 1.1 |
-| Q4 | How **forgiving** are parsers otherwise? All three must agree. | Accept accents in either Unicode form, and `’` for `'`. Be strict about the rest: capitals, padding, spaces, no `+` or extra zeros on years. | 1.1 |
-| Q5 | What does a library's **instant** count? | Whole moments since the epoch. It is exact, simple, and fits a JavaScript `Number` for 18 million years either way. The cost: Earth time converted to Imperial and back can come out up to 62.7 ms earlier. | 1.1 |
 | Q6 | Where will **readers** find it? Gitea is on the local network only, and the page must link to the libraries. | A public GitHub repository under `arkane-systems`, with GitHub Pages for the clock, and Gitea as the mirror, as for `h2s`. | 6.1 |
 | Q7 | **Package names?** | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI). Not yet checked for availability. | 2.1 for the first; 6.1 to publish |
 | Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
+
+### Answered
+
+All decided by Alistair, 2026-12-22, as proposed.
+
+| # | Question | Answer | In the spec |
+|---|---|---|---|
+| Q1 | How are weeks numbered? | 1 to 37 in the year, and 1 to 4 in the month | 2.4 |
+| Q2 | Where does the weekday go in the long form? | After the date | 4.2 |
+| Q3 | Do parsers accept incomplete text? | In the long form only; missing parts are zero | 4.5 |
+| Q4 | How forgiving are parsers otherwise? | Either Unicode form of accents, and `’`; nothing else | 4.5 |
+| Q5 | What does an instant count? | Whole moments since the epoch | 6 |
 
 ## Phase 0: the repository
 
 **0.1 Repository.** `CLAUDE.md`, README, this plan, line endings and editor
 settings, a check that the vectors match their generator, and CI to run it.
 
-After the merge, protect `master` as in `bootstrap`: changes by pull
-request only, and `CI / *` must pass.
+Merged 2026-12-22. Still to do, if Alistair agrees: protect `master` as in
+`bootstrap`, with changes by pull request only and `CI / *` required.
 
 ## Phase 1: firm up the spec
 
-**1.1 Settle the questions.** Write the answers to Q1 to Q5 into the spec,
-marked **[project]**, and make it version 1.0.
+One pull request for both steps, since the vectors follow from the answers.
 
-**1.2 Widen the vectors.** Add to the generator, keeping what is there:
+**1.1 Settle the questions.** The answers to Q1 to Q5 written into the spec,
+which becomes version 1.0.
 
-- `week`, week of the month and `season` in every instant's results, and the
-  lit fraction, compared to within a stated tolerance;
-- instants that between them show every name, token and phase;
-- the spec's accepted forms (`↊`, `↋`, `a`, `b`, `+`, `-`, sortable
-  weavetime), each with the instant it should give;
-- bad long forms and bad weavetimes;
-- calendar fields that must be refused, such as day 28 of a month, or
-  Calibration Day in a normal year.
+**1.2 Widen the vectors.** The first vectors were right but thin: a library
+could pass them with a misspelt month. They now show every name, token and
+moon phase, week and season, text that parsers must accept or reject, and
+calendar fields that must be refused.
 
-*Done when* a second implementation agrees with the wider vectors, and
-changing any one name in it makes a test fail.
+Checked on 2026-12-22 against a second implementation written from the spec's
+text alone: everything agreed, every form survived a round trip, and
+changing any one of the 81 names in it was caught. None of the first results
+changed.
 
 ## Phase 2: TypeScript
 

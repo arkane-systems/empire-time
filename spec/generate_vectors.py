@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Non-normative reference implementation. Regenerates test-vectors.json.
 
-Usage: python generate_vectors.py > test-vectors.json
+Usage: python tools/check_vectors.py --write
 The specification (empire-time-spec.md) is normative; if they disagree, it wins.
 """
-import io, json, math, sys
+import io, json, math, sys, unicodedata
 
 EPOCH_MS = -252_815_036_127_000      # Harmonious Epoch, Unix ms
 CYCLE_MS = 93_600_000
@@ -20,6 +20,10 @@ WATCHES = "Wineglass Candleglass Restful Highnight Moonheight Foredawn".split()
 TOKENS = dict(zip(HOURS + WATCHES, "MST MBR WKN MMN HMN SHT INT WCK CRT STD NGT TWI WGL CDL RST HNT MHT FDN".split()))
 PHASES = ["new", "waxing crescent", "first quarter", "waxing gibbous", "full", "waning gibbous", "last quarter", "waning crescent"]
 DUO = "0123456789AB"
+INTERCALARIES = ["Yearsdawn Day", "1st Sparking", "2nd Sparking", "1st Periast", "Midyear's Day", "Calibration Day",
+                 "2nd Periast", "2nd Embers", "1st Embers", "Yearsend Day"]
+SEASONS = [("Gálráhas", "Winter", "Stone"), ("Léthalhas", "Stirring", "Air"), ("Cállahas", "Spring", "Water"),
+           ("Mélihas", "Summer", "Fire"), ("Leirhas", "Autumn", "Wood"), ("Yrnaehas", "Fading", "Metal")]
 
 
 def is_leap(y):
@@ -59,6 +63,18 @@ def describe_day(y, day):
     return None, None, ["2nd Embers", "1st Embers", "Yearsend Day"][d - 330], wd
 
 
+def weeks_and_season(y, day, month, dom, inter):
+    """Week of the year, week of the month, and season name."""
+    d = day - (is_leap(y) and day > 168)
+    week = None if inter == "Calibration Day" else (d - 1) // 9 + 1
+    row = None if month is None else (dom + (2 if month <= 6 else 5)) // 9 + 1
+    if month is None:
+        season = 3 if 166 <= day <= 169 else 0      # days 166-168, or 166-169 in a leap year
+    else:
+        season = month % 12 // 2
+    return week, row, SEASONS[season][0]
+
+
 def time_of(m, underside=False):
     """m = moments since the start of the cycle."""
     first_half, m = m < HALF, m % HALF
@@ -82,22 +98,29 @@ def describe(ms):
     total = n * MOMENTS_PER_CYCLE + m
     pulses = total // 12
     a = abs(pulses)
-    weave = "-" * (pulses < 0) + ".".join(
-        [str(a // 1728**3)] + [f"{a // 1728**k % 1728:04}" for k in (2, 1, 0)])
+    sign, groups = "-" * (pulses < 0), [a // 1728**3] + [a // 1728**k % 1728 for k in (2, 1, 0)]
+    rest = "".join(f".{g:04}" for g in groups[1:])
     arrow = "←" if rising else "→"
     date = inter or f"{MONTHS[month - 1]} {dom}"
+    clock = f"{name}{arrow}{minute}:{pulse:02}.{DUO[moment]}"
+    week, row, season = weeks_and_season(y, day, month, dom, inter)
     age = (total - FULL_MOON + LUNATION // 2) % LUNATION
     return {
+        "moments": total,
         "year": y, "day_of_year": day, "month": month, "day_of_month": dom,
-        "intercalary": inter, "weekday": wd, "name": name, "rising": rising,
+        "intercalary": inter, "weekday": wd, "week_of_year": week, "week_of_month": row,
+        "season": season, "name": name, "rising": rising,
         "minute": minute, "pulse": pulse, "moment": moment,
-        "long": f"{y}, {date}, {name}{arrow}{minute}:{pulse:02}.{DUO[moment]}",
+        "long": f"{y}, {date}, {clock}",
+        "long_weekday": f"{y}, {date}, {wd}, {clock}" if wd else f"{y}, {date}, {clock}",
         "compact": f"{y}:{day:03}:{TOKENS[name]}{arrow}{minute:02}:{pulse:02}.{DUO[moment]}",
         "compact_ascii": f"{y}:{day:03}:{TOKENS[name]}{'+' if rising else '-'}{minute:02}:{pulse:02}.{DUO[moment]}",
-        "weavetime": weave,
+        "weavetime": f"{sign}{groups[0]}{rest}",
+        "weavetime_padded": f"{sign}{groups[0]:04}{rest}",
         "underside_time": f"{un}{'←' if ur else '→'}{umin}:{up:02}.{DUO[umo]}",
         "moon_age_moments": age,
         "moon_phase": PHASES[(age * 8 + LUNATION // 2) // LUNATION % 8],
+        "moon_lit": round((1 - math.cos(2 * math.pi * age / LUNATION)) / 2, 12),
     }
 
 
@@ -148,18 +171,165 @@ CASES = [
     ("Published transcript header (old format 3953:10:04:9-01:30.2)", ms_of(3953, 253, at("Courtly", 71, 30, 2))),
 ]
 
+# Between them these show every name. Years 8163 (leap) and 8161 (not) alternate.
+SEGMENTS = HOURS + WATCHES
+for i, month in enumerate(MONTHS):
+    y, dom = 8163 - i % 2 * 2, 2 * i + 2
+    day = 3 + i * 27 + dom + (i > 5) * (3 + is_leap(y))
+    CASES.append((f"Names: {month}, {HOURS[i]}", ms_of(y, day, at(HOURS[i], 5 * i + 3, 6 * i + 1, i))))
+for i, inter in enumerate(INTERCALARIES):
+    day = [1, 2, 3, 166, 167, 168, 169, 332, 333, 334][i]
+    watch = WATCHES[i % 6]
+    CASES.append((f"Names: {inter}, {watch}", ms_of(8163, day, at(watch, 14 * i + 4, 7 * i + 2, 11 - i))))
+for i in range(8):
+    CASES.append((f"Moon: {PHASES[i]}", ms_of(8162, 40, 0) + i * LUNATION // 8 * 40625 // 648))
+
+
+def moments_of(y, day, m=0):
+    return (year_start(y) + day - 1) * MOMENTS_PER_CYCLE + m
+
+
+def nfd(s):
+    return unicodedata.normalize("NFD", s)
+
+
+SUNHEIGHT = at("Sunheight", 38, 55, 4)
+# (format, text, moments since the epoch, note)
+VALID_TEXT = [
+    ("compact", "8161:164:SHT→34:55.4", moments_of(8161, 164, SUNHEIGHT), "default symbols"),
+    ("compact", "8161:164:SHT-34:55.4", moments_of(8161, 164, SUNHEIGHT), "ASCII falling"),
+    ("compact", "8161:164:SHT+34:55.4", moments_of(8161, 164, at("Sunheight", 34, 55, 4)), "ASCII rising"),
+    ("compact", "8163:010:CRT←05:06.A", moments_of(8163, 10, at("Courtly", 5, 6, 10)), "ten, upper case"),
+    ("compact", "8163:010:CRT←05:06.a", moments_of(8163, 10, at("Courtly", 5, 6, 10)), "ten, lower case"),
+    ("compact", "8163:010:CRT←05:06.↊", moments_of(8163, 10, at("Courtly", 5, 6, 10)), "ten, turned digit"),
+    ("compact", "8163:010:CRT+05:06.B", moments_of(8163, 10, at("Courtly", 5, 6, 11)), "eleven, upper case"),
+    ("compact", "8163:010:CRT+05:06.b", moments_of(8163, 10, at("Courtly", 5, 6, 11)), "eleven, lower case"),
+    ("compact", "8163:010:CRT+05:06.↋", moments_of(8163, 10, at("Courtly", 5, 6, 11)), "eleven, turned digit"),
+    ("compact", "8163:334:FDN-01:71.B", moments_of(8164, 1) - 1, "last moment of a leap year"),
+    ("compact", "-1:333:FDN→01:71.B", -1, "negative year"),
+    ("compact", "-3:168:MST+00:00.0", moments_of(-3, 168), "negative leap year, Calibration Day"),
+    ("compact", "8161:164:SHT→36:00.0", moments_of(8161, 164, at("Sunheight", 36)), "centre of an hour"),
+    ("compact", "8161:164:RST→72:00.0", moments_of(8161, 164, at("Restful", 72)), "centre of a watch"),
+    ("long", "8161, Telenith 26, Sunheight→34:55.4", moments_of(8161, 164, SUNHEIGHT), "complete"),
+    ("long", "8161, Telenith 26, Sunheight-34:55.4", moments_of(8161, 164, SUNHEIGHT), "ASCII falling"),
+    ("long", "8161, Telenith 26, Sulamis, Sunheight→34:55.4", moments_of(8161, 164, SUNHEIGHT), "with weekday"),
+    ("long", "8161, Telenith 26, Sunheight→34:55", moments_of(8161, 164, at("Sunheight", 38, 55)), "no moment"),
+    ("long", "8161, Telenith 26, Sunheight→34", moments_of(8161, 164, at("Sunheight", 38)), "no pulses or moment"),
+    ("long", "8161, Telenith 26, Sulamis, Sunheight←5", moments_of(8161, 164, at("Sunheight", 5)), "weekday, no pulses"),
+    ("long", "8161, Midyear's Day, Mistful←0:00.0", moments_of(8161, 167), "straight apostrophe"),
+    ("long", "8161, Midyear’s Day, Fyrmis, Mistful←0:00.0", moments_of(8161, 167), "curly apostrophe"),
+    ("long", "8163, Calibration Day, Mistful←0:00.0", moments_of(8163, 168), "Calibration Day"),
+    ("long", "8161, Dergálmath 1, Mistful←0:00.0", moments_of(8161, 4), "composed accents (NFC)"),
+    ("long", nfd("8161, Dergálmath 1, Mistful←0:00.0"), moments_of(8161, 4), "decomposed accents (NFD)"),
+    ("long", nfd("-2, Pérúnmot 27, Foredawn→1:71.↋"), moments_of(-2, 250) - 1, "decomposed accents, negative year"),
+    ("weavetime", "0.0000.0000.0000", 0, "the epoch"),
+    ("weavetime", "0000.0000.0000.0000", 0, "the epoch, padded"),
+    ("weavetime", "65.1022.1168.1063", 12 * (((65 * 1728 + 1022) * 1728 + 1168) * 1728 + 1063), "unpadded"),
+    ("weavetime", "0065.1022.1168.1063", 12 * (((65 * 1728 + 1022) * 1728 + 1168) * 1728 + 1063), "padded"),
+    ("weavetime", "-0.0000.0000.0001", -12, "before the epoch"),
+    ("weavetime", "-0001.0000.0000.1727", -12 * (1728**3 + 1727), "before the epoch, padded"),
+    ("weavetime", "10000.0000.0000.0000", 12 * 10000 * 1728**3, "first group beyond four digits"),
+]
+
+INVALID_COMPACT = [
+    # Out of range
+    "8161:334:SHT→34:55.4", "8161:000:MST←00:00.0", "8161:164:SHT←36:00.0", "8161:164:SHT→00:00.0",
+    "8161:164:SHT→37:00.0", "8161:164:RST←72:00.0", "8161:164:RST→73:00.0", "8161:164:SHT→34:72.0",
+    "8161:164:SHT→34:55.C", "8161:164:XXX→34:55.4", "8163:335:SHT→34:55.4", "8161:164:RST→00:00.0",
+    # Not as written by the formatter
+    "", "8161:164:sht→34:55.4", "8161:64:SHT→34:55.4", "8161:0164:SHT→34:55.4", "8161:164:SHT→4:55.4",
+    "8161:164:SHT→34:5.4", "8161:164:SHT→34:55", "8161:164:SHT→34", "8161:164:SHT→34:55.44", "+8161:164:SHT→34:55.4",
+    "08161:164:SHT→34:55.4", "-0:164:SHT→34:55.4", "-01:164:SHT→34:55.4", " 8161:164:SHT→34:55.4",
+    "8161:164:SHT→34:55.4 ", "8161:164:SHT→34:55.4\n", "8161:164:SHT 34:55.4", "8161:164:Sunheight→34:55.4",
+    "٨١٦١:164:SHT→34:55.4", "8161:164:SHT\u221234:55.4", "3953:10:04:9-01:30.2",
+]
+
+INVALID_LONG = [
+    # Out of range, or not a date
+    "8161, Telenith 28, Sunheight→34:55.4", "8161, Telenith 0, Sunheight→34:55.4",
+    "8161, Calibration Day, Mistful←0:00.0", "8161, Telenith 26, Sunheight←36:00.0",
+    "8161, Telenith 26, Sunheight→0:00.0", "8161, Telenith 26, Sunheight→37:00.0",
+    "8161, Telenith 26, Restful←72:00.0", "8161, Telenith 26, Restful→73:00.0",
+    "8161, Telenith 26, Sunheight→34:72.0", "8161, Telenith 26, Sunheight→34:55.C",
+    "8161, Telenith, Sunheight→34:55.4", "8161, Midyear's Day 1, Mistful←0:00.0",
+    "8161, January 26, Sunheight→34:55.4", "8161, Telenith 26, Noon→34:55.4",
+    # Weekday
+    "8161, Telenith 26, Nyxis, Sunheight→34:55.4", "8163, Calibration Day, Fyrmis, Mistful←0:00.0",
+    "8161, Sulamis, Telenith 26, Sunheight→34:55.4",
+    # Not as written by the formatter
+    "", "8161, telenith 26, Sunheight→34:55.4", "8161, Dergalmath 1, Mistful←0:00.0",
+    "8161, Telenith 26, Sunheight→34:5.4", "8161, Telenith 26, Sunheight→34.4", "8161, Telenith 26, Sunheight→34:",
+    "8161, Telenith 26, Sunheight→34:55.", "8161, Telenith 26, Sunheight", "8161, Telenith 26",
+    "8161, Telenith 26, Sunheight←05:00.0", "8161, Telenith 06, Sunheight→34:55.4",
+    "8161,Telenith 26,Sunheight→34:55.4", "8161, Telenith  26, Sunheight→34:55.4",
+    "8161, Telenith 26, Sunheight → 34:55.4", "08161, Telenith 26, Sunheight→34:55.4",
+    "+8161, Telenith 26, Sunheight→34:55.4", "-0, Telenith 26, Sunheight→34:55.4",
+    " 8161, Telenith 26, Sunheight→34:55.4", "8161, Telenith 26, Sunheight→34:55.4\n",
+    "8161, Telenith ٢٦, Sunheight→34:55.4", "8161, Telenith 26, SHT→34:55.4",
+]
+
+INVALID_WEAVETIME = [
+    "65.1728.0000.0000", "65.0000.1728.0000", "65.0000.0000.1728", "-0.0000.0000.0000", "-0000.0000.0000.0000",
+    "", "65.1022.1168", "65.1022.1168.1063.0000", "65.1022.1168.63", "65.1022.1168.01063", "065.1022.1168.1063",
+    "00065.1022.1168.1063", "+65.1022.1168.1063", "65,1022,1168,1063", " 65.1022.1168.1063", "65.1022.1168.1063\n",
+    "٦٥.1022.1168.1063", "--65.1022.1168.1063",
+]
+
+TIME = {"name": "Mistful", "rising": True, "minute": 0, "pulse": 0, "moment": 0}
+DATE = {"year": 8161, "month": 6, "day_of_month": 26}
+# Calendar fields that construction must refuse.
+INVALID_FIELDS = [
+    ("Day 0 of the year", {"year": 8161, "day_of_year": 0, **TIME}),
+    ("Day 334 of a normal year", {"year": 8161, "day_of_year": 334, **TIME}),
+    ("Day 335 of a leap year", {"year": 8163, "day_of_year": 335, **TIME}),
+    ("Month 0", {**DATE, "month": 0, **TIME}),
+    ("Month 13", {**DATE, "month": 13, **TIME}),
+    ("Day 0 of a month", {**DATE, "day_of_month": 0, **TIME}),
+    ("Day 28 of a month", {**DATE, "day_of_month": 28, **TIME}),
+    ("Calibration Day in a normal year", {"year": 8161, "intercalary": "Calibration Day", **TIME}),
+    ("Calibration Day in year 30", {"year": 30, "intercalary": "Calibration Day", **TIME}),
+    ("Rising 36 in an hour", {**DATE, **TIME, "minute": 36}),
+    ("Falling 0 in an hour", {**DATE, **TIME, "rising": False}),
+    ("Falling 37 in an hour", {**DATE, **TIME, "rising": False, "minute": 37}),
+    ("Rising 72 in a watch", {**DATE, **TIME, "name": "Restful", "minute": 72}),
+    ("Falling 73 in a watch", {**DATE, **TIME, "name": "Restful", "rising": False, "minute": 73}),
+    ("Negative minute", {**DATE, **TIME, "minute": -1}),
+    ("Pulse 72", {**DATE, **TIME, "pulse": 72}),
+    ("Negative pulse", {**DATE, **TIME, "pulse": -1}),
+    ("Moment 12", {**DATE, **TIME, "moment": 12}),
+    ("Negative moment", {**DATE, **TIME, "moment": -1}),
+]
+
+
+def check_coverage(expected):
+    """Every name must appear in at least one instant's results."""
+    for field, names in (("month", range(1, 13)), ("weekday", WEEKDAYS), ("intercalary", INTERCALARIES),
+                         ("season", [s[0] for s in SEASONS]), ("name", SEGMENTS), ("moon_phase", PHASES),
+                         ("moment", range(12)), ("week_of_month", range(1, 5))):
+        missing = set(names) - {e[field] for e in expected}
+        assert not missing, f"no instant shows {field} {missing}"
+
 if __name__ == "__main__":
     out = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", newline="\n")
+    instants = [{"label": l, "unix_ms": t, "expected": describe(t)} for l, t in CASES]
+    check_coverage([i["expected"] for i in instants])
     doc = {
         "constants": {"epoch_unix_ms": EPOCH_MS, "cycle_ms": CYCLE_MS,
                       "moments_per_cycle": MOMENTS_PER_CYCLE,
                       "full_moon_reference_moments": FULL_MOON, "lunation_moments": LUNATION},
         "year_starts": {str(y): year_start(y) for y in (-31, -30, -29, -3, -2, -1, 0, 1, 3, 4, 30, 31, 33, 34, 3953, 4812, 7921, 8161, 8162)},
         "leap_years": {str(y): is_leap(y) for y in (-30, -3, -1, 0, 1, 3, 27, 30, 33, 60, 8160, 8161, 8163, 8190)},
-        "instants": [{"label": l, "unix_ms": t, "expected": describe(t)} for l, t in CASES],
-        "invalid_compact": ["8161:334:SHT→34:55.4", "8161:000:MST←00:00.0", "8161:164:SHT←36:00.0", "8161:164:SHT→00:00.0",
-                            "8161:164:SHT→37:00.0", "8161:164:RST←72:00.0", "8161:164:RST→73:00.0", "8161:164:SHT→34:72.0",
-                            "8161:164:SHT→34:55.C", "8161:164:XXX→34:55.4"],
+        "names": {"months": MONTHS, "weekdays": WEEKDAYS, "intercalaries": INTERCALARIES,
+                  "hours": [{"name": n, "token": TOKENS[n]} for n in HOURS],
+                  "watches": [{"name": n, "token": TOKENS[n]} for n in WATCHES],
+                  "seasons": [{"name": n, "english": e, "element": x} for n, e, x in SEASONS],
+                  "moon_phases": PHASES},
+        "instants": instants,
+        "valid_text": [{"format": f, "text": s, "moments": m, "note": n} for f, s, m, n in VALID_TEXT],
+        "invalid_compact": INVALID_COMPACT,
+        "invalid_long": INVALID_LONG,
+        "invalid_weavetime": INVALID_WEAVETIME,
+        "invalid_fields": [{"label": l, "fields": f} for l, f in INVALID_FIELDS],
     }
     json.dump(doc, out, ensure_ascii=False, indent=2)
     out.write("\n"); out.flush()

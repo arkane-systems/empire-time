@@ -1,6 +1,6 @@
 # Empire Time: specification
 
-Version 1.0 draft, 2026-12-22.
+Version 1.0, 2026-12-22.
 
 This describes how time and dates are kept in the Empire of the Star, precisely enough to build libraries and a clock from. `test-vectors.json` holds the expected results that every library must reproduce. `generate_vectors.py` regenerates that file and is a convenience only; where it disagrees with this document, this document wins.
 
@@ -115,6 +115,11 @@ Nine cycles, in order: Amphimis, Sulamis, Sudmis, Vertmis, Fyrmis, Andrumis, Ela
 
 For day-of-year `d`: in a leap year, day 168 has no weekday, and for `d > 168` subtract 1 first. The weekday index is then `(d - 1) mod 9`.
 
+Weeks are numbered in two ways. **[project]**
+
+- **Week of the year**, 1 to 37: `floor((d - 1) / 9) + 1`, with `d` adjusted as above. Calibration Day has none.
+- **Week of the month**, 1 to 4: the calendar row the date falls in, where a row is one week from Amphimis to Nyxis. For day `n` of the month it is `floor((n + 2) / 9) + 1` in months 1-6, and `floor((n + 5) / 9) + 1` in months 7-12. No intercalary cycle has one.
+
 ### 2.5 Seasons
 
 | Season | English | Element | Covers |
@@ -182,12 +187,16 @@ All numbers are base 10 in Arabic numerals except the moment, which is a single 
 
 ### 4.2 Long form
 
-`{year}, {date}, {name}{arrow}{minute}:{pulse}.{moment}`
+`{year}, {date}, {weekday}, {name}{arrow}{minute}:{pulse}.{moment}`
 
 - `8161, Telenith 26, Sunheight→34:55.4`
 - `8161, Midyear's Day, Mistful←0:00.0`
+- `8161, Telenith 26, Sulamis, Sunheight→34:55.4`, with the weekday
+- `8161, Telenith 26, Sunheight→34`, without pulses or moment
 
-The date is the month name and day, or the intercalary's name. Minutes are not padded; pulses are padded to two digits. The weekday, pulses and moment are optional in display. Omitted parts are truncated, never rounded.
+The date is the month name and day, or the intercalary's name. Minutes are not padded; pulses are padded to two digits. The weekday, pulses and moment are optional in display, and the weekday is left out unless asked for. The moment cannot be shown without the pulses. Omitted parts are truncated, never rounded.
+
+The weekday follows the date. **[project]** On Calibration Day it is left out, with its comma, even when asked for.
 
 ### 4.3 Compact IST [project]
 
@@ -220,6 +229,26 @@ Each group after the first runs 0-1727 in base 10 and is padded to four digits. 
 
 A cycle is exactly 72 kp. The grouping is **[project]**.
 
+### 4.5 Parsing [project]
+
+All libraries must accept and reject the same text.
+
+**Incomplete text.** In the long form, a missing moment, or missing pulses and moment, count as zero, so the result is the start of the pulse or minute. A weekday may be given or not; if given, it must be the right one for the date, and Calibration Day must have none. The compact form and weavetime are always complete. Weavetime gives the start of the pulse.
+
+**Allowances.** Besides the symbols in section 4.1, parsers accept:
+
+- accented letters in either Unicode form, composed or decomposed (normalise to NFC first);
+- the apostrophe `’` U+2019 in place of `'`.
+
+**Everything else is exact.** In particular:
+
+- capitals, spaces, commas and padding must be as the formatter writes them, with nothing before or after;
+- digits are `0` to `9` only, not the digits of other scripts;
+- years, and minutes and days in the long form, have no leading zeros; no year has a `+`, and there is no year `-0`;
+- the first group of a weavetime is either unpadded or padded to four digits; the others have exactly four digits and are at most 1727; zero has no `-`.
+
+The limits in section 4.3 apply to the long form too, along with days of the month above 27, unknown names, and Calibration Day in a normal year. A value beyond the library's range must be rejected, never wrapped or clamped.
+
 ## 5. Seléne's phase
 
 - One lunation is 13.5 cycles exactly: 1,679,616 pulses, or 20,155,392 moments. Two lunations make the 27-cycle month.
@@ -241,19 +270,31 @@ Three libraries, in this order: **TypeScript** (for the web page), **C#/.NET** (
 Each should provide:
 
 1. Conversion between its platform's normal time type and an Imperial instant, both ways.
-2. All fields: year, day-of-year, month, day of month, intercalary, weekday, week, season, name, rising/falling, minute, pulse, moment.
+2. All fields: year, day-of-year, month, day of month, intercalary, weekday, week of the year, week of the month, season, name, rising/falling, minute, pulse, moment.
 3. Construction from calendar fields, with validation.
 4. Formatting and parsing for all three text formats.
 5. Underside time and Seléne's phase.
 6. Adding and subtracting cycles, and the difference between two instants.
 
-**Range warning:** .NET's `DateTime` and `DateTimeOffset`, and Python's `datetime`, cannot represent dates before year 1, so they cannot hold the epoch or most of Imperial history. Each library needs its own instant type holding a 64-bit or larger integer count. Conversion to a platform type must fail clearly when the date is out of range. JavaScript's `Date` covers the epoch.
+**Range warning:** .NET's `DateTime` and `DateTimeOffset`, and Python's `datetime`, cannot represent dates before year 1, so they cannot hold the epoch or most of Imperial history. Each library needs its own instant type. Conversion to a platform type must fail clearly when the date is out of range. JavaScript's `Date` covers the epoch.
 
-Month and day of month are empty on intercalary days. Weekday and week are empty on Calibration Day. Do not invent values for them.
+**Instants** count whole moments since the epoch. **[project]** Use a 64-bit or larger integer; in JavaScript a `Number` is enough, kept within its safe integers, which reach 18 million years either way. Converting from Earth time drops any fraction of a moment, so converting there and back can give an Earth time up to one moment (62.7 ms) earlier. Converting an instant to Earth time and back always gives the same instant.
 
-Every library must pass every case in `test-vectors.json`, and must survive a round trip through each format. Compact and long forms round-trip to the moment, weavetime to the pulse. Add a sweep checking that consecutive cycles from year -100 to 9000 produce consecutive dates.
+Month, day of month and week of the month are empty on intercalary days. Weekday and week of the year are empty on Calibration Day. Do not invent values for them.
 
-`test-vectors.json` contains the constants, year starts, leap years, full expected output for named instants, and compact strings that must be rejected. Times are Unix milliseconds. `moon_age_moments` is `age` from section 5.
+Every library must pass every case in `test-vectors.json`, and must survive a round trip through each format. The compact form and the complete long form round-trip to the moment, weavetime to the pulse. Add a sweep checking that consecutive cycles from year -100 to 9000 produce consecutive dates.
+
+`test-vectors.json` contains:
+
+| Key | What |
+|---|---|
+| `constants`, `year_starts`, `leap_years`, `names` | Fixed values and every name, in order |
+| `instants` | Full expected output for named instants. `unix_ms` is Unix milliseconds, `moments` the instant's count |
+| `valid_text` | Text that must be accepted, with the `moments` it gives |
+| `invalid_compact`, `invalid_long`, `invalid_weavetime` | Text that must be rejected |
+| `invalid_fields` | Calendar fields from which construction must fail |
+
+`moon_age_moments` is `age` from section 5. `moon_lit` is `lit`, to be matched within 1e-9. Some strings differ only in Unicode form, so read the file with a JSON parser rather than copying from it.
 
 ## 7. First application: the web page
 
@@ -282,7 +323,7 @@ From the established description of a standard inland Eliéran clock:
 Notes for the designer:
 
 - The main hand goes round twice per cycle, once for the day and once for the night. Each major division is one hour by day and half a watch by night, so a minor division is 9 minutes in both. The face must show clearly which half is current.
-- Months do not start on Amphimis, so each spans four calendar rows. For months 1-6 the rows are 1-6, 7-15, 16-24 and 25-27. For months 7-12 they are 1-3, 4-12, 13-21 and 22-27.
+- Months do not start on Amphimis, so each spans four calendar rows (the week of the month, section 2.4). For months 1-6 the rows are 1-6, 7-15, 16-24 and 25-27. For months 7-12 they are 1-3, 4-12, 13-21 and 22-27.
 - The rings need a position for the intercalary cycles, and one for Calibration Day, which has no weekday either.
 - No ideographs or Eldraeic numerals exist yet. Use names or tokens, and keep them replaceable.
 
