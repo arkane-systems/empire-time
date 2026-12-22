@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** steps 4.1 and 4.2, in review. **Next:** step 4.3.
+**Now:** step 4.3, in review, which completes the libraries. **Next:** step 5.1.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -101,7 +101,7 @@ in `libs/python`, with `uv`, `pytest`, a type checker and a linter. CI job. One
 pull request for both, since each is small.
 Aware `datetime` values only; naive ones are refused rather than guessed at.
 
-**4.3 Cross-check.** A tool that gives the same few thousand random instants
+**4.3 Cross-check.** `tools/cross_check` gives the same 50,000 random instants
 and strings to all three libraries and compares the answers. This catches
 what fixed vectors cannot, above all differences between the parsers. Runs
 in CI from here on.
