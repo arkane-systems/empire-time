@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 5.1, in review: the faces are drawn and one is chosen.
-**Next:** step 5.2.
+**Now:** steps 5.1 and 5.2, in review: the faces are drawn, one is chosen, and
+the page works without it. **Next:** step 5.3.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -127,6 +127,10 @@ foot of the dial, and a name sits in the middle of its hour.
 **5.2 The page, without the face.** A static page in `apps/web`, in plain
 TypeScript and SVG with no framework. The digital readouts, the moon, the
 legend for the arrows, and the layout for phones. Already a usable clock.
+
+There is no bundler either: `tsc` writes the modules, an import map says where
+the library is, and `build.mjs` copies in the library and the fonts. The page
+loads nothing from any other site.
 
 **5.3 The face.** The water garden, drawn from the time on each repaint. It
 stays behind one small interface, so that other faces can be added later.

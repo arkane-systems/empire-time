@@ -4,8 +4,30 @@
     {
       "name": "clock-faces",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8161", "--bind", "127.0.0.1", "--directory", "docs/designs/clock-faces"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8161",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/designs/clock-faces"
+      ],
       "port": 8161
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8162",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/web"
+      ],
+      "port": 8162
     }
   ]
 }

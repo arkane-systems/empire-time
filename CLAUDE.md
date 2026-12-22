@@ -20,7 +20,8 @@ result both matter.
 | `libs/typescript` | The TypeScript library, an npm workspace of the root `package.json` |
 | `libs/dotnet` | The C# library: its solution, house style kit and tests |
 | `libs/python` | The Python library, managed with `uv` |
-| `apps/web` | The web page. Created by its phase |
+| `apps/web` | The web page: TypeScript and SVG, no framework and no bundler. `build.mjs` puts it together in `dist` |
+| `docs/designs/clock-faces` | The three clock faces as first drawn. **Keep them all**; the page uses the water garden |
 
 ## How the work is done
 
@@ -117,7 +118,9 @@ python tools/check_vectors.py --write    # regenerate them after changing the ge
 npm ci                                   # tools for TypeScript
 npm run fix                              # format and lint; `npm run check` only reports, as CI
 npm run build
-npm test                                 # types, then every test
+npm test                                 # types, then every test. Build first: the page uses the built library
+npm run build -w apps/web                # the page alone; then, to see it at http://localhost:8162/dist/
+python -m http.server 8162 --bind 127.0.0.1 --directory apps/web
 node --test libs/typescript/test/vectors.test.ts    # one file
 
 cd libs/dotnet                           # C#; global.json there chooses the test runner
