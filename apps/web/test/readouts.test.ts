@@ -7,11 +7,11 @@ import { readouts } from "../src/readouts.ts";
 import { stateOf } from "../src/state.ts";
 
 const local = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "medium", timeZone: "UTC" });
-const read = (text: string, moments = true) => readouts(stateOf(ImperialInstant.parseLong(text)), { moments, local });
+const read = (text: string) => readouts(stateOf(ImperialInstant.parseLong(text)), local);
 
 test("the readouts of an ordinary day", () => {
   assert.deepEqual(read("8161, Midyear's Day, Mistful←0:00.0"), {
-    time: "Mistful←0:00.0",
+    time: "Mistful←0:00",
     date: "8161, Midyear's Day, Fyrmis",
     season: "Mélihas, the season of Fire; week 19 of the year",
     underside: "Wineglass←0:00",
@@ -28,8 +28,9 @@ test("Calibration Day has no weekday and no week", () => {
   assert.equal(out.season, "Mélihas, the season of Fire; in no week");
 });
 
-test("moments are left out when motion is reduced", () => {
-  assert.equal(read("8161, Telenith 26, Sunheight→34:55.4", false).time, "Sunheight→34:55");
+test("no readout shows moments", () => {
+  const { time, underside, compact } = read("8161, Telenith 26, Sunheight→34:55.B");
+  assert.deepEqual([time, underside, compact], ["Sunheight→34:55", "Restful→34:55", "8161:164:SHT→34:55"]);
 });
 
 test("the hill rises to the name of the hour and falls away from it", () => {

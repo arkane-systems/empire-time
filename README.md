@@ -24,6 +24,13 @@ written, and the web page is being built. Nothing is published yet. See [the pla
 | [`docs/designs/clock-faces`](docs/designs/clock-faces/README.md) | Three clock faces, by day and by night |
 | [`docs/plan.md`](docs/plan.md) | The order of work, and the questions still open |
 
+## Credits
+
+The Empire of the Star, its calendar and its clocks belong to the
+[Associated Worlds](https://eldraeverse.com/), a setting by Alistair Young.
+The clock faces, the web page and the libraries were designed and written by
+Claude, Anthropic's AI model, working with Alistair.
+
 ## Licence
 
 MIT; see [LICENSE](LICENSE).
