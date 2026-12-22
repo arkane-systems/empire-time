@@ -19,7 +19,7 @@ result both matter.
 | `tools/` | Checks shared by the whole repository (Python, standard library only) |
 | `libs/typescript` | The TypeScript library, an npm workspace of the root `package.json` |
 | `libs/dotnet` | The C# library: its solution, house style kit and tests |
-| `libs/python` | The Python library. Created by its phase |
+| `libs/python` | The Python library, managed with `uv` |
 | `apps/web` | The web page. Created by its phase |
 
 ## How the work is done
@@ -77,7 +77,9 @@ result both matter.
   installed inside `libs/dotnet`, not at the root. ReSharper Full Cleanup
   is the formatter of record; never `dotnet format whitespace`. It takes a
   minute, and CI fails if it would change anything. Overflow is checked.
-- **Python:** typed; no runtime dependencies; managed with `uv`.
+- **Python:** 3.11 or later; typed, and checked with mypy's strict
+  setting; no runtime dependencies; managed with `uv`. Ruff formats and
+  lints. The longest tests are split into parts that run side by side.
 
 Tests read `spec/test-vectors.json` where it is. Never copy it.
 
@@ -121,6 +123,13 @@ dotnet build EmpireTime.slnx -c Release -p:ContinuousIntegrationBuild=true    # 
 dotnet test --solution EmpireTime.slnx
 dotnet test --solution EmpireTime.slnx --filter-class "*InstantTests"
 dotnet jb cleanupcode EmpireTime.slnx --include="**/*.cs" --disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"
+
+cd libs/python                           # Python
+uv sync
+uv run ruff format
+uv run ruff check --fix
+uv run mypy
+uv run pytest -q                         # everything; add a file name for part of it
 ```
 
 Do not redirect the generator's output with `>`: the shell may change its

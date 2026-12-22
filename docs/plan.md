@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 3.2, in review. **Next:** step 4.1.
+**Now:** steps 4.1 and 4.2, in review. **Next:** step 4.3.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -97,7 +97,8 @@ intermediate fits a `long` for all dates `DateTime` can hold. Converting to
 ## Phase 4: Python
 
 **4.1 Core** and **4.2 Text, Underside and moon.** The same ground again,
-in `libs/python`, with `uv`, `pytest`, a type checker and a linter. CI job.
+in `libs/python`, with `uv`, `pytest`, a type checker and a linter. CI job. One
+pull request for both, since each is small.
 Aware `datetime` values only; naive ones are refused rather than guessed at.
 
 **4.3 Cross-check.** A tool that gives the same few thousand random instants
