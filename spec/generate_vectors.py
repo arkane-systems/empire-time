@@ -14,6 +14,8 @@ FULL_MOON = 332 * MOMENTS_PER_CYCLE + 3 * MOMENTS_PER_CYCLE // 4
 LUNATION = 27 * MOMENTS_PER_CYCLE // 2
 
 MONTHS = "Dergálmath Tilenmot Gradakhmath Calith Súnarast Telenith Mélinmot Calencail Pérúnmot Yrnaes Cailmaen Gálrác".split()
+MEANINGS = ["Deep-winter", "Melting", "Storms", "Greening", "Closest shining-one", "Flowering", "Warmth-height",
+            "Greenleaf", "Harvest", "Fading", "Leaf-fall", "Cold-claw"]
 WEEKDAYS = "Amphimis Sulamis Sudmis Vertmis Fyrmis Andrumis Elarmis Islamis Nyxis".split()
 HOURS = "Mistful Mornbright Wakening Midmorn Highmorn Sunheight Interlude Waterclock Courtly Studious Nightingale Twilight".split()
 WATCHES = "Wineglass Candleglass Restful Highnight Moonheight Foredawn".split()
@@ -319,7 +321,7 @@ if __name__ == "__main__":
                       "full_moon_reference_moments": FULL_MOON, "lunation_moments": LUNATION},
         "year_starts": {str(y): year_start(y) for y in (-31, -30, -29, -3, -2, -1, 0, 1, 3, 4, 30, 31, 33, 34, 3953, 4812, 7921, 8161, 8162)},
         "leap_years": {str(y): is_leap(y) for y in (-30, -3, -1, 0, 1, 3, 27, 30, 33, 60, 8160, 8161, 8163, 8190)},
-        "names": {"months": MONTHS, "weekdays": WEEKDAYS, "intercalaries": INTERCALARIES,
+        "names": {"months": MONTHS, "month_meanings": MEANINGS, "weekdays": WEEKDAYS, "intercalaries": INTERCALARIES,
                   "hours": [{"name": n, "token": TOKENS[n]} for n in HOURS],
                   "watches": [{"name": n, "token": TOKENS[n]} for n in WATCHES],
                   "seasons": [{"name": n, "english": e, "element": x} for n, e, x in SEASONS],

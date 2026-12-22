@@ -16,7 +16,8 @@ result both matter.
 | `spec/generate_vectors.py` | Generates the vectors. Not normative, and not a source to port from |
 | `docs/plan.md` | Phases, steps, open questions. Says what is being worked on |
 | `tools/` | Checks shared by the whole repository (Python, standard library only) |
-| `libs/typescript`, `libs/dotnet`, `libs/python` | The libraries. Each is created by its phase |
+| `libs/typescript` | The TypeScript library, an npm workspace of the root `package.json` |
+| `libs/dotnet`, `libs/python` | The other libraries. Each is created by its phase |
 | `apps/web` | The web page. Created by its phase |
 
 ## How the work is done
@@ -66,7 +67,10 @@ result both matter.
 
 ## Languages
 
-- **TypeScript:** strict; no runtime dependencies; ES modules.
+- **TypeScript:** strict; no runtime dependencies; ES modules. Tests are
+  `node:test`, run from source without a build, so use only syntax that
+  Node can strip (no `enum` or parameter properties) and import with
+  `.ts`. Biome formats and lints code, never the Markdown.
 - **C#:** the house style, from the `csharp-house-style` skill. Its kit is
   installed inside `libs/dotnet`, not at the root. ReSharper Full Cleanup
   is the formatter of record; never `dotnet format whitespace`.
@@ -96,6 +100,12 @@ working branches. Run the same checks locally before pushing.
 ```powershell
 python tools/check_vectors.py            # vectors match their generator (as CI)
 python tools/check_vectors.py --write    # regenerate them after changing the generator
+
+npm ci                                   # tools for TypeScript
+npm run fix                              # format and lint; `npm run check` only reports, as CI
+npm run build
+npm test                                 # types, then every test
+node --test libs/typescript/test/vectors.test.ts    # one file
 ```
 
 Do not redirect the generator's output with `>`: the shell may change its

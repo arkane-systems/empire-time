@@ -4,8 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** phase 1, in review. **Next:** step 2.1, which needs the npm package
-name (Q7).
+**Now:** phase 1 and step 2.1, in review. **Next:** step 2.2.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -16,12 +15,13 @@ applications follow libraries, as Alistair asked.
 | # | Question | Proposed answer | Needed by |
 |---|---|---|---|
 | Q6 | Where will **readers** find it? Gitea is on the local network only, and the page must link to the libraries. | A public GitHub repository under `arkane-systems`, with GitHub Pages for the clock, and Gitea as the mirror, as for `h2s`. | 6.1 |
-| Q7 | **Package names?** | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI). Not yet checked for availability. | 2.1 for the first; 6.1 to publish |
+| Q7 | **Package names** for C# and Python? The npm name is settled, below. None is checked for availability yet. | `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | 3.1 and 4.1 |
 | Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
 
 ### Answered
 
-All decided by Alistair, 2026-12-22, as proposed.
+All decided by Alistair, 2026-12-22, as proposed. The npm package is
+`@arkane-systems/empire-time` (part of Q7).
 
 | # | Question | Answer | In the spec |
 |---|---|---|---|
@@ -64,7 +64,8 @@ follow.
 **2.1 Core.** The npm workspace and the package; the instant; conversion
 to and from Unix milliseconds and `Date`; every calendar and time field;
 construction from fields, with validation; adding cycles and differences;
-the sweep of consecutive cycles from year -100 to 9000. CI job.
+the sweep of consecutive cycles from year -100 to 9000. CI job. The package
+is marked private until 6.2, so that it cannot be published by accident.
 
 **2.2 Text, Underside and moon.** Formatting and parsing for the three
 forms, with the options of section 4.1; Underside time; Seléne's phase;
