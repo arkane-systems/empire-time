@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 2.2, in review. **Next:** step 2.3.
+**Now:** step 2.3, in review. **Next:** step 3.1.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -14,13 +14,12 @@ applications follow libraries, as Alistair asked.
 
 | # | Question | Proposed answer | Needed by |
 |---|---|---|---|
-| Q7 | **Package names** for C# and Python? The npm name is settled, below. None is checked for availability yet. | `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | 3.1 and 4.1 |
 | Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
 
 ### Answered
 
 All decided by Alistair, 2026-12-22; all but Q6 as proposed. The npm package
-is `@arkane-systems/empire-time` (part of Q7), and the scope is claimed.
+is `@arkane-systems/empire-time` and its scope is claimed.
 
 | # | Question | Answer | In the spec |
 |---|---|---|---|
@@ -30,14 +29,15 @@ is `@arkane-systems/empire-time` (part of Q7), and the scope is claimed.
 | Q4 | How forgiving are parsers otherwise? | Either Unicode form of accents, and `’`; nothing else | 4.5 |
 | Q5 | What does an instant count? | Whole moments since the epoch | 6 |
 | Q6 | Where will readers find it? | On GitHub, at `arkane-systems/empire-time`: a push mirror of Gitea, set up 2026-12-22. Readers seeing the working branches is fine | — |
+| Q7 | What are the packages called? | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | — |
 
 ## Phase 0: the repository
 
 **0.1 Repository.** `CLAUDE.md`, README, this plan, line endings and editor
 settings, a check that the vectors match their generator, and CI to run it.
 
-Merged 2026-12-22. Still to do, if Alistair agrees: protect `master` as in
-`bootstrap`, with changes by pull request only and `CI / *` required.
+Merged 2026-12-22. `master` is protected as in `bootstrap`: changes by pull
+request only, and `CI / *` must pass.
 
 ## Phase 1: firm up the spec
 

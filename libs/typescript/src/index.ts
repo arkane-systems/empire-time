@@ -21,6 +21,7 @@ export {
 export {
   HOURS,
   type HourName,
+  type HourOrWatch,
   INTERCALARIES,
   type Intercalary,
   MONTHS,

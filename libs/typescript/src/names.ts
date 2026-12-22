@@ -83,3 +83,5 @@ export type Intercalary = (typeof INTERCALARIES)[number];
 export type SeasonName = (typeof SEASONS)[number]["name"];
 export type HourName = (typeof HOURS)[number]["name"];
 export type WatchName = (typeof WATCHES)[number]["name"];
+/** An hour of the day or a watch of the night. */
+export type HourOrWatch = HourName | WatchName;
