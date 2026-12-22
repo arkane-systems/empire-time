@@ -17,5 +17,5 @@
     "rewriteRelativeImportExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "../../tools/cross_check"]
 }

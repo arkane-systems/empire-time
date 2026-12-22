@@ -16,7 +16,7 @@ result both matter.
 | `spec/generate_vectors.py` | Generates the vectors. Not normative, and not a source to port from |
 | `docs/api.md` | What each library offers, and its name in each language. Follow it, and change all three together |
 | `docs/plan.md` | Phases, steps, open questions. Says what is being worked on |
-| `tools/` | Checks shared by the whole repository (Python, standard library only) |
+| `tools/` | Checks shared by the whole repository (Python, standard library only). `tools/cross_check` gives all three libraries the same random cases |
 | `libs/typescript` | The TypeScript library, an npm workspace of the root `package.json` |
 | `libs/dotnet` | The C# library: its solution, house style kit and tests |
 | `libs/python` | The Python library, managed with `uv` |
@@ -39,6 +39,9 @@ result both matter.
   either to fit.
 - The three libraries offer the same things under the same names, adapted
   only to each language's casing and customs.
+- When the cross-check finds a difference, or a planted fault goes
+  unnoticed, **add the case to the shared vectors**, so that every library
+  is held to it.
 - Keep `docs/plan.md` and the commands below current as steps finish.
 
 ## Traps in the time system
@@ -130,6 +133,10 @@ uv run ruff format
 uv run ruff check --fix
 uv run mypy
 uv run pytest -q                         # everything; add a file name for part of it
+
+# All three libraries against each other, from the root. --seed N for other cases.
+dotnet build libs/dotnet/tools/ArkaneSystems.EmpireTime.CrossCheck -c Release
+python tools/cross_check/cross_check.py
 ```
 
 Do not redirect the generator's output with `>`: the shell may change its
