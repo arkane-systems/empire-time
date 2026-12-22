@@ -1,7 +1,6 @@
 {
   "name": "@arkane-systems/empire-time",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
   "description": "Time and dates as they are kept in the Empire of the Star, from the Associated Worlds setting.",
   "license": "MIT",
   "repository": {

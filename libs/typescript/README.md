@@ -3,7 +3,9 @@
 Time and dates as they are kept in the Empire of the Star, from the
 Associated Worlds setting. No dependencies; works in browsers and Node.
 
-Not published yet.
+```
+npm install @arkane-systems/empire-time
+```
 
 ```ts
 import { formatTime, ImperialInstant, MONTHS } from "@arkane-systems/empire-time";

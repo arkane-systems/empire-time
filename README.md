@@ -9,8 +9,12 @@ This repository holds three libraries that convert between Earth time
 and Imperial time, in TypeScript, C# and Python, and a web page with a
 working Imperial clock.
 
-**Status:** the specification, its test vectors and the three libraries are
-written, and the web page is being built. Nothing is published yet. See [the plan](docs/plan.md).
+**[See the clock.](https://arkane-systems.github.io/empire-time/)**
+
+The libraries are on [npm](https://www.npmjs.com/package/@arkane-systems/empire-time),
+[NuGet](https://www.nuget.org/packages/ArkaneSystems.EmpireTime) and
+[PyPI](https://pypi.org/project/empire-time/). What comes next is in
+[the plan](docs/plan.md).
 
 | Path | What |
 |---|---|
