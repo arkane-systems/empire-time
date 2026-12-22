@@ -29,12 +29,11 @@ public sealed record ImperialTime
   {
     Check.Range (value: (int)name, min: (int)HourOrWatch.Mistful, max: (int)HourOrWatch.Foredawn, paramName: nameof (name));
 
-    int length = ImperialTime.MinutesIn (name);
-    int centre = length / 2;
+    (int minMinute, int maxMinute) = ImperialTime.MinuteRange (name: name, isRising: isRising);
 
-    Check.Range (value: minute, min: isRising ? 0 : 1, max: isRising ? centre - 1 : centre,        paramName: nameof (minute));
-    Check.Range (value: pulse,  min: 0,                max: ImperialConstants.PulsesPerMinute - 1, paramName: nameof (pulse));
-    Check.Range (value: moment, min: 0,                max: ImperialConstants.MomentsPerPulse - 1, paramName: nameof (moment));
+    Check.Range (value: minute, min: minMinute, max: maxMinute,                             paramName: nameof (minute));
+    Check.Range (value: pulse,  min: 0,         max: ImperialConstants.PulsesPerMinute - 1, paramName: nameof (pulse));
+    Check.Range (value: moment, min: 0,         max: ImperialConstants.MomentsPerPulse - 1, paramName: nameof (moment));
 
     this.Name     = name;
     this.IsRising = isRising;
@@ -42,7 +41,7 @@ public sealed record ImperialTime
     this.Pulse    = pulse;
     this.Moment   = moment;
 
-    int elapsedMinutes = isRising ? minute : length - minute;
+    int elapsedMinutes = isRising ? minute : ImperialTime.MinutesIn (name) - minute;
 
     this.MomentsSinceDawn = ImperialTime.StartOf (name)                         +
                             elapsedMinutes * ImperialConstants.MomentsPerMinute +
@@ -86,6 +85,25 @@ public sealed record ImperialTime
   internal int MomentsSinceDawn { get; }
 
   /// <summary>
+  ///   Write the time as the long form does, such as <c>Sunheight→34:55.4</c>.
+  /// </summary>
+  /// <param name="options">How to write it, or <see langword="null" /> for the complete time and default symbols.</param>
+  public string ToLongString (TimeFormatOptions? options = null) => ImperialText.FormatTime (time: this, options: options);
+
+  /// <inheritdoc />
+  public override string ToString () => this.ToLongString ();
+
+  /// <summary>
+  ///   Whether an hour or watch has a minute, and a minute has a pulse.
+  /// </summary>
+  internal static bool Exists (HourOrWatch name, bool isRising, int minute, int pulse)
+  {
+    (int minMinute, int maxMinute) = ImperialTime.MinuteRange (name: name, isRising: isRising);
+
+    return (minute >= minMinute) && (minute <= maxMinute) && pulse is >= 0 and < ImperialConstants.PulsesPerMinute;
+  }
+
+  /// <summary>
   ///   The time a number of moments after dawn, which must be less than a cycle.
   /// </summary>
   internal static ImperialTime FromMomentsSinceDawn (int moments)
@@ -107,6 +125,14 @@ public sealed record ImperialTime
                              minute: isRising ? elapsedMinutes : length - elapsedMinutes,
                              pulse: pulse,
                              moment: moment);
+  }
+
+  // Rising minutes run from 0 to just before the centre, and falling ones from the centre to 1.
+  private static (int Min, int Max) MinuteRange (HourOrWatch name, bool isRising)
+  {
+    int centre = ImperialTime.MinutesIn (name) / 2;
+
+    return isRising ? (0, centre - 1) : (1, centre);
   }
 
   private static bool IsWatch (HourOrWatch name) => name >= HourOrWatch.Wineglass;

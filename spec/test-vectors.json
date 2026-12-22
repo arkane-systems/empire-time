@@ -2322,6 +2322,12 @@
     },
     {
       "format": "long",
+      "text": "8161, Dergálmath 1, Mistful←0:00.0",
+      "moments": 4061033791488,
+      "note": "the other acute accent, U+0341"
+    },
+    {
+      "format": "long",
       "text": "-2, Pérúnmot 27, Foredawn→1:71.↋",
       "moments": -622577665,
       "note": "decomposed accents, negative year"

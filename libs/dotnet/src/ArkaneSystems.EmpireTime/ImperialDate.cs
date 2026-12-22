@@ -9,7 +9,8 @@ namespace ArkaneSystems.EmpireTime;
 /// </remarks>
 public sealed record ImperialDate
 {
-  private const int DaysPerMonth  = 27;
+  internal const int DaysPerMonth = 27;
+
   private const int DaysPerWeek   = 9;
   private const int MonthsPerHalf = 6;
 
@@ -191,6 +192,27 @@ public sealed record ImperialDate
 
     return new ImperialDate (year: year, dayOfYear: dayOfYear);
   }
+
+  /// <summary>
+  ///   Whether an instant can reach a year.
+  /// </summary>
+  internal static bool IsYearInRange (int year) => (year >= ImperialDate.MinYear) && (year <= ImperialDate.MaxYear);
+
+  /// <summary>
+  ///   Whether there is such a day of the year, and an instant can reach it.
+  /// </summary>
+  internal static bool Exists (int year, int dayOfYear)
+    => ImperialDate.IsYearInRange (year) && (dayOfYear >= 1) && (dayOfYear <= HarmoniousCalendar.DaysInYear (year));
+
+  /// <summary>
+  ///   Whether a year has an intercalary cycle, and an instant can reach it.
+  /// </summary>
+  internal static bool Exists (int year, Intercalary intercalary)
+    => ImperialDate.IsYearInRange (year) &&
+       ((intercalary != EmpireTime.Intercalary.CalibrationDay) || HarmoniousCalendar.IsLeapYear (year));
+
+  /// <inheritdoc />
+  public override string ToString () => ImperialText.FormatDate (this);
 
   /// <summary>
   ///   The date of a cycle, counted from the epoch.

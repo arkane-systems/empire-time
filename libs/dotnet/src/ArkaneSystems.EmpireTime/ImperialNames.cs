@@ -117,6 +117,14 @@ public static class ImperialNames
     ];
 
   /// <summary>
+  ///   The eight phases of the moon, in the order of <see cref="MoonPhaseName" />.
+  /// </summary>
+  public static IReadOnlyList<string> MoonPhases { get; } =
+    [
+      "new", "waxing crescent", "first quarter", "waxing gibbous", "full", "waning gibbous", "last quarter", "waning crescent",
+    ];
+
+  /// <summary>
   ///   The hours and then the watches, in the order of <see cref="HourOrWatch" />.
   /// </summary>
   internal static IReadOnlyList<HourInfo> HoursAndWatches { get; } = [.. ImperialNames.Hours, .. ImperialNames.Watches];
@@ -150,6 +158,12 @@ public static class ImperialNames
   /// </summary>
   public static string GetToken (this HourOrWatch hourOrWatch)
     => ImperialNames.Find (names: ImperialNames.HoursAndWatches, index: (int)hourOrWatch, paramName: nameof (hourOrWatch)).Token;
+
+  /// <summary>
+  ///   The name of the moon's phase, such as <c>waxing crescent</c>.
+  /// </summary>
+  public static string GetName (this MoonPhaseName phase)
+    => ImperialNames.Find (names: ImperialNames.MoonPhases, index: (int)phase, paramName: nameof (phase));
 
   private static T Find<T> (IReadOnlyList<T> names, int index, string paramName)
     => (index >= 0) && (index < names.Count)

@@ -223,6 +223,7 @@ VALID_TEXT = [
     ("long", "8163, Calibration Day, Mistful←0:00.0", moments_of(8163, 168), "Calibration Day"),
     ("long", "8161, Dergálmath 1, Mistful←0:00.0", moments_of(8161, 4), "composed accents (NFC)"),
     ("long", nfd("8161, Dergálmath 1, Mistful←0:00.0"), moments_of(8161, 4), "decomposed accents (NFD)"),
+    ("long", "8161, Derga\u0341lmath 1, Mistful←0:00.0", moments_of(8161, 4), "the other acute accent, U+0341"),
     ("long", nfd("-2, Pérúnmot 27, Foredawn→1:71.↋"), moments_of(-2, 250) - 1, "decomposed accents, negative year"),
     ("weavetime", "0.0000.0000.0000", 0, "the epoch"),
     ("weavetime", "0000.0000.0000.0000", 0, "the epoch, padded"),
