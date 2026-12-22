@@ -58,6 +58,9 @@ result both matter.
   by 3 but not by 30, for negative years too.
 - `DateTime`, `DateTimeOffset` and Python's `datetime` cannot hold dates
   before year 1. Conversion to them must fail clearly, never clamp.
+- **Regular expressions:** in Python and .NET, `\d` matches digits of any
+  script and `$` allows a trailing newline. The parsers must accept
+  neither (spec 4.5).
 - Names carry accents (`Dergálmath`, `Pérúnmot`). Files are UTF-8, and
   Python on Windows needs `encoding="utf-8"` stated.
 

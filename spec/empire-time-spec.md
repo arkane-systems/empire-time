@@ -284,7 +284,17 @@ Month, day of month and week of the month are empty on intercalary days. Weekday
 
 Every library must pass every case in `test-vectors.json`, and must survive a round trip through each format. The compact form and the complete long form round-trip to the moment, weavetime to the pulse. Add a sweep checking that consecutive cycles from year -100 to 9000 produce consecutive dates.
 
-`test-vectors.json` contains the constants, year starts, leap years, full expected output for named instants, and compact strings that must be rejected. Times are Unix milliseconds. `moon_age_moments` is `age` from section 5.
+`test-vectors.json` contains:
+
+| Key | What |
+|---|---|
+| `constants`, `year_starts`, `leap_years`, `names` | Fixed values and every name, in order |
+| `instants` | Full expected output for named instants. `unix_ms` is Unix milliseconds, `moments` the instant's count |
+| `valid_text` | Text that must be accepted, with the `moments` it gives |
+| `invalid_compact`, `invalid_long`, `invalid_weavetime` | Text that must be rejected |
+| `invalid_fields` | Calendar fields from which construction must fail |
+
+`moon_age_moments` is `age` from section 5. `moon_lit` is `lit`, to be matched within 1e-9. Some strings differ only in Unicode form, so read the file with a JSON parser rather than copying from it.
 
 ## 7. First application: the web page
 
