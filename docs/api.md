@@ -146,5 +146,6 @@ fails, and is never clamped.
 | | TypeScript | C# | Python |
 |---|---|---|---|
 | No such date, time or instant | `RangeError` | `ArgumentOutOfRangeException` | `ValueError` |
+| An instant that the platform's type cannot hold | `RangeError` | `InvalidOperationException` | `OverflowError` |
 | Text in the wrong form | `SyntaxError` | `FormatException` | `ValueError` |
 | Text in the right form, for no such date or time | `RangeError` | `FormatException` | `ValueError` |

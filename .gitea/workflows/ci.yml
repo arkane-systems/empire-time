@@ -55,3 +55,78 @@ jobs:
 
       - name: Check types and test
         run: npm test
+
+  dotnet:
+    name: C#
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: libs/dotnet
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # The runner's job image has no libicu, which .NET needs.
+      - name: Install ICU
+        run: |
+          if command -v sudo > /dev/null; then SUDO=sudo; else SUDO=; fi
+          $SUDO apt-get update -qq
+          $SUDO apt-get install -y -qq libicu-dev
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build (warnings as errors)
+        run: dotnet build EmpireTime.slnx --configuration Release -p:ContinuousIntegrationBuild=true
+
+      - name: Test
+        run: dotnet test --solution EmpireTime.slnx --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/ArkaneSystems.EmpireTime --configuration Release --no-build --output artifacts
+
+  dotnet-style:
+    name: C# style
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: libs/dotnet
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install ICU
+        run: |
+          if command -v sudo > /dev/null; then SUDO=sudo; else SUDO=; fi
+          $SUDO apt-get update -qq
+          $SUDO apt-get install -y -qq libicu-dev
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore tools and packages
+        run: |
+          dotnet tool restore
+          dotnet restore EmpireTime.slnx
+
+      # A Full Cleanup must change nothing. Only the repository's settings may apply, never a machine's own.
+      - name: Check formatting (ReSharper Full Cleanup)
+        run: |
+          dotnet jb cleanupcode EmpireTime.slnx --include="**/*.cs" --disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal" --verbosity=ERROR
+          git diff --exit-code -- '*.cs' || { echo "::error::C# is not in house style. Run Full Cleanup as in CLAUDE.md."; exit 1; }
