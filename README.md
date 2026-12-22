@@ -5,18 +5,20 @@ Associated Worlds setting.
 
 > `8161, Telenith 26, Sunheight→34:55.4`
 
-This repository will hold three libraries that convert between Earth time
-and Imperial time, in TypeScript, C# and Python, and a web page with a
-working Imperial clock.
+This repository holds three libraries that convert between Earth time
+and Imperial time, in TypeScript, C# and Python, and will have a web page
+with a working Imperial clock.
 
-**Status:** the specification, its test vectors and the TypeScript library
-are written; nothing is published yet. See [the plan](docs/plan.md).
+**Status:** the specification, its test vectors and the three libraries are
+written; nothing is published yet. See [the plan](docs/plan.md).
 
 | Path | What |
 |---|---|
 | [`spec/empire-time-spec.md`](spec/empire-time-spec.md) | How the time system works. The authority for everything here |
 | [`spec/test-vectors.json`](spec/test-vectors.json) | Results that every library must reproduce |
 | [`libs/typescript`](libs/typescript/README.md) | The TypeScript library |
+| [`libs/dotnet`](libs/dotnet/README.md) | The C# library |
+| [`libs/python`](libs/python/README.md) | The Python library |
 | [`docs/api.md`](docs/api.md) | The libraries side by side |
 | [`docs/plan.md`](docs/plan.md) | The order of work, and the questions still open |
 

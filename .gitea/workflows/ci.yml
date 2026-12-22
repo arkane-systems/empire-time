@@ -56,6 +56,42 @@ jobs:
       - name: Check types and test
         run: npm test
 
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: libs/python
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install tools
+        run: uv sync --locked
+
+      - name: Check formatting, lint and types
+        run: |
+          uv run ruff format --check
+          uv run ruff check
+          uv run mypy
+
+      - name: Test
+        run: uv run pytest -q
+
+      # The oldest version that the library supports.
+      - name: Test on Python 3.11
+        run: uv run --isolated --python 3.11 pytest -q --deselect tests/test_every.py
+
+      - name: Build
+        run: uv build
+
   dotnet:
     name: C#
     runs-on: ubuntu-latest
