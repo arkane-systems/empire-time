@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
 namespace ArkaneSystems.EmpireTime;
@@ -117,6 +118,117 @@ public readonly record struct ImperialInstant
   }
 
   /// <summary>
+  ///   Read the long form, such as <c>8161, Telenith 26, Sunheight→34:55.4</c>.
+  ///   The weekday may be given after the date, and must then be right. Missing pulses or moments count as zero.
+  /// </summary>
+  /// <exception cref="FormatException">The text is not in this form, or there is no such date or time.</exception>
+  public static ImperialInstant ParseLong (string text)
+  {
+    ArgumentNullException.ThrowIfNull (text);
+
+    return ImperialText.ParseLong (text) ?? throw new FormatException ($"\"{text}\" is not an instant in the long form.");
+  }
+
+  /// <summary>
+  ///   Read the long form, such as <c>8161, Telenith 26, Sunheight→34:55.4</c>, if that is possible.
+  /// </summary>
+  /// <returns>Whether the text was in this form, and gave a date and time that exist.</returns>
+  public static bool TryParseLong ([NotNullWhen (true)] string? text, out ImperialInstant result)
+  {
+    ImperialInstant? instant = text is null ? null : ImperialText.ParseLong (text);
+    result = instant.GetValueOrDefault ();
+
+    return instant.HasValue;
+  }
+
+  /// <summary>
+  ///   Read the compact form, such as <c>8161:164:SHT→34:55.4</c>.
+  ///   It always means Imperial Standard Time.
+  /// </summary>
+  /// <exception cref="FormatException">The text is not in this form, or there is no such date or time.</exception>
+  public static ImperialInstant ParseCompact (string text)
+  {
+    ArgumentNullException.ThrowIfNull (text);
+
+    return ImperialText.ParseCompact (text) ?? throw new FormatException ($"\"{text}\" is not an instant in the compact form.");
+  }
+
+  /// <summary>
+  ///   Read the compact form, such as <c>8161:164:SHT→34:55.4</c>, if that is possible.
+  /// </summary>
+  /// <returns>Whether the text was in this form, and gave a date and time that exist.</returns>
+  public static bool TryParseCompact ([NotNullWhen (true)] string? text, out ImperialInstant result)
+  {
+    ImperialInstant? instant = text is null ? null : ImperialText.ParseCompact (text);
+    result = instant.GetValueOrDefault ();
+
+    return instant.HasValue;
+  }
+
+  /// <summary>
+  ///   Read weavetime, such as <c>65.1022.1168.1063</c>.
+  ///   The result is the first moment of the pulse.
+  /// </summary>
+  /// <exception cref="FormatException">The text is not in this form, or there is no such date or time.</exception>
+  public static ImperialInstant ParseWeavetime (string text)
+  {
+    ArgumentNullException.ThrowIfNull (text);
+
+    return ImperialText.ParseWeavetime (text) ?? throw new FormatException ($"\"{text}\" is not an instant in weavetime.");
+  }
+
+  /// <summary>
+  ///   Read weavetime, such as <c>65.1022.1168.1063</c>, if that is possible.
+  /// </summary>
+  /// <returns>Whether the text was in this form, and gave a date and time that exist.</returns>
+  public static bool TryParseWeavetime ([NotNullWhen (true)] string? text, out ImperialInstant result)
+  {
+    ImperialInstant? instant = text is null ? null : ImperialText.ParseWeavetime (text);
+    result = instant.GetValueOrDefault ();
+
+    return instant.HasValue;
+  }
+
+  /// <summary>
+  ///   Write the long form, such as <c>8161, Telenith 26, Sunheight→34:55.4</c>.
+  /// </summary>
+  /// <param name="options">How to write it, or <see langword="null" /> for the complete form and default symbols.</param>
+  public string ToLongString (LongFormatOptions? options = null) => ImperialText.FormatLong (instant: this, options: options);
+
+  /// <summary>
+  ///   Write the compact form, such as <c>8161:164:SHT→34:55.4</c>. It does not sort in order of time.
+  /// </summary>
+  /// <param name="options">Which symbols to use, or <see langword="null" /> for the defaults.</param>
+  public string ToCompactString (SymbolOptions? options = null) => ImperialText.FormatCompact (instant: this, options: options);
+
+  /// <summary>
+  ///   Write weavetime, such as <c>65.1022.1168.1063</c>: whole pulses since the epoch, in groups of 1,728.
+  /// </summary>
+  /// <param name="options">How to write it, or <see langword="null" /> for no padding.</param>
+  public string ToWeavetimeString (WeavetimeFormatOptions? options = null)
+    => ImperialText.FormatWeavetime (instant: this, options: options);
+
+  /// <summary>
+  ///   The complete long form, with the default symbols.
+  /// </summary>
+  public override string ToString () => this.ToLongString ();
+
+  /// <summary>
+  ///   The time of day on Underside, where day and night are exchanged. The date is the same as on Upperside.
+  /// </summary>
+  /// <remarks>
+  ///   This is for display only. Text that is to be read back is always Imperial Standard Time.
+  /// </remarks>
+  public ImperialTime ToUndersideTime ()
+    => ImperialTime.FromMomentsSinceDawn ((this.Split ().MomentsSinceDawn + ImperialConstants.MomentsPerCycle / 2) %
+                                          ImperialConstants.MomentsPerCycle);
+
+  /// <summary>
+  ///   Seléne's phase.
+  /// </summary>
+  public MoonPhase ToMoonPhase () => MoonPhase.FromMoments (this.Moments);
+
+  /// <summary>
   ///   The first whole Unix millisecond within this instant. Converting it back gives the same instant.
   /// </summary>
   public long ToUnixMilliseconds ()
@@ -172,10 +284,22 @@ public readonly record struct ImperialInstant
   /// </summary>
   public long MomentsSince (ImperialInstant other) => this.Moments - other.Moments;
 
-  private static ImperialInstant Create (Int128 moments, [InvokerParameterName] string paramName)
+  /// <summary>
+  ///   The instant a number of moments after the epoch, or <see langword="null" /> if that is out of range.
+  /// </summary>
+  internal static ImperialInstant? TryCreate (Int128 moments)
     => (moments >= -ImperialInstant.MaxMoments) && (moments <= ImperialInstant.MaxMoments)
          ? new ImperialInstant ((long)moments)
-         : throw ImperialInstant.OutOfRange (value: moments, paramName: paramName);
+         : null;
+
+  /// <summary>
+  ///   The instant with a date and time of day, or <see langword="null" /> if that is out of range.
+  /// </summary>
+  internal static ImperialInstant? TryFromDate (ImperialDate date, ImperialTime time)
+    => ImperialInstant.TryCreate ((Int128)date.Cycle * ImperialConstants.MomentsPerCycle + time.MomentsSinceDawn);
+
+  private static ImperialInstant Create (Int128 moments, [InvokerParameterName] string paramName)
+    => ImperialInstant.TryCreate (moments) ?? throw ImperialInstant.OutOfRange (value: moments, paramName: paramName);
 
   private static ArgumentOutOfRangeException OutOfRange (object value, [InvokerParameterName] string paramName)
     => new (paramName: paramName, actualValue: value, message: "This is beyond the range of an instant.");

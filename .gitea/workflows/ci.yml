@@ -90,6 +90,12 @@ jobs:
       - name: Test
         run: dotnet test --solution EmpireTime.slnx --configuration Release --no-build
 
+      # Small containers often run .NET without ICU, where some of its text functions quietly do less.
+      - name: Test without ICU
+        run: dotnet test --solution EmpireTime.slnx --configuration Release --no-build
+        env:
+          DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "1"
+
       - name: Pack
         run: dotnet pack src/ArkaneSystems.EmpireTime --configuration Release --no-build --output artifacts
 

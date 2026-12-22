@@ -11,6 +11,10 @@ public sealed record Vectors (
   IReadOnlyDictionary<string, bool> LeapYears,
   VectorNames                       Names,
   IReadOnlyList<VectorInstant>      Instants,
+  IReadOnlyList<VectorText>         ValidText,
+  IReadOnlyList<string>             InvalidLong,
+  IReadOnlyList<string>             InvalidCompact,
+  IReadOnlyList<string>             InvalidWeavetime,
   IReadOnlyList<VectorFields>       InvalidFields)
 {
   private static readonly JsonSerializerOptions Options = new ()
@@ -33,7 +37,8 @@ public sealed record VectorNames (
   IReadOnlyList<string>     Intercalaries,
   IReadOnlyList<HourInfo>   Hours,
   IReadOnlyList<HourInfo>   Watches,
-  IReadOnlyList<SeasonInfo> Seasons);
+  IReadOnlyList<SeasonInfo> Seasons,
+  IReadOnlyList<string>     MoonPhases);
 
 public sealed record VectorInstant (string Label, long UnixMs, ExpectedInstant Expected);
 
@@ -52,7 +57,19 @@ public sealed record ExpectedInstant (
   bool    Rising,
   int     Minute,
   int     Pulse,
-  int     Moment);
+  int     Moment,
+  string  Long,
+  string  LongWeekday,
+  string  Compact,
+  string  CompactAscii,
+  string  Weavetime,
+  string  WeavetimePadded,
+  string  UndersideTime,
+  int     MoonAgeMoments,
+  string  MoonPhase,
+  double  MoonLit);
+
+public sealed record VectorText (string Format, string Text, long Moments, string Note);
 
 public sealed record VectorFields (string Label, GivenFields Fields);
 

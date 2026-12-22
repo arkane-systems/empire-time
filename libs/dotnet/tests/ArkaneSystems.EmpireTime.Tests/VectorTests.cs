@@ -20,9 +20,11 @@ public class VectorTests
   {
     IReadOnlyDictionary<string, long> constants = Vectors.Shared.Constants;
 
-    Assert.Equal (expected: ImperialConstants.EpochUnixMilliseconds, actual: constants["epoch_unix_ms"]);
-    Assert.Equal (expected: ImperialConstants.MillisecondsPerCycle,  actual: constants["cycle_ms"]);
-    Assert.Equal (expected: ImperialConstants.MomentsPerCycle,       actual: constants["moments_per_cycle"]);
+    Assert.Equal (expected: ImperialConstants.EpochUnixMilliseconds,    actual: constants["epoch_unix_ms"]);
+    Assert.Equal (expected: ImperialConstants.MillisecondsPerCycle,     actual: constants["cycle_ms"]);
+    Assert.Equal (expected: ImperialConstants.MomentsPerCycle,          actual: constants["moments_per_cycle"]);
+    Assert.Equal (expected: ImperialConstants.FullMoonReferenceMoments, actual: constants["full_moon_reference_moments"]);
+    Assert.Equal (expected: ImperialConstants.MomentsPerLunation,       actual: constants["lunation_moments"]);
   }
 
   [Fact]
@@ -37,6 +39,8 @@ public class VectorTests
     Assert.Equal (expected: names.Hours,         actual: ImperialNames.Hours);
     Assert.Equal (expected: names.Watches,       actual: ImperialNames.Watches);
     Assert.Equal (expected: names.Seasons,       actual: ImperialNames.Seasons);
+    Assert.Equal (expected: names.MoonPhases,    actual: ImperialNames.MoonPhases);
+    Assert.Equal (expected: names.MoonPhases,    actual: Enum.GetValues<MoonPhaseName> ().Select (value => value.GetName ()));
   }
 
   [Fact]
@@ -86,23 +90,36 @@ public class VectorTests
     ImperialDate    date    = instant.Date;
     ImperialTime    time    = instant.Time;
 
-    var actual = new ExpectedInstant (Moments: instant.Moments,
-                                      Year: date.Year,
-                                      DayOfYear: date.DayOfYear,
-                                      Month: date.Month,
-                                      DayOfMonth: date.DayOfMonth,
-                                      Intercalary: date.Intercalary?.GetName (),
-                                      Weekday: date.Weekday?.GetName (),
-                                      WeekOfYear: date.WeekOfYear,
-                                      WeekOfMonth: date.WeekOfMonth,
-                                      Season: date.Season.GetName (),
-                                      Name: time.Name.GetName (),
-                                      Rising: time.IsRising,
-                                      Minute: time.Minute,
-                                      Pulse: time.Pulse,
-                                      Moment: time.Moment);
+    ExpectedInstant actual = expected with
+                             {
+                               Moments = instant.Moments,
+                               Year = date.Year,
+                               DayOfYear = date.DayOfYear,
+                               Month = date.Month,
+                               DayOfMonth = date.DayOfMonth,
+                               Intercalary = date.Intercalary?.GetName (),
+                               Weekday = date.Weekday?.GetName (),
+                               WeekOfYear = date.WeekOfYear,
+                               WeekOfMonth = date.WeekOfMonth,
+                               Season = date.Season.GetName (),
+                               Name = time.Name.GetName (),
+                               Rising = time.IsRising,
+                               Minute = time.Minute,
+                               Pulse = time.Pulse,
+                               Moment = time.Moment,
+                               Long = instant.ToLongString (),
+                               LongWeekday = instant.ToLongString (new LongFormatOptions { Weekday = true }),
+                               Compact = instant.ToCompactString (),
+                               CompactAscii = instant.ToCompactString (new SymbolOptions { Arrows = ArrowStyle.Ascii }),
+                               Weavetime = instant.ToWeavetimeString (),
+                               WeavetimePadded = instant.ToWeavetimeString (new WeavetimeFormatOptions { Padded = true }),
+                               UndersideTime = instant.ToUndersideTime ().ToLongString (),
+                               MoonAgeMoments = instant.ToMoonPhase ().AgeMoments,
+                               MoonPhase = instant.ToMoonPhase ().Name.GetName (),
+                             };
 
-    Assert.Equal (expected: expected, actual: actual);
+    Assert.Equal (expected: expected,         actual: actual);
+    Assert.Equal (expected: expected.MoonLit, actual: instant.ToMoonPhase ().Lit, tolerance: 1e-9);
   }
 
   [Theory]

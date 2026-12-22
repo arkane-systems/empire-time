@@ -36,6 +36,16 @@ public static class ImperialConstants
   public const int MomentsPerCycle = 1_492_992;
 
   /// <summary>
+  ///   Moments in a lunation of Seléne: 13.5 cycles.
+  /// </summary>
+  public const int MomentsPerLunation = 27 * ImperialConstants.MomentsPerCycle / 2;
+
+  /// <summary>
+  ///   The reference full moon, at midnight on the Darkest Night of Year Zero, in moments since the epoch.
+  /// </summary>
+  public const long FullMoonReferenceMoments = 332L * ImperialConstants.MomentsPerCycle + 3 * ImperialConstants.MomentsPerCycle / 4;
+
+  /// <summary>
   ///   Milliseconds in a cycle.
   /// </summary>
   public const int MillisecondsPerCycle = 93_600_000;

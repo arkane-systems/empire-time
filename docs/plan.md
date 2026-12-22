@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 3.1, in review. **Next:** step 3.2.
+**Now:** step 3.2, in review. **Next:** step 4.1.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -85,8 +85,9 @@ years out today and further out for distant dates.
 library and its xUnit v3 tests; the same ground as 2.1. CI jobs for build
 and test, and for style.
 
-**3.2 Text, Underside and moon.** The same ground as 2.2, through .NET's own
-parsing and formatting interfaces where they fit.
+**3.2 Text, Underside and moon.** The same ground as 2.2, with `Parse` and
+`TryParse` in .NET's manner. Not `IParsable`: there are three text forms, and
+it has room for one.
 
 *Technical notes.* .NET 10. The instant is a small immutable value type over
 `long`. Convert from ticks with the exact ratio in section 1.3; every
