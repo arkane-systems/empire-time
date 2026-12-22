@@ -12,6 +12,7 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+docs/designs/clock-faces/empire-time/
 
 # .NET
 bin/

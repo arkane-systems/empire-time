@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clock-faces",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8161", "--bind", "127.0.0.1", "--directory", "docs/designs/clock-faces"],
+      "port": 8161
+    }
+  ]
+}

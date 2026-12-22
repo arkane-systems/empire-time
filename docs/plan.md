@@ -4,7 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 4.3, in review, which completes the libraries. **Next:** step 5.1.
+**Now:** step 5.1; three faces are drawn in `docs/designs/clock-faces`, for
+Alistair to choose from. **Next:** step 5.2.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -14,6 +15,9 @@ applications follow libraries, as Alistair asked.
 
 | # | Question | Proposed answer | Needed by |
 |---|---|---|---|
+| Q9 | Which **face**, or which parts of which? | The three in `docs/designs/clock-faces`. | 5.3 |
+| Q10 | Is **dawn at the top or the foot** of the dial? | The spec is silent. At the foot the sun climbs to noon; at the top it matches the clocks readers know. | 5.3 |
+| Q11 | Does an hour's **name sit in the middle** of its division? | Yes, since a name belongs to the centre of its hour (section 3.2). | 5.3 |
 | Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
 
 ### Answered
