@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 5.1; three faces are drawn in `docs/designs/clock-faces`, for
-Alistair to choose from. **Next:** step 5.2.
+**Now:** step 5.1, in review: the faces are drawn and one is chosen.
+**Next:** step 5.2.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -15,14 +15,11 @@ applications follow libraries, as Alistair asked.
 
 | # | Question | Proposed answer | Needed by |
 |---|---|---|---|
-| Q9 | Which **face**, or which parts of which? | The three in `docs/designs/clock-faces`. | 5.3 |
-| Q10 | Is **dawn at the top or the foot** of the dial? | The spec is silent. At the foot the sun climbs to noon; at the top it matches the clocks readers know. | 5.3 |
-| Q11 | Does an hour's **name sit in the middle** of its division? | Yes, since a name belongs to the centre of its hour (section 3.2). | 5.3 |
 | Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
 
 ### Answered
 
-All decided by Alistair, 2026-12-22; all but Q6 as proposed. The npm package
+All decided by Alistair, 2026-12-22; all but Q6 and Q9 as proposed. The npm package
 is `@arkane-systems/empire-time` and its scope is claimed.
 
 | # | Question | Answer | In the spec |
@@ -34,6 +31,7 @@ is `@arkane-systems/empire-time` and its scope is claimed.
 | Q5 | What does an instant count? | Whole moments since the epoch | 6 |
 | Q6 | Where will readers find it? | On GitHub, at `arkane-systems/empire-time`: a push mirror of Gitea, set up 2026-12-22. Readers seeing the working branches is fine | — |
 | Q7 | What are the packages called? | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | — |
+| Q9 | Which face does the web clock have? | The water garden first. All three designs are kept, for the apps and for a choice of face later | — |
 
 ## Phase 0: the repository
 
@@ -120,11 +118,18 @@ Alistair to choose from. They must answer the spec's hard questions: showing
 day or night at a glance, where the intercalary cycles and Calibration Day
 sit on the rings, and how rising and falling minutes are marked.
 
+Three were drawn as working clocks, and all are kept in
+[`docs/designs/clock-faces`](designs/clock-faces/README.md). Alistair chose
+the water garden for the first web clock on 2026-12-22. Its answers to what
+the spec leaves open belong to that design, not to the canon: dawn is at the
+foot of the dial, and a name sits in the middle of its hour.
+
 **5.2 The page, without the face.** A static page in `apps/web`, in plain
 TypeScript and SVG with no framework. The digital readouts, the moon, the
 legend for the arrows, and the layout for phones. Already a usable clock.
 
-**5.3 The face.** The chosen design, drawn from the time on each repaint.
+**5.3 The face.** The water garden, drawn from the time on each repaint. It
+stays behind one small interface, so that other faces can be added later.
 
 **5.4 Finish.** Text alternatives, reduced motion, contrast, keyboard use,
 relative paths tested from a subdirectory, and a check on real phones.
@@ -145,6 +150,9 @@ with its links to them. The libraries share a version number, tied to the
 spec's.
 
 ## Later
+
+**A choice of face:** the lift lobby and the wireless in the desktop and phone
+apps, and then as an option on the web page.
 
 Out of scope for now (section 8): holidays, when the list is complete;
 Eldraeic script and ideographs; other worlds' calendars; the Windows widget

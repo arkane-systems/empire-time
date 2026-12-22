@@ -20,6 +20,7 @@ written; nothing is published yet. See [the plan](docs/plan.md).
 | [`libs/dotnet`](libs/dotnet/README.md) | The C# library |
 | [`libs/python`](libs/python/README.md) | The Python library |
 | [`docs/api.md`](docs/api.md) | The libraries side by side |
+| [`docs/designs/clock-faces`](docs/designs/clock-faces/README.md) | Three clock faces, by day and by night |
 | [`docs/plan.md`](docs/plan.md) | The order of work, and the questions still open |
 
 ## Licence
