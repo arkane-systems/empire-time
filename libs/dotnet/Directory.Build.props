@@ -5,7 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
 
     <!-- Report the .editorconfig code-style rules (IDE*) during build, not just in the IDE. -->
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

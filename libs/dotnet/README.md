@@ -3,7 +3,9 @@
 Time and dates as they are kept in the Empire of the Star, from the
 Associated Worlds setting. For .NET 10, with no dependencies.
 
-Not published yet.
+```
+dotnet add package ArkaneSystems.EmpireTime
+```
 
 ```csharp
 using ArkaneSystems.EmpireTime;

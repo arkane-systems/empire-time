@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 6.1, in review. **Next:** the accounts and settings listed in
-[`release.md`](release.md), which only Alistair can do, and then step 6.2.
+**Now:** step 6.2, version 1.0.0, released as soon as it is ready and not held
+for Midyear's Day, by Alistair's choice. **Next:** the list under "Later".
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and

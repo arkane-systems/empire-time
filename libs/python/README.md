@@ -3,7 +3,9 @@
 Time and dates as they are kept in the Empire of the Star, from the
 Associated Worlds setting. For Python 3.11 and later, with no dependencies.
 
-Not published yet.
+```
+pip install empire-time
+```
 
 ```python
 from empire_time import ImperialDate, ImperialInstant, Intercalary

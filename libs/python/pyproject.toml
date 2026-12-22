@@ -1,14 +1,12 @@
 [project]
 name = "empire-time"
-version = "0.1.0"
+version = "1.0.0"
 description = "Time and dates as they are kept in the Empire of the Star, from the Associated Worlds setting."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 dependencies = []
 classifiers = [
-    # Refused by PyPI, so that it cannot be published by accident. Remove it to release.
-    "Private :: Do Not Upload",
     "Programming Language :: Python :: 3",
     "Typing :: Typed",
 ]

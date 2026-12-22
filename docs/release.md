@@ -53,8 +53,9 @@ workflow and environment. Its scope must allow new packages.
 **npm** is the awkward one, because it will only trust a workflow for a package
 that already exists. So the first version is staged by hand:
 
-1. Stage a pre-release of the library from your own machine, signed in to npm:
-   `npm stage publish <package>.tgz --access public --tag next`. This makes the
+1. Make a pre-release package, such as `1.0.0-rc.0`, with `npm pack`. Signed in
+   to npm, stage it from your own machine:
+   `npm stage publish ./<package>.tgz --access public --tag next`. This makes the
    package, with a public placeholder version. Do not approve what you staged.
 2. In the package's settings on npmjs.com, *Trusted publishing*, choose GitHub
    Actions and give the same owner, repository, workflow and environment.
