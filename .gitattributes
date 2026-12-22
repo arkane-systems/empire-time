@@ -1,0 +1,7 @@
+# LF everywhere, on Windows too: the test vectors are compared byte for byte.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

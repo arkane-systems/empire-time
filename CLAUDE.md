@@ -1,0 +1,99 @@
+# CLAUDE.md
+
+Guidance for agents working in this repository.
+
+## What this is
+
+Libraries and applications that show time and date as they are kept in
+the Empire of the Star, in Alistair's Associated Worlds setting. It is a
+gift for his readers, so correctness against the canon and a pleasant
+result both matter.
+
+| Path | What |
+|---|---|
+| `spec/empire-time-spec.md` | **The authority.** Read the sections you need before writing code |
+| `spec/test-vectors.json` | Results every library must reproduce. Generated; never edit it by hand |
+| `spec/generate_vectors.py` | Generates the vectors. Not normative, and not a source to port from |
+| `docs/plan.md` | Phases, steps, open questions. Says what is being worked on |
+| `tools/` | Checks shared by the whole repository (Python, standard library only) |
+| `libs/typescript`, `libs/dotnet`, `libs/python` | The libraries. Each is created by its phase |
+| `apps/web` | The web page. Created by its phase |
+
+## How the work is done
+
+- **One branch per step** of the plan (`step/2.1-typescript-core`), one
+  pull request each, merged with a merge commit once CI passes. Do not
+  build ahead of the current step.
+- **The canon is Alistair's.** Where the spec is silent or looks wrong,
+  do not settle it in code: add a question to `docs/plan.md` and ask.
+  When he decides, change the spec first, then the vectors, then the
+  libraries, in one pull request.
+- Rules marked **[project]** in the spec were settled for this project
+  and are not published canon. Mark new ones the same way.
+- **Write each library from the spec, not from another library or the
+  generator.** Independent readings are how mistakes show up. If a
+  library disagrees with a vector, find out which is wrong; do not adjust
+  either to fit.
+- The three libraries offer the same things under the same names, adapted
+  only to each language's casing and customs.
+- Keep `docs/plan.md` and the commands below current as steps finish.
+
+## Traps in the time system
+
+- **Floor, not truncate.** `/` and `%` round towards zero in JavaScript
+  and C#. Dates before the epoch are ordinary and must work.
+- **Integers only**, except the moon's lit fraction. Split off the cycle
+  before multiplying (spec 1.3) or JavaScript loses precision.
+- **Converting back rounds up**, to the first instant inside the moment.
+- **Minutes fall, pulses do not.** In a falling minute the minute counts
+  down while pulses and moments still count up. Falling runs 36 to 1 in an
+  hour, 72 to 1 in a watch; there is no falling 0 and no rising 36 or 72.
+- **The arrows look backwards:** `←` is rising, `→` is falling. ASCII `+`
+  is rising, `-` falling.
+- **The date changes at dawn**, not at midnight. A cycle is 26 Earth hours.
+- **Calibration Day** (day 168 of a leap year) has no month, day of month,
+  weekday or week. The other nine intercalary days have a weekday but no
+  month. Return empty values; never invent any.
+- **Year Zero exists**, and is not a leap year. Leap years are divisible
+  by 3 but not by 30, for negative years too.
+- `DateTime`, `DateTimeOffset` and Python's `datetime` cannot hold dates
+  before year 1. Conversion to them must fail clearly, never clamp.
+- Names carry accents (`Dergálmath`, `Pérúnmot`). Files are UTF-8, and
+  Python on Windows needs `encoding="utf-8"` stated.
+
+## Languages
+
+- **TypeScript:** strict; no runtime dependencies; ES modules.
+- **C#:** the house style, from the `csharp-house-style` skill. Its kit is
+  installed inside `libs/dotnet`, not at the root. ReSharper Full Cleanup
+  is the formatter of record; never `dotnet format whitespace`.
+- **Python:** typed; no runtime dependencies; managed with `uv`.
+
+Tests read `spec/test-vectors.json` where it is. Never copy it.
+
+## Writing
+
+Plain words, short sentences, British spelling in documents. In code,
+identifiers use the spec's own terms (cycle, watch, moment, rising), not
+Earth equivalents. Refer to Alistair by name. Dates are absolute.
+
+## Hosting
+
+The repository is on **Gitea** (`gitea.arkane-systems.lan`), not GitHub:
+use `gt` for pull requests, runs and the API; `gh` does not apply.
+Workflows live in `.gitea/workflows/` and run on `ubuntu-latest`. That
+image has no libicu, so a job that runs .NET must first
+`apt-get install -y libicu-dev`.
+
+CI runs on pull requests to `master` and on pushes to `master`, not on
+working branches. Run the same checks locally before pushing.
+
+## Commands
+
+```powershell
+python tools/check_vectors.py            # vectors match their generator (as CI)
+python tools/check_vectors.py --write    # regenerate them after changing the generator
+```
+
+Do not redirect the generator's output with `>`: the shell may change its
+encoding or line endings.

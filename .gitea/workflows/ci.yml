@@ -1,0 +1,30 @@
+name: CI
+
+# The pull request is the gate, and the push to master checks the merge commit itself. Working branches are not built
+# on every push: run the same commands by hand first (CLAUDE.md, "Commands").
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  spec:
+    name: Test vectors
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check the vectors against their generator
+        run: python3 tools/check_vectors.py
