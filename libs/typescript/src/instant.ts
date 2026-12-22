@@ -2,6 +2,18 @@ import { cycleOfDate, dateOfCycle, type ImperialDate, type ImperialDateInput } f
 import { type ImperialTime, momentsOfTime, timeOfMoments } from "./clock.ts";
 import { EPOCH_UNIX_MILLISECONDS, MILLISECONDS_PER_CYCLE, MOMENTS_PER_CYCLE } from "./constants.ts";
 import { requireSafeInteger } from "./integers.ts";
+import { type MoonPhase, moonPhaseOf } from "./moon.ts";
+import {
+  formatCompact,
+  formatLong,
+  formatWeavetime,
+  type LongFormatOptions,
+  parseCompact,
+  parseLong,
+  parseWeavetime,
+  type SymbolOptions,
+  type WeavetimeFormatOptions,
+} from "./text.ts";
 
 /** Every field of an instant: its date and its time of day. */
 export interface ImperialFields extends ImperialDate, ImperialTime {}
@@ -71,6 +83,34 @@ export class ImperialInstant {
     return new ImperialInstant(cycleOfDate(fields) * MOMENTS_PER_CYCLE + time);
   }
 
+  /**
+   * Read the long form, such as `8161, Telenith 26, Sunheight→34:55.4`.
+   *
+   * The weekday may be given after the date, and must then be right. Missing pulses or moments count as zero. Throws a
+   * `SyntaxError` if the text is not in this form, or a `RangeError` if there is no such date or time.
+   */
+  static parseLong(text: string): ImperialInstant {
+    return ImperialInstant.fromFields(parseLong(text));
+  }
+
+  /**
+   * Read the compact form, such as `8161:164:SHT→34:55.4`. It always means Imperial Standard Time.
+   *
+   * Throws a `SyntaxError` if the text is not in this form, or a `RangeError` if there is no such date or time.
+   */
+  static parseCompact(text: string): ImperialInstant {
+    return ImperialInstant.fromFields(parseCompact(text));
+  }
+
+  /**
+   * Read weavetime, such as `65.1022.1168.1063`, giving the first moment of its pulse.
+   *
+   * Throws a `SyntaxError` if the text is not in this form, or a `RangeError` if a group is too large.
+   */
+  static parseWeavetime(text: string): ImperialInstant {
+    return new ImperialInstant(parseWeavetime(text));
+  }
+
   /** Whole cycles from the epoch to the dawn that began this cycle. */
   get cycle(): number {
     return Math.floor(this.moments / MOMENTS_PER_CYCLE);
@@ -80,6 +120,41 @@ export class ImperialInstant {
   toFields(): ImperialFields {
     const cycle = this.cycle;
     return { ...dateOfCycle(cycle), ...timeOfMoments(this.moments - cycle * MOMENTS_PER_CYCLE) };
+  }
+
+  /**
+   * The time of day on Underside, where day and night are exchanged. The date is the same as on Upperside.
+   *
+   * This is for display only, with `formatTime`. Text that is to be read back is always Imperial Standard Time.
+   */
+  toUndersideTime(): ImperialTime {
+    const within = this.moments - this.cycle * MOMENTS_PER_CYCLE;
+    return timeOfMoments((within + MOMENTS_PER_CYCLE / 2) % MOMENTS_PER_CYCLE);
+  }
+
+  /** Seléne's phase. */
+  toMoonPhase(): MoonPhase {
+    return moonPhaseOf(this.moments);
+  }
+
+  /** Write the long form, such as `8161, Telenith 26, Sunheight→34:55.4`. */
+  toLongString(options: LongFormatOptions = {}): string {
+    return formatLong(this.toFields(), options);
+  }
+
+  /** Write the compact form, such as `8161:164:SHT→34:55.4`. It does not sort in order of time. */
+  toCompactString(options: SymbolOptions = {}): string {
+    return formatCompact(this.toFields(), options);
+  }
+
+  /** Write weavetime, such as `65.1022.1168.1063`: whole pulses since the epoch, in groups of 1,728. */
+  toWeavetimeString(options: WeavetimeFormatOptions = {}): string {
+    return formatWeavetime(this.moments, options);
+  }
+
+  /** The complete long form, with the default symbols. */
+  toString(): string {
+    return this.toLongString();
   }
 
   /**

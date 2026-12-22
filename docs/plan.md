@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** phase 1 and step 2.1, in review. **Next:** step 2.2.
+**Now:** step 2.2, in review. **Next:** step 2.3.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -14,14 +14,13 @@ applications follow libraries, as Alistair asked.
 
 | # | Question | Proposed answer | Needed by |
 |---|---|---|---|
-| Q6 | Where will **readers** find it? Gitea is on the local network only, and the page must link to the libraries. | A public GitHub repository under `arkane-systems`, with GitHub Pages for the clock, and Gitea as the mirror, as for `h2s`. | 6.1 |
 | Q7 | **Package names** for C# and Python? The npm name is settled, below. None is checked for availability yet. | `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | 3.1 and 4.1 |
 | Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
 
 ### Answered
 
-All decided by Alistair, 2026-12-22, as proposed. The npm package is
-`@arkane-systems/empire-time` (part of Q7).
+All decided by Alistair, 2026-12-22; all but Q6 as proposed. The npm package
+is `@arkane-systems/empire-time` (part of Q7), and the scope is claimed.
 
 | # | Question | Answer | In the spec |
 |---|---|---|---|
@@ -30,6 +29,7 @@ All decided by Alistair, 2026-12-22, as proposed. The npm package is
 | Q3 | Do parsers accept incomplete text? | In the long form only; missing parts are zero | 4.5 |
 | Q4 | How forgiving are parsers otherwise? | Either Unicode form of accents, and `’`; nothing else | 4.5 |
 | Q5 | What does an instant count? | Whole moments since the epoch | 6 |
+| Q6 | Where will readers find it? | On GitHub, at `arkane-systems/empire-time`: a push mirror of Gitea, set up 2026-12-22. Readers seeing the working branches is fine | — |
 
 ## Phase 0: the repository
 
@@ -128,8 +128,11 @@ replaceable table, ready for ideographs later.
 
 ## Phase 6: release
 
-**6.1 Public home.** As answered in Q6 to Q8. Move the workflows if the
-repository moves.
+**6.1 Public home.** Workflows in `.github/workflows/` that GitHub runs from
+what the mirror pushes: one to publish the packages when a version tag
+arrives, one to put the page on GitHub Pages. Everyday CI stays on Gitea;
+check that Gitea ignores that folder. Pages must be deployed by the workflow
+and not from a branch made on GitHub, which the mirror would overwrite.
 
 **6.2 Publish.** Version 1.0 of the three packages from one tag, and the page
 with its links to them. The libraries share a version number, tied to the

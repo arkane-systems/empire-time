@@ -257,7 +257,8 @@ INVALID_LONG = [
     "8161, January 26, Sunheight→34:55.4", "8161, Telenith 26, Noon→34:55.4",
     # Weekday
     "8161, Telenith 26, Nyxis, Sunheight→34:55.4", "8163, Calibration Day, Fyrmis, Mistful←0:00.0",
-    "8161, Sulamis, Telenith 26, Sunheight→34:55.4",
+    "8161, Sulamis, Telenith 26, Sunheight→34:55.4", "8161, Telenith 26, Sulamis, Sulamis, Sunheight→34:55.4",
+    "8161, Telenith 26, , Sunheight→34:55.4", "8163, Calibration Day, , Mistful←0:00.0",
     # Not as written by the formatter
     "", "8161, telenith 26, Sunheight→34:55.4", "8161, Dergalmath 1, Mistful←0:00.0",
     "8161, Telenith 26, Sunheight→34:5.4", "8161, Telenith 26, Sunheight→34.4", "8161, Telenith 26, Sunheight→34:",

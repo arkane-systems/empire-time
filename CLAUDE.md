@@ -92,6 +92,11 @@ Workflows live in `.gitea/workflows/` and run on `ubuntu-latest`. That
 image has no libicu, so a job that runs .NET must first
 `apt-get install -y libicu-dev`.
 
+GitHub (`arkane-systems/empire-time`) is a **push mirror**: every branch
+and tag goes there, in public, and anything changed there is overwritten.
+Never push to it. Workflows for GitHub, when there are any, go in
+`.github/workflows/`.
+
 CI runs on pull requests to `master` and on pushes to `master`, not on
 working branches. Run the same checks locally before pushing.
 

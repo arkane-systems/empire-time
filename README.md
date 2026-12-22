@@ -9,8 +9,8 @@ This repository will hold three libraries that convert between Earth time
 and Imperial time, in TypeScript, C# and Python, and a web page with a
 working Imperial clock.
 
-**Status:** the specification and its test vectors are written, and the
-TypeScript library has its core. See [the plan](docs/plan.md).
+**Status:** the specification, its test vectors and the TypeScript library
+are written; nothing is published yet. See [the plan](docs/plan.md).
 
 | Path | What |
 |---|---|
