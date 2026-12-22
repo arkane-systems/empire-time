@@ -43,3 +43,9 @@ instant.to_moon_phase().name  # MoonPhaseName.NEW
 
 How it all works is in the
 [specification](https://github.com/arkane-systems/empire-time/blob/master/spec/empire-time-spec.md).
+
+## Licence
+
+The code is under the MIT licence. The setting, with its calendar and names, is
+© Alistair Young; showing Imperial time with this library needs no further
+permission.

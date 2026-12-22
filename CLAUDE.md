@@ -103,8 +103,10 @@ image has no libicu, so a job that runs .NET must first
 
 GitHub (`arkane-systems/empire-time`) is a **push mirror**: every branch
 and tag goes there, in public, and anything changed there is overwritten.
-Never push to it. Workflows for GitHub, when there are any, go in
-`.github/workflows/`.
+Never push to it. Its workflows are in `.github/workflows/`: `release.yml` runs
+for a version tag, and `page.yml` puts up the web page. Gitea ignores that
+folder, because `.gitea/workflows/` exists. **Never make a version tag** unless
+Alistair asks for a release; see `docs/release.md`.
 
 CI runs on pull requests to `master` and on pushes to `master`, not on
 working branches. Run the same checks locally before pushing.
@@ -113,6 +115,7 @@ working branches. Run the same checks locally before pushing.
 
 ```powershell
 python tools/check_vectors.py            # vectors match their generator (as CI)
+python tools/check_release.py            # versions and licences agree (as CI); add a tag to check for a release
 python tools/check_vectors.py --write    # regenerate them after changing the generator
 
 npm ci                                   # tools for TypeScript

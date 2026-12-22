@@ -1,0 +1,183 @@
+name: Release
+
+# Runs on GitHub when the mirror brings a version tag from Gitea. docs/release.md says how to make a release, and what
+# must be set up first. No registry password is kept anywhere: each registry trusts this workflow, by its file name.
+on:
+  push:
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test the packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check that the packages are ready for this tag
+        run: python3 tools/check_release.py "$GITHUB_REF_NAME"
+
+      - name: Check the vectors against their generator
+        run: python3 tools/check_vectors.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Build and test the TypeScript library
+        run: |
+          npm ci
+          npm run build
+          npm test
+          mkdir -p packages/npm
+          npm pack --workspace libs/typescript --pack-destination packages/npm
+
+      - name: Build and test the C# library
+        working-directory: libs/dotnet
+        run: |
+          dotnet build EmpireTime.slnx --configuration Release -p:ContinuousIntegrationBuild=true
+          dotnet test --solution EmpireTime.slnx --configuration Release --no-build
+          dotnet pack src/ArkaneSystems.EmpireTime --configuration Release --no-build --output ../../packages/nuget
+
+      - name: Build and test the Python library
+        working-directory: libs/python
+        run: |
+          uv sync --locked
+          uv run pytest -q
+          uv build --out-dir ../../packages/pypi
+
+      # uv leaves a .gitignore beside what it builds, which PyPI would refuse.
+      - name: List what will be published
+        run: |
+          rm -f packages/pypi/.gitignore
+          find packages -type f | sort
+
+      - name: Keep the npm package
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm
+          path: packages/npm/
+          if-no-files-found: error
+
+      - name: Keep the NuGet package
+        uses: actions/upload-artifact@v7
+        with:
+          name: nuget
+          path: packages/nuget/
+          if-no-files-found: error
+
+      - name: Keep the PyPI package
+        uses: actions/upload-artifact@v7
+        with:
+          name: pypi
+          path: packages/pypi/
+          if-no-files-found: error
+
+  npm:
+    name: Stage on npm
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Fetch the package
+        uses: actions/download-artifact@v8
+        with:
+          name: npm
+
+      # Staged only: a maintainer then approves it on npmjs.com, with their second factor.
+      - name: Stage
+        run: npm stage publish ./*.tgz --access public
+
+  nuget:
+    name: Publish to NuGet
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Fetch the package
+        uses: actions/download-artifact@v8
+        with:
+          name: nuget
+
+      - name: Sign in to NuGet
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Publish
+        run: dotnet nuget push ./*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Fetch the package
+        uses: actions/download-artifact@v8
+        with:
+          name: pypi
+          path: dist
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  page:
+    name: Page
+    needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/page.yml
