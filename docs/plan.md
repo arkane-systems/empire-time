@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** steps 5.1 and 5.2, in review: the faces are drawn, one is chosen, and
-the page works without it. **Next:** step 5.3.
+**Now:** steps 5.1 to 5.3, in review: the page works, with the water garden on
+it. **Next:** step 5.4.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -134,6 +134,10 @@ loads nothing from any other site.
 
 **5.3 The face.** The water garden, drawn from the time on each repaint. It
 stays behind one small interface, so that other faces can be added later.
+
+Where each part stands is worked out apart from the drawing, so the tests can
+read the clock as a reader would. They do so on every cycle of an ordinary
+year and a leap year, by day and by night, and compare it with the library.
 
 **5.4 Finish.** Text alternatives, reduced motion, contrast, keyboard use,
 relative paths tested from a subdirectory, and a check on real phones.

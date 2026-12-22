@@ -16,6 +16,7 @@
 <body>
 <main>
   <section class="clock">
+    <svg id="face" viewBox="-500 -500 1000 1000" role="img" aria-label="An ornate clock face"></svg>
     <div class="reading">
       <h1>The time in the Empire of the Star</h1>
       <p class="time" id="time">&nbsp;</p>
@@ -51,6 +52,18 @@
       <g fill="#fdf3d8" text-anchor="middle"><text id="strip-name" x="320" y="30" font-size="32"></text><text x="0" y="205" font-size="26">0</text><text id="strip-peak" x="320" y="205" font-size="26"></text><text x="640" y="205" font-size="26">0</text><text x="225" y="152" font-size="28">← rising</text><text x="415" y="152" font-size="28">falling →</text></g>
       <circle id="strip-now" r="13" fill="#ffd257" stroke="#33230b" stroke-width="4"/>
     </svg>
+  </section>
+
+  <section class="face-key" aria-labelledby="key-title">
+    <h2 id="key-title">Everything on this clock rises from the foot</h2>
+    <dl>
+      <div><dt>The main hand</dt><dd>Goes round once for the day, carrying the sun, and once for the night, carrying the moon. Noon and midnight are at the top.</dd></div>
+      <div><dt>The pale hand</dt><dd>Counts the minutes. It climbs the green side to the name of the hour, and falls down the russet side.</dd></div>
+      <div><dt>The red hand</dt><dd>Counts 72 pulses to the minute.</dd></div>
+      <div><dt>The blue ring</dt><dd>Carries Seléne through her phases: new at the foot, full at the top.</dd></div>
+      <div><dt>The brass window</dt><dd>Shows the weekday and the week of the month. Its lily points at the date on the outer ring, where each small mark is a day.</dd></div>
+      <div><dt>The pearls</dt><dd>Are the nine days outside the months. In leap years a tenth jewel stands on the rim for Calibration Day.</dd></div>
+    </dl>
   </section>
 
   <section class="facts" aria-label="About the day and the year">
