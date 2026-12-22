@@ -17,6 +17,16 @@ export interface ExpectedInstant {
   readonly minute: number;
   readonly pulse: number;
   readonly moment: number;
+  readonly long: string;
+  readonly long_weekday: string;
+  readonly compact: string;
+  readonly compact_ascii: string;
+  readonly weavetime: string;
+  readonly weavetime_padded: string;
+  readonly underside_time: string;
+  readonly moon_age_moments: number;
+  readonly moon_phase: string;
+  readonly moon_lit: number;
 }
 
 interface Vectors {
@@ -31,12 +41,22 @@ interface Vectors {
     readonly hours: readonly { readonly name: string; readonly token: string }[];
     readonly watches: readonly { readonly name: string; readonly token: string }[];
     readonly seasons: readonly { readonly name: string; readonly english: string; readonly element: string }[];
+    readonly moon_phases: readonly string[];
   };
   readonly instants: readonly {
     readonly label: string;
     readonly unix_ms: number;
     readonly expected: ExpectedInstant;
   }[];
+  readonly valid_text: readonly {
+    readonly format: "long" | "compact" | "weavetime";
+    readonly text: string;
+    readonly moments: number;
+    readonly note: string;
+  }[];
+  readonly invalid_long: readonly string[];
+  readonly invalid_compact: readonly string[];
+  readonly invalid_weavetime: readonly string[];
   readonly invalid_fields: readonly { readonly label: string; readonly fields: Readonly<Record<string, unknown>> }[];
 }
 

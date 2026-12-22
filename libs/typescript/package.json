@@ -4,6 +4,11 @@
   "private": true,
   "description": "Time and dates as they are kept in the Empire of the Star, from the Associated Worlds setting.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arkane-systems/empire-time.git",
+    "directory": "libs/typescript"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {

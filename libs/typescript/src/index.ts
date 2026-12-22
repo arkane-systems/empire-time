@@ -12,6 +12,13 @@ export {
 } from "./constants.ts";
 export { type ImperialFields, type ImperialFieldsInput, ImperialInstant } from "./instant.ts";
 export {
+  FULL_MOON_REFERENCE_MOMENTS,
+  MOMENTS_PER_LUNATION,
+  MOON_PHASES,
+  type MoonPhase,
+  type MoonPhaseName,
+} from "./moon.ts";
+export {
   HOURS,
   type HourName,
   INTERCALARIES,
@@ -25,3 +32,10 @@ export {
   WEEKDAYS,
   type Weekday,
 } from "./names.ts";
+export {
+  formatTime,
+  type LongFormatOptions,
+  type SymbolOptions,
+  type TimeFormatOptions,
+  type WeavetimeFormatOptions,
+} from "./text.ts";
