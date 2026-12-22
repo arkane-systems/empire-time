@@ -21,7 +21,9 @@ Only Alistair can do these, since they need the accounts.
 
 **The mirror.** Its GitHub token must be allowed to change workflows: the
 `workflow` scope for a classic token, or *Workflows: write* for a fine-grained
-one. Without it, GitHub refuses the push and the mirror stops.
+one. Without it, GitHub refuses the push and the mirror stops. **Done:**
+the present token has it, as the first push of these workflows showed on
+2026-12-22.
 
 **GitHub**, in the repository's settings:
 
