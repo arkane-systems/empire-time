@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** steps 5.1 to 5.4, in review, which complete the web page.
-**Next:** step 6.1.
+**Now:** step 6.1, in review. **Next:** the accounts and settings listed in
+[`release.md`](release.md), which only Alistair can do, and then step 6.2.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -13,9 +13,7 @@ applications follow libraries, as Alistair asked.
 
 ## Questions for Alistair
 
-| # | Question | Proposed answer | Needed by |
-|---|---|---|---|
-| Q8 | Is the **MIT licence** meant to cover the setting's names and text as well as the code? | Alistair's call. If not, a sentence in the README can say so. | 6.1 |
+None are open.
 
 ### Answered
 
@@ -32,6 +30,7 @@ is `@arkane-systems/empire-time` and its scope is claimed.
 | Q6 | Where will readers find it? | On GitHub, at `arkane-systems/empire-time`: a push mirror of Gitea, set up 2026-12-22. Readers seeing the working branches is fine | — |
 | Q7 | What are the packages called? | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | — |
 | Q9 | Which face does the web clock have? | The water garden first. All three designs are kept, for the apps and for a choice of face later | — |
+| Q8 | Does the MIT licence cover the setting's names and text? | No, only the code. The rest is © Alistair Young, claimed but not so strictly as to deter fan writers | Its first lines |
 
 ## Phase 0: the repository
 
@@ -158,6 +157,11 @@ what the mirror pushes: one to publish the packages when a version tag
 arrives, one to put the page on GitHub Pages. Everyday CI stays on Gitea;
 check that Gitea ignores that folder. Pages must be deployed by the workflow
 and not from a branch made on GitHub, which the mirror would overwrite.
+
+Written on 2026-12-22, and rehearsed in a throwaway copy as version 1.0.0: all
+three packages built and passed their tests. How it works, and what must be set
+up first, is in [`release.md`](release.md). A tag cannot publish anything until
+the marks against accidental publishing are taken out, in step 6.2.
 
 **6.2 Publish.** Version 1.0 of the three packages from one tag, and the page
 with its links to them. The libraries share a version number, tied to the

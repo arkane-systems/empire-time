@@ -22,6 +22,7 @@ written, and the web page is being built. Nothing is published yet. See [the pla
 | [`apps/web`](apps/web) | The web page |
 | [`docs/api.md`](docs/api.md) | The libraries side by side |
 | [`docs/designs/clock-faces`](docs/designs/clock-faces/README.md) | Three clock faces, by day and by night |
+| [`docs/release.md`](docs/release.md) | How to make a release |
 | [`docs/plan.md`](docs/plan.md) | The order of work, and the questions still open |
 
 ## Credits
@@ -33,4 +34,11 @@ Claude, Anthropic's AI model, working with Alistair.
 
 ## Licence
 
-MIT; see [LICENSE](LICENSE).
+The **code** is under the MIT licence; see [LICENSE](LICENSE). That is the
+libraries, the web page, the drawings of the clock faces and the tools.
+
+The **setting** is not. The Empire of the Star, its calendar, its names and what
+they mean, and the text of the specification are © Alistair Young. Showing
+Imperial time in your own programs is what the libraries are for, and needs no
+further permission. Nor is any of this meant to put off anyone writing fan
+fiction.

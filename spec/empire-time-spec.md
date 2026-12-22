@@ -1,6 +1,6 @@
 # Empire Time: specification
 
-Version 1.0, 2026-12-22.
+Version 1.0, 2026-12-22. © Alistair Young. This document is not covered by the MIT licence of the code beside it.
 
 This describes how time and dates are kept in the Empire of the Star, precisely enough to build libraries and a clock from. `test-vectors.json` holds the expected results that every library must reproduce. `generate_vectors.py` regenerates that file and is a convenience only; where it disagrees with this document, this document wins.
 

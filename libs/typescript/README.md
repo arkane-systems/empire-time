@@ -42,4 +42,10 @@ instant.toMoonPhase().name; //            "new"
 - Anything out of range throws a `RangeError`. Text that is not in the form
   asked for throws a `SyntaxError`.
 
-How it all works is in the [specification](../../spec/empire-time-spec.md).
+How it all works is in the [specification](https://github.com/arkane-systems/empire-time/blob/master/spec/empire-time-spec.md).
+
+## Licence
+
+The code is under the MIT licence. The setting, with its calendar and names, is
+© Alistair Young; showing Imperial time with this library needs no further
+permission.
