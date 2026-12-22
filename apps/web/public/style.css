@@ -104,10 +104,14 @@ a:hover {
   fill: #33230b;
 }
 
+.reading {
+  container-type: inline-size;
+}
 .time {
   margin: 0.35em 0 0;
   color: var(--gold);
-  font: 400 clamp(2rem, 7.2vw, 3.1rem) / 1.1 var(--display);
+  /* Sized to its column, so that the longest name fits on one line. */
+  font: 400 clamp(1.3rem, 10cqi, 3.1rem) / 1.1 var(--display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
