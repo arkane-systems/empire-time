@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Proposals for step 5.1. To run: npm run build at the root, copy libs/typescript/dist/*.js
+     to empire-time/ here, and serve this folder. The copy is not kept in Git. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Imperial clock faces</title>
+<meta name="claude:search" content="Three working designs for an analogue clock that keeps the time and calendar of the Empire of the Star: one Art Nouveau, one Art Deco and one Streamline Moderne. Each runs live, and buttons set all three to dawn, midnight, Calibration Day and other awkward moments so they can be compared.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Josefin+Sans:wght@400;600&family=Poiret+One&family=Righteous&family=Yellowtail&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d2f33;color:#f7efd9;font:17px/1.55 "Josefin Sans","Century Gothic",sans-serif}
+section,header,footer{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:400;text-wrap:balance}
+h1{font:400 clamp(34px,5vw,50px)/1.05 Federo,"Gill Sans",sans-serif}
+h2{font-size:clamp(32px,4.4vw,46px)}
+p{margin:.7em 0;max-width:62ch}
+header{padding-bottom:8px}
+.bar{position:sticky;top:0;z-index:5;background:#0a2023;color:#f7efd9;padding:10px max(5vw,16px);border-bottom:1px solid #b98a35}
+.bar .in{display:grid;gap:8px}
+.now{font-size:clamp(16px,2.3vw,21px);font-weight:600;font-variant-numeric:tabular-nums;min-height:1.5em}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button,select{flex:none;min-height:44px;padding:4px 14px 0;font:600 16px/1 inherit;font-family:inherit;color:inherit;background:#173d41;border:1px solid #4e7c7c;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#e9c56c;border-color:#e9c56c;color:#1a1608}
+:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+.tune{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.tune label{display:flex;gap:10px;align-items:center}
+.tune label:first-child{flex:1 1 260px}
+input[type=range]{flex:1;min-height:44px;accent-color:#e9c56c}
+.face .in{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);align-items:start}
+.face svg{display:block;width:100%;max-width:min(760px,96vh);height:auto;margin:auto;aspect-ratio:1}
+dl{margin:18px 0 0}dt{font-weight:600;margin-top:14px;font-size:18px}dd{margin:2px 0 0;max-width:56ch}
+#nouveau{background:#0d2f33}#nouveau h2{font-family:Federo,"Gill Sans",sans-serif}
+#deco{background:#a5d0c0;color:#10201c}#deco h2{font-family:"Poiret One","Josefin Sans",sans-serif;font-weight:700}
+#streamline{background:#f08a68;color:#2a0f08}#streamline h2{font-family:Righteous,Futura,sans-serif}
+#streamline :focus-visible,#deco :focus-visible{outline-color:#000}
+footer{background:#121417}
+footer h2{font-family:"Poiret One","Josefin Sans",sans-serif;font-weight:700}
+ol{padding-left:1.2em;max-width:70ch}li{margin:.8em 0}li b{font-weight:600}
+@media(max-width:820px){.face .in{grid-template-columns:minmax(0,1fr)}.face svg{max-width:680px}}
+@media(max-width:820px),(max-height:899px){.bar{position:static}}
+@media(max-width:600px){.face{padding-inline:8px}.face .words,header,footer{padding-inline:12px}}
+@media(min-width:821px) and (min-height:900px){.face svg{max-width:min(760px,calc(100vh - 200px))}.face{scroll-margin-top:165px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Three faces for an Imperial clock</h1>
+<p>All three are running now, from the real library. Set them to the awkward moments below and see which one you can still read.</p>
+</div></header>
+
+<div class="bar"><div class="in">
+<div class="now" id="now"></div>
+<div class="row" id="presets"></div>
+<div class="tune"><label for="turn">Turn the hands <input id="turn" type="range" min="0" max="1492991" step="1"></label>
+<label for="speed">Speed <select id="speed"><option value="1">true</option><option value="60">60 times</option><option value="3600">an hour a second</option><option value="93600">a cycle a second</option></select></label></div>
+</div></div>
+
+<section class="face" id="nouveau"><div class="in"><svg viewBox="-500 -500 1000 1000" role="img"></svg><div class="words">
+<h2>The water garden</h2>
+<p>Art Nouveau: brass whiplash, enamel and leaded glass. Everything starts at the foot of the dial and climbs to the top. The sun is highest at noon, the moon is highest when full, and midsummer crowns the year.</p>
+<dl>
+<dt>Day or night</dt><dd>The glass follows the sky through the whole cycle. The main hand carries a sun by day and a moon by night, and the names change with it.</dd>
+<dt>Rising and falling</dt><dd>The minute hand really rises, up the budding green side, then falls down the side where the leaves drop. The name of the hour is at the top of its climb.</dd>
+<dt>Month and date</dt><dd>The whole ring mechanism turns, as you described. Its lily points at the date: one degree for each day of a month, four for each day outside them, which makes a circle exactly.</dd>
+<dt>Days outside the months</dt><dd>Pearls set in the bezel, six at the foot and three at the crown. Calibration Day is a tenth, on the outer edge, fitted only in leap years.</dd>
+</dl></div></div></section>
+
+<section class="face" id="deco"><div class="in"><svg viewBox="-500 -500 1000 1000" role="img"></svg><div class="words">
+<h2>The lift lobby</h2>
+<p>Art Deco: black lacquer, brass and jade. It is the plainest to read. Month, week and weekday turn behind one fixed index, so the date is always upright at the top.</p>
+<dl>
+<dt>Day or night</dt><dd>At dusk the dial changes from ivory and brass to black and silver. Twelve hour names give way to six watches, and the one in force is filled in.</dd>
+<dt>Rising and falling</dt><dd>Falling minutes are numbered in red, and the lower right corner shows the sign itself.</dd>
+<dt>Month and date</dt><dd>A third ring for the month. The day of the month appears beside it in the index.</dd>
+<dt>Days outside the months</dt><dd>Each has a narrow plate of its own on the month ring, and Calibration Day’s is red. The week ring has a fifth place, “no month”, and the weekday ring a tenth, “no weekday”.</dd>
+</dl></div></div></section>
+
+<section class="face" id="streamline"><div class="in"><svg viewBox="-500 -500 1000 1000" role="img"></svg><div class="words">
+<h2>The wireless</h2>
+<p>Streamline Moderne, a generation later: chrome, Bakelite and a rocket. You tune in the date on the scale below, like a station.</p>
+<dl>
+<dt>Day or night</dt><dd>A window on a city. The sun or moon crosses the sky, the sky changes colour and the lights come on. The moon’s phase shows only at night, when it is up.</dd>
+<dt>Rising and falling</dt><dd>The minute is a rocket. It climbs from its pad to the name of the hour, turns over, and comes down tail first, as a proper rocket should.</dd>
+<dt>Month and date</dt><dd>A needle on a straight scale of the year, with the date on the badge above. This departs from the spec, which asks for a turning mechanism or a third ring.</dd>
+<dt>Days outside the months</dt><dd>They fall where they belong on the scale: at both ends and in the middle. A lamp on the left lights in a leap year.</dd>
+</dl></div></div></section>
+
+<footer><div class="in">
+<h2>Three things to settle</h2>
+<ol>
+<li><b>Which face?</b> The mechanisms and the ornament come apart, so “the lift lobby with the rocket” is a fair answer.</li>
+<li><b>Is dawn at the top or the foot?</b> The spec doesn’t say. The water garden puts it at the foot, so the sun climbs. The other two put it at the top, where the hands of our own clocks begin.</li>
+<li><b>Do the names sit in the middle of their hour?</b> All three put them there, since an hour’s name belongs to its centre. The main hand points straight at “Courtly” when it is exactly Courtly.</li>
+</ol>
+<p>The names of the faces are only labels for this page. Every design keeps the 12 major and 96 minor divisions, the two moving rings and the moon.</p>
+</div></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>
