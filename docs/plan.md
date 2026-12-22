@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** steps 5.1 and 5.2, in review: the faces are drawn, one is chosen, and
-the page works without it. **Next:** step 5.3.
+**Now:** steps 5.1 to 5.3, in review: the page works, with the water garden on
+it. **Next:** step 5.4.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -135,6 +135,10 @@ loads nothing from any other site.
 **5.3 The face.** The water garden, drawn from the time on each repaint. It
 stays behind one small interface, so that other faces can be added later.
 
+Where each part stands is worked out apart from the drawing, so the tests can
+read the clock as a reader would. They do so on every cycle of an ordinary
+year and a leap year, by day and by night, and compare it with the library.
+
 **5.4 Finish.** Text alternatives, reduced motion, contrast, keyboard use,
 relative paths tested from a subdirectory, and a check on real phones.
 
@@ -157,6 +161,23 @@ spec's.
 
 **A choice of face:** the lift lobby and the wireless in the desktop and phone
 apps, and then as an option on the web page.
+
+**A weavetime face:** a fourth choice, to be designed when the apps get their
+themes. This is Alistair's idea, of 2026-12-22. The first three faces are all
+Imperial Standard Time clocks, with weavetime among the readouts beneath. This
+one turns that round: weavetime is what the face shows, and IST is one of the
+readouts. The style is digital and of cyberspace, but still elegant, for those
+who live on the dataweave rather more than in the physical world.
+
+Notes for whoever designs it:
+
+- Weavetime has a rhythm of its own (section 4.4). A kilopulse is 21 minutes
+  40 seconds, a megapulse is 24 cycles, and a gigapulse is about 124 Imperial
+  years. A cycle is 72 kilopulses. Each group counts 1,728, which is 12³.
+- It has no day or night, no rising or falling, and no calendar, so nothing on
+  the face needs to show them.
+- The readouts must then depend on the face. The page now always puts IST
+  first.
 
 Out of scope for now (section 8): holidays, when the list is complete;
 Eldraeic script and ideographs; other worlds' calendars; the Windows widget

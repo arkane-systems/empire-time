@@ -81,10 +81,37 @@ a:hover {
   outline-offset: 3px;
 }
 
+.clock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.5vw, 56px);
+  align-items: center;
+}
+#face {
+  display: block;
+  width: 100%;
+  max-width: calc(100vh - 56px);
+  margin: auto;
+  aspect-ratio: 1;
+}
+.water-garden {
+  font-family: var(--display);
+}
+.water-garden .cream {
+  fill: #fdf3d8;
+}
+.water-garden .ink {
+  fill: #33230b;
+}
+
+.reading {
+  container-type: inline-size;
+}
 .time {
   margin: 0.35em 0 0;
   color: var(--gold);
-  font: 400 clamp(2rem, 7.2vw, 3.1rem) / 1.1 var(--display);
+  /* Sized to its column, so that the longest name fits on one line. */
+  font: 400 clamp(1.3rem, 10cqi, 3.1rem) / 1.1 var(--display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -95,20 +122,20 @@ a:hover {
 .season {
   margin: 0.2em 0 0;
 }
-dl {
+.reading dl {
   margin: 1.4em 0 0;
 }
-dl div {
+.reading dl div {
   display: grid;
-  grid-template-columns: 8.4em minmax(0, 1fr);
+  grid-template-columns: 7.6em minmax(0, 1fr);
   gap: 12px;
   padding: 9px 0 6px;
   border-top: 1px solid #3b6466;
 }
-dt {
+.reading dt {
   color: #c5d9d3;
 }
-dd {
+.reading dd {
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -156,6 +183,22 @@ dd {
   color: var(--gold);
   font-size: 1.3em;
 }
+.face-key dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 22px 48px;
+  margin: 26px 0 0;
+}
+.face-key dt {
+  color: var(--gold);
+  font: 400 1.45rem / 1.2 var(--display);
+}
+.face-key dd {
+  margin: 4px 0 0;
+}
+.facts {
+  background: #14264f;
+}
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
@@ -189,13 +232,23 @@ footer {
   border-top: 1px solid #3b6466;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
+  .clock {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 12px;
+  }
   .arrows {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 420px) {
-  dl div {
+  .clock {
+    padding-inline: 8px;
+  }
+  .reading {
+    padding-inline: 8px;
+  }
+  .reading dl div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
