@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/*.md", "!spec", "!package-lock.json"]
+    "includes": ["*.json", "!package-lock.json", "libs/typescript/**"]
   },
   "formatter": {
     "indentStyle": "space",

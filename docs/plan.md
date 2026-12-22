@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 2.3, in review. **Next:** step 3.1.
+**Now:** step 3.1, in review. **Next:** step 3.2.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and

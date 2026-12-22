@@ -18,7 +18,8 @@ result both matter.
 | `docs/plan.md` | Phases, steps, open questions. Says what is being worked on |
 | `tools/` | Checks shared by the whole repository (Python, standard library only) |
 | `libs/typescript` | The TypeScript library, an npm workspace of the root `package.json` |
-| `libs/dotnet`, `libs/python` | The other libraries. Each is created by its phase |
+| `libs/dotnet` | The C# library: its solution, house style kit and tests |
+| `libs/python` | The Python library. Created by its phase |
 | `apps/web` | The web page. Created by its phase |
 
 ## How the work is done
@@ -74,7 +75,8 @@ result both matter.
   `.ts`. Biome formats and lints code, never the Markdown.
 - **C#:** the house style, from the `csharp-house-style` skill. Its kit is
   installed inside `libs/dotnet`, not at the root. ReSharper Full Cleanup
-  is the formatter of record; never `dotnet format whitespace`.
+  is the formatter of record; never `dotnet format whitespace`. It takes a
+  minute, and CI fails if it would change anything. Overflow is checked.
 - **Python:** typed; no runtime dependencies; managed with `uv`.
 
 Tests read `spec/test-vectors.json` where it is. Never copy it.
@@ -112,6 +114,13 @@ npm run fix                              # format and lint; `npm run check` only
 npm run build
 npm test                                 # types, then every test
 node --test libs/typescript/test/vectors.test.ts    # one file
+
+cd libs/dotnet                           # C#; global.json there chooses the test runner
+dotnet tool restore
+dotnet build EmpireTime.slnx -c Release -p:ContinuousIntegrationBuild=true    # as CI
+dotnet test --solution EmpireTime.slnx
+dotnet test --solution EmpireTime.slnx --filter-class "*InstantTests"
+dotnet jb cleanupcode EmpireTime.slnx --include="**/*.cs" --disable-settings-layers="GlobalAll;GlobalPerProduct;SolutionPersonal;ProjectPersonal"
 ```
 
 Do not redirect the generator's output with `>`: the shell may change its

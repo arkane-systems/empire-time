@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- Test classes and methods are self-describing; don't require XML docs. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="..\..\src\ArkaneSystems.EmpireTime\ArkaneSystems.EmpireTime.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The shared vectors, read from where the specification keeps them. The build copies them; nobody else should. -->
+    <None Include="..\..\..\..\spec\test-vectors.json" Link="test-vectors.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
