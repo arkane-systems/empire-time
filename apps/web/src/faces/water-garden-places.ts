@@ -1,6 +1,6 @@
-import { MONTHS, WEEKDAYS } from "@arkane-systems/empire-time";
+import { MONTHS } from "@arkane-systems/empire-time";
 import type { ClockState } from "../state.ts";
-import { range } from "./kit.ts";
+import { WEEK_PLACES, WEEKDAY_PLACES, weekdayPlace, weekPlace } from "./shared-places.ts";
 
 // Where everything on the water garden stands, in degrees clockwise from the top. Each part starts at the foot of the
 // dial and climbs to the top, so half-way through anything is always at the crown.
@@ -31,10 +31,6 @@ export const JEWELS: readonly number[] = DAYS_OUTSIDE.map(dayAngle);
 /** Calibration Day has no room of its own: its jewel stands between Midyear's Day and 2nd Periast. */
 export const CALIBRATION_JEWEL = FOOT * 2 + OUTSIDE / 2;
 
-/** The rings have a place for each weekday and each week of the month, and one more for the days that have neither. */
-export const WEEKDAY_PLACES = WEEKDAYS.length + 1;
-export const WEEK_PLACES = 5;
-
 export interface Places {
   /** The lily, which points at the date and carries the window over the two rings. */
   readonly carriage: number;
@@ -53,13 +49,11 @@ export const placesOf = ({ fields, leap, moon, half, unit, minute }: ClockState)
   const calibration = fields.intercalary === "Calibration Day";
   const day = leap && fields.dayOfYear > 168 ? fields.dayOfYear - 1 : fields.dayOfYear;
   const carriage = calibration ? CALIBRATION_JEWEL : dayAngle(day);
-  const weekday = fields.weekday === null ? WEEKDAYS.length : WEEKDAYS.indexOf(fields.weekday);
-  const week = fields.weekOfMonth === null ? WEEK_PLACES - 1 : fields.weekOfMonth - 1;
   const jewel = DAYS_OUTSIDE.indexOf(day);
   return {
     carriage,
-    weekdays: carriage - (weekday * 360) / WEEKDAY_PLACES,
-    weeks: carriage - (week * 360) / WEEK_PLACES,
+    weekdays: carriage - (weekdayPlace(fields) * 360) / WEEKDAY_PLACES,
+    weeks: carriage - (weekPlace(fields) * 360) / WEEK_PLACES,
     moon: FOOT + moon.phase * 360,
     mainHand: FOOT + half * 360,
     minuteHand: FOOT + unit * 360,
@@ -68,6 +62,3 @@ export const placesOf = ({ fields, leap, moon, half, unit, minute }: ClockState)
     calibration: calibration ? "lit" : leap ? "present" : "absent",
   };
 };
-
-/** The minutes at each eighth of the minute ring: up to the name of the hour, and down again. */
-export const minuteNumbers = (night: boolean): number[] => range(8, (i) => (i <= 4 ? i : 8 - i) * (night ? 18 : 9));

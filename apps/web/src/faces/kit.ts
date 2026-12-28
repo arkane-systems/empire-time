@@ -43,6 +43,24 @@ export const spokes = (outer: number, inner: number, angles: readonly number[]):
   angles.map((angle) => `M${place(inner, angle)}L${place(outer, angle)}`).join("");
 export const divisions = (count: number): number[] => range(count, (i) => (i * 360) / count);
 
+export interface LabelOptions {
+  readonly fill?: string;
+  /** Names the text, so that `parts` can find it. */
+  readonly part?: string;
+  readonly more?: string;
+}
+/** Text centred on a point. */
+export const label = (
+  text: string,
+  [x, y]: Point,
+  size: number,
+  { fill, part, more = "" }: LabelOptions = {},
+): string => {
+  const colour = fill === undefined ? "" : ` fill="${fill}"`;
+  const name = part === undefined ? "" : ` data-part="${part}"`;
+  return `<text x="${x}" y="${round(y + size * 0.35)}" font-size="${size}" text-anchor="middle"${colour}${name} ${more}>${text}</text>`;
+};
+
 export interface ArcTextOptions {
   /** Sets the text to be read from below the centre. */
   readonly flip?: boolean;

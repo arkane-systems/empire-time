@@ -25,16 +25,8 @@ import {
   Turner,
   whiplash,
 } from "./kit.ts";
-import {
-  CALIBRATION_JEWEL,
-  JEWELS,
-  MONTH_SEASONS,
-  MONTH_STARTS,
-  minuteNumbers,
-  placesOf,
-  WEEK_PLACES,
-  WEEKDAY_PLACES,
-} from "./water-garden-places.ts";
+import { minuteNumbers, WEEK_PLACES, WEEKDAY_PLACES } from "./shared-places.ts";
+import { CALIBRATION_JEWEL, JEWELS, MONTH_SEASONS, MONTH_STARTS, placesOf } from "./water-garden-places.ts";
 
 const INK = "#33230b";
 const LINE = "#4a3210";
