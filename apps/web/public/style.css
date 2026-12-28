@@ -444,6 +444,12 @@ a:hover {
 .facts.four {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
 }
+/* A reader who has it already need not be told how to get it. */
+@media (display-mode: standalone) {
+  .keep {
+    display: none;
+  }
+}
 .libraries {
   background: var(--deep);
 }

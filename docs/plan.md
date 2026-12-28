@@ -4,7 +4,7 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 8.3, choosing a face. **Next:** step 8.4, the page on a phone.
+**Now:** step 8.4, the page on a phone. **Next:** phase 9, the Windows app.
 Version 1.0.0 was tagged on 2026-12-22.
 
 Each step is one branch and one pull request, and ends with its checks
@@ -260,6 +260,11 @@ wireless have pages of their own to match.
 kept on the device so that the clock runs without a connection. A reader adds
 the page to the Home Screen and it opens like an app, on an iPhone or on
 Android.
+
+A worker (`apps/web/worker.js`) keeps the copy. The page always comes from one
+whole version. A reader who returns after an update sees the old one until the
+page is next out of sight, or opened again. No copy is kept on a local server,
+where it would get in the way of work on the page.
 
 ## Phase 9: the Windows desktop app
 

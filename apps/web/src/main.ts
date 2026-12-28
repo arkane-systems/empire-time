@@ -2,6 +2,7 @@ import type { Face, MoveFace } from "./faces/face.ts";
 import { FACES } from "./faces/index.ts";
 import { hourStrip } from "./hour-strip.ts";
 import { moonPath } from "./moon.ts";
+import { keepCopy } from "./offline.ts";
 import { readouts } from "./readouts.ts";
 import { type ClockState, stateAt } from "./state.ts";
 import { showTips } from "./tips.ts";
@@ -149,3 +150,4 @@ choices.addEventListener("change", (event) => {
 });
 // At once, rather than on the next repaint, which a page in the background may not have for some time.
 draw(performance.now());
+keepCopy();
