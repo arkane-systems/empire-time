@@ -327,6 +327,14 @@ Notes for the designer:
 - The rings need a position for the intercalary cycles, and one for Calibration Day, which has no weekday either.
 - No ideographs or Eldraeic numerals exist yet. Use names or tokens, and keep them replaceable.
 
+### 7.2 A weavetime face [project]
+
+A second kind of face shows weavetime (section 4.4) and puts IST among the readouts. It need not be analogue, and does not show day or night, rising or falling, or the calendar.
+
+- It gives all four groups in figures, in base 10, and these are always exact.
+- Whatever else it draws may count in twelves, since a group is 12 x 12 x 12. It may run a few pulses behind the figures for the sake of the picture, but must then catch up.
+- It may quietly mark every 72 kilopulses, which is one cycle. In every megapulse the first such mark is at its start, and each falls exactly at dawn.
+
 ## 8. Out of scope for now
 
 - Holidays. The list is incomplete and will come in a later revision.
