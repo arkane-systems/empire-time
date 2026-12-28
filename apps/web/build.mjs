@@ -21,6 +21,7 @@ const FONTS = [
   ["federo", "federo-latin-400-normal"],
   ["josefin-sans", "josefin-sans-latin-400-normal"],
   ["josefin-sans", "josefin-sans-latin-600-normal"],
+  ["poiret-one", "poiret-one-latin-400-normal"],
   ["righteous", "righteous-latin-400-normal"],
   ["yellowtail", "yellowtail-latin-400-normal"],
   ["jura", "jura-latin-400-normal"],

@@ -4,8 +4,8 @@ Three working designs for an Imperial clock, drawn for step 5.1 of
 [the plan](../../plan.md) on 2026-12-22, and a fourth for weavetime, begun
 since. **All are to be kept.**
 Alistair chose the water garden for the first web clock, and can see all of
-them existing in different places in the setting. The others are meant for
-the desktop and phone apps, and for a choice of face on the web page later.
+them existing in different places in the setting. The web page now offers all
+four, and so will the desktop app.
 
 The names are working labels, not canon. The pictures show Highmorn←21:15 on
 Calencail 14 and Moonheight←30:50 on Gradakhmath 21, both in 8161.

@@ -16,6 +16,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Poiret One";
+  src: url("./fonts/poiret-one-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: Righteous;
   src: url("./fonts/righteous-latin-400-normal.woff2") format("woff2");
   font-display: swap;
@@ -55,8 +60,52 @@
   --on-accent: #231a08;
   --bright: #fff;
   --line: #3b6466;
+  --month: #c1913c;
+  --outside: #e8dcc0;
+  --panel-ink: #f9f0d9;
+  --panel-accent: #f0cd78;
+  --panel-bright: #fff;
   --display: Federo, "Gill Sans", "Trebuchet MS", sans-serif;
+  --display-weight: 400;
   --body: "Josefin Sans", "Century Gothic", sans-serif;
+}
+/* Jade walls, with the lift lobby's black lacquer and brass on them. */
+:root[data-theme="lift-lobby"] {
+  color-scheme: light;
+  --page: #a5d0c0;
+  --panel: #121417;
+  --deep: #8fbfae;
+  --ink: #10201c;
+  --soft: #27453d;
+  --accent: #0b463e;
+  --on-accent: #f7ecc8;
+  --bright: #000;
+  --line: #6aa08f;
+  --month: #0f5a50;
+  --outside: #b9261b;
+  --panel-ink: #f7ecc8;
+  --panel-accent: #e3bf6a;
+  --display: "Poiret One", "Josefin Sans", "Century Gothic", sans-serif;
+  /* It has one weight, too thin to read when small, so the browser thickens it. */
+  --display-weight: 700;
+}
+/* A coral kitchen, where the wireless stands. */
+:root[data-theme="wireless"] {
+  color-scheme: light;
+  --page: #f08a68;
+  --panel: #0b4a47;
+  --deep: #e57b58;
+  --ink: #2a0f08;
+  --soft: #4d1c10;
+  --accent: #5c1006;
+  --on-accent: #fff3cd;
+  --bright: #000;
+  --line: #bd5a3b;
+  --month: #0b4a47;
+  --outside: #fff3cd;
+  --panel-ink: #fff3e0;
+  --panel-accent: #ffd98c;
+  --display: Righteous, Futura, "Century Gothic", sans-serif;
 }
 /* The weavetime clock hangs in a pale stone room, and so does its page. */
 :root[data-theme="weavespider"] {
@@ -70,9 +119,17 @@
   --on-accent: #fff;
   --bright: #1b2340;
   --line: #bfc4cf;
+  --panel-ink: #eef0f5;
   --display: Jura, "Century Gothic", sans-serif;
   --body: Jura, "Century Gothic", sans-serif;
   font-weight: 500;
+}
+/* What belongs to other faces than the one there is. */
+[data-theme="water-garden"] [data-face]:not([data-face~="water-garden"]),
+[data-theme="lift-lobby"] [data-face]:not([data-face~="lift-lobby"]),
+[data-theme="wireless"] [data-face]:not([data-face~="wireless"]),
+[data-theme="weavespider"] [data-face]:not([data-face~="weavespider"]) {
+  display: none;
 }
 * {
   box-sizing: border-box;
@@ -99,7 +156,7 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   line-height: 1.12;
   text-wrap: balance;
 }
@@ -141,7 +198,7 @@ a:hover {
 #face {
   position: relative;
   width: 100%;
-  max-width: calc(100vh - 56px);
+  max-width: calc(100vh - 150px);
   margin: auto;
   aspect-ratio: 1;
 }
@@ -173,6 +230,69 @@ a:hover {
   font-family: Yellowtail, "Brush Script MT", cursive;
 }
 
+#faces {
+  container-type: inline-size;
+}
+#faces fieldset {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(max-content, 136px));
+  gap: 8px;
+  justify-content: center;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+@container (max-width: 560px) {
+  #faces fieldset {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+  }
+}
+#faces legend {
+  margin: 0 auto 6px;
+  padding: 0;
+  color: var(--soft);
+}
+#faces label {
+  position: relative;
+  display: grid;
+}
+/* The button itself is there, over the words, but only the words are seen. */
+#faces input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#faces span {
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: 4px 8px 0;
+  text-align: center;
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+#faces small {
+  font-size: 0.82rem;
+  line-height: 1.2;
+  padding-bottom: 4px;
+}
+#faces input:hover + span {
+  border-color: var(--accent);
+}
+#faces input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+#faces input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .reading {
   container-type: inline-size;
 }
@@ -180,13 +300,13 @@ a:hover {
   margin: 0.35em 0 0;
   color: var(--accent);
   /* Sized to its column, so that the longest name fits on one line. */
-  font: 400 clamp(1.3rem, 10cqi, 3.1rem) / 1.1 var(--display);
+  font: var(--display-weight) clamp(1.3rem, 10cqi, 3.1rem) / 1.1 var(--display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .date {
   margin: 0.25em 0 0;
-  font: 400 clamp(1.25rem, 4.4vw, 1.7rem) / 1.25 var(--display);
+  font: var(--display-weight) clamp(1.25rem, 4.4vw, 1.7rem) / 1.25 var(--display);
   text-wrap: balance;
 }
 .season {
@@ -195,7 +315,7 @@ a:hover {
 .reading dl {
   margin: 1.4em 0 0;
 }
-.reading dl div:not([hidden]) {
+.reading dl div {
   display: grid;
   grid-template-columns: 7.6em minmax(0, 1fr);
   gap: 12px;
@@ -236,6 +356,7 @@ a:hover {
   display: block;
   width: 100%;
   font-family: var(--display);
+  font-weight: var(--display-weight);
 }
 #face svg {
   display: block;
@@ -258,6 +379,13 @@ a:hover {
   color: var(--accent);
   font-size: 1.3em;
 }
+.arrows,
+.facts {
+  --ink: var(--panel-ink);
+  --accent: var(--panel-accent);
+  --bright: var(--panel-bright);
+  color: var(--ink);
+}
 .face-key dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -266,13 +394,13 @@ a:hover {
 }
 .face-key dt {
   color: var(--accent);
-  font: 400 1.45rem / 1.2 var(--display);
+  font: var(--display-weight) 1.45rem / 1.2 var(--display);
 }
 .face-key dd {
   margin: 4px 0 0;
 }
-.face-key h3 {
-  margin-top: 40px;
+.year {
+  padding-top: 0;
 }
 #year {
   columns: 250px;
@@ -286,10 +414,10 @@ a:hover {
   break-inside: avoid;
 }
 #year .month {
-  border-left: 5px solid #c1913c;
+  border-left: 5px solid var(--month);
 }
 #year .outside {
-  border-left: 5px dotted #e8dcc0;
+  border-left: 5px dotted var(--outside);
 }
 [data-tip] {
   cursor: help;
@@ -308,7 +436,7 @@ a:hover {
 .facts {
   background: var(--panel);
 }
-.facts:not([hidden]) {
+.facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 24px 48px;
@@ -346,13 +474,9 @@ footer {
 }
 
 [data-theme="weavespider"] .arrows {
+  --panel-ink: #2b3448;
+  --panel-accent: #3c4f9f;
   background: var(--page);
-}
-[data-theme="weavespider"] .facts {
-  --ink: #eef0f5;
-  --accent: #f0cd78;
-  --bright: #fff;
-  color: var(--ink);
 }
 
 @media (max-width: 860px) {
@@ -371,7 +495,7 @@ footer {
   .reading {
     padding-inline: 8px;
   }
-  .reading dl div:not([hidden]) {
+  .reading dl div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }

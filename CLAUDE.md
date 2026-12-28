@@ -21,7 +21,7 @@ result both matter.
 | `libs/dotnet` | The C# library: its solution, house style kit and tests |
 | `libs/python` | The Python library, managed with `uv` |
 | `apps/web` | The web page: TypeScript and SVG, no framework and no bundler. `build.mjs` puts it together in `dist` |
-| `docs/designs/clock-faces` | The three clock faces as first drawn. **Keep them all**; the page uses the water garden |
+| `docs/designs/clock-faces` | The four clock faces as first drawn. **Keep them all**; the page opens on the water garden |
 
 ## How the work is done
 
