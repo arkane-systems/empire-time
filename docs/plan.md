@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 7.2, drawing the weavetime face. **Next:** phase 8. Version 1.0.0
-was tagged on 2026-12-22.
+**Now:** step 8.1, the other Imperial faces. **Next:** step 8.2, the weavetime
+face on the page. Version 1.0.0 was tagged on 2026-12-22.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -15,12 +15,11 @@ applications follow libraries, as Alistair asked.
 
 | # | Question | Proposed answer | Needed for |
 |---|---|---|---|
-| Q11 | May the web page, kept on the Home Screen, stand in for a phone app? | Yes: it needs no Mac and no developer account | 8.4 |
 | Q12 | Does the Windows app show the page's own faces, or draw them afresh in C#? | The page's own, in a web view, so that each face is drawn once | 9.1 |
 
 ### Answered
 
-All decided by Alistair, Q1 to Q9 on 2026-12-22 and Q10 on 2026-12-28; all but
+All decided by Alistair, Q1 to Q9 on 2026-12-22, the rest on 2026-12-28; all but
 Q6, Q9 and Q10 as proposed. The npm package is `@arkane-systems/empire-time` and
 its scope is claimed.
 
@@ -35,6 +34,7 @@ its scope is claimed.
 | Q7 | What are the packages called? | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | — |
 | Q9 | Which face does the web clock have? | The water garden first. All three designs are kept, for the apps and for a choice of face later | — |
 | Q10 | What style is the weavetime face? | The web: a weavespider ties a knot for each pulse, in a pale room with the mesh outside. One design, not a choice of several | — |
+| Q11 | May the web page, kept on the Home Screen, stand in for a phone app? | Yes: it needs no Mac and no developer account | — |
 | Q8 | Does the MIT licence cover the setting's names and text? | No, only the code. The rest is © Alistair Young, claimed but not so strictly as to deter fan writers | Its first lines |
 
 ## Phase 0: the repository
@@ -238,11 +238,17 @@ now depend on the face, since the page has always put IST first. So must the
 interface: this face needs an element for its four sheets and not one SVG, and
 the part of a pulse that has passed.
 
+The page tells its readers about this clock as it does about the others, by
+Alistair's wish: what weavetime is and who keeps it, how the web counts, and the
+ideas behind the picture. Those are the weavespider and what it stands for, the
+hourglass, the mesh and its agreement on the time, the web carried from window to
+window, and the dew at dawn. He reads the words before they are published.
+
 **8.3 Choosing.** A control that works by keyboard and screen reader; the choice
 remembered on the reader's own device; and an address for each face, so that one
 can be linked to. The water garden stays the first that a new reader sees.
 
-**8.4 On a phone.** If Q11 is agreed: an icon, a web app manifest, and a copy
+**8.4 On a phone.** In place of a phone app (Q11): an icon, a web app manifest, and a copy
 kept on the device so that the clock runs without a connection. A reader adds
 the page to the Home Screen and it opens like an app, on an iPhone or on
 Android.

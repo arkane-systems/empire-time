@@ -15,6 +15,16 @@
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: Righteous;
+  src: url("./fonts/righteous-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Yellowtail;
+  src: url("./fonts/yellowtail-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
@@ -102,6 +112,16 @@ a:hover {
 }
 .water-garden .ink {
   fill: #33230b;
+}
+.lift-lobby {
+  font-family: "Josefin Sans", "Century Gothic", sans-serif;
+  font-weight: 600;
+}
+.wireless {
+  font-family: Righteous, Futura, "Century Gothic", sans-serif;
+}
+.wireless .script {
+  font-family: Yellowtail, "Brush Script MT", cursive;
 }
 
 .reading {

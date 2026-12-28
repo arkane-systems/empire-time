@@ -1,26 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  daysInYear,
-  HOURS,
-  ImperialInstant,
-  INTERCALARIES,
-  MONTHS,
-  SEASONS,
-  WATCHES,
-  WEEKDAYS,
-} from "@arkane-systems/empire-time";
+import { HOURS, ImperialInstant, INTERCALARIES, MONTHS, SEASONS, WATCHES, WEEKDAYS } from "@arkane-systems/empire-time";
 import { mix, modulo } from "../src/faces/kit.ts";
+import { minuteNumbers } from "../src/faces/shared-places.ts";
 import { skyColour } from "../src/faces/water-garden.ts";
-import {
-  CALIBRATION_JEWEL,
-  JEWELS,
-  MONTH_SEASONS,
-  MONTH_STARTS,
-  minuteNumbers,
-  placesOf,
-} from "../src/faces/water-garden-places.ts";
+import { CALIBRATION_JEWEL, JEWELS, MONTH_SEASONS, MONTH_STARTS, placesOf } from "../src/faces/water-garden-places.ts";
 import { stateOf } from "../src/state.ts";
+import { everyCycle } from "./every-cycle.ts";
 
 /** Reads a time off the clock, from its angles alone, as a reader would. */
 const readFace = (state: ReturnType<typeof stateOf>) => {
@@ -44,30 +30,18 @@ const readFace = (state: ReturnType<typeof stateOf>) => {
 };
 
 test("the face reads the same as the library on every cycle of an ordinary year and a leap year", () => {
-  for (const year of [8161, 8163]) {
-    let previous = -1;
-    for (let dayOfYear = 1; dayOfYear <= daysInYear(year); dayOfYear++) {
-      for (const [names, centre] of [
-        [HOURS, 36],
-        [WATCHES, 72],
-      ] as const) {
-        const rising = dayOfYear % 2 === 0;
-        const minute = ((dayOfYear * 7) % centre) + (rising ? 0 : 1);
-        const token = names[(dayOfYear * 5) % names.length]?.token;
-        const text = `${year}:${String(dayOfYear).padStart(3, "0")}:${token}${rising ? "+" : "-"}${String(minute).padStart(2, "0")}:00.0`;
-        const state = stateOf(ImperialInstant.parseCompact(text));
-        const { name, weekday, weekOfMonth, month, dayOfMonth } = state.fields;
-        assert.deepEqual(
-          readFace(state),
-          { name, rising, minute, weekday, week: weekOfMonth, month, day: dayOfMonth },
-          `at ${text}`,
-        );
-        if (centre === 36) {
-          const climbed = modulo(placesOf(state).carriage - 180, 360);
-          assert.ok(climbed > previous, `the lily goes backwards at ${text}`);
-          previous = climbed;
-        }
-      }
+  let previous = -1;
+  for (const { text, state, rising, minute } of everyCycle()) {
+    const { name, weekday, weekOfMonth, month, dayOfMonth, dayOfYear } = state.fields;
+    assert.deepEqual(
+      readFace(state),
+      { name, rising, minute, weekday, week: weekOfMonth, month, day: dayOfMonth },
+      `at ${text}`,
+    );
+    if (!state.night) {
+      const climbed = modulo(placesOf(state).carriage - 180, 360);
+      assert.ok(dayOfYear === 1 || climbed > previous, `the lily goes backwards at ${text}`);
+      previous = climbed;
     }
   }
 });
