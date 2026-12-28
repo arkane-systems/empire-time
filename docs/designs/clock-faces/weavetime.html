@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- The proposal for step 7.2. Run it as index.html says. It stands still at one time:
+     weavetime.html?at=65.1022.1168.1063, or weavetime.html?at=now -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A weavetime clock face</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500&display=swap">
+<style>
+body{margin:0;background:#eceae6}
+svg{display:block;width:min(100vw,100vh);aspect-ratio:1;margin:auto}
+svg text{font-family:Jura,"Century Gothic",sans-serif}
+.figures{font-weight:400;font-variant-numeric:tabular-nums}
+.unit{font-weight:500;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<svg id="face" viewBox="-500 -500 1000 1000" role="img"></svg>
+<script type="module">
+import { ImperialInstant } from "./empire-time/index.js";
+import { web } from "./web.js";
+const at = new URLSearchParams(location.search).get("at") ?? "65.1022.1168.1063";
+const instant = at === "now" ? ImperialInstant.now() : ImperialInstant.parseWeavetime(at);
+const draw = web(document.getElementById("face"));
+await document.fonts.load('400 86px "Jura"');
+draw({ weavetime: instant.toWeavetimeString().split(".").map(Number) });
+document.title = instant.toLongString();
+</script>
+</body>
+</html>

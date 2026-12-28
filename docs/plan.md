@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 6.2, version 1.0.0, released as soon as it is ready and not held
-for Midyear's Day, by Alistair's choice. **Next:** the list under "Later".
+**Now:** step 7.2, drawing the weavetime face. **Next:** phase 8. Version 1.0.0
+was tagged on 2026-12-22.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -13,12 +13,16 @@ applications follow libraries, as Alistair asked.
 
 ## Questions for Alistair
 
-None are open.
+| # | Question | Proposed answer | Needed for |
+|---|---|---|---|
+| Q11 | May the web page, kept on the Home Screen, stand in for a phone app? | Yes: it needs no Mac and no developer account | 8.4 |
+| Q12 | Does the Windows app show the page's own faces, or draw them afresh in C#? | The page's own, in a web view, so that each face is drawn once | 9.1 |
 
 ### Answered
 
-All decided by Alistair, 2026-12-22; all but Q6 and Q9 as proposed. The npm package
-is `@arkane-systems/empire-time` and its scope is claimed.
+All decided by Alistair, Q1 to Q9 on 2026-12-22 and Q10 on 2026-12-28; all but
+Q6, Q9 and Q10 as proposed. The npm package is `@arkane-systems/empire-time` and
+its scope is claimed.
 
 | # | Question | Answer | In the spec |
 |---|---|---|---|
@@ -30,6 +34,7 @@ is `@arkane-systems/empire-time` and its scope is claimed.
 | Q6 | Where will readers find it? | On GitHub, at `arkane-systems/empire-time`: a push mirror of Gitea, set up 2026-12-22. Readers seeing the working branches is fine | — |
 | Q7 | What are the packages called? | `@arkane-systems/empire-time` (npm), `ArkaneSystems.EmpireTime` (NuGet), `empire-time` (PyPI) | — |
 | Q9 | Which face does the web clock have? | The water garden first. All three designs are kept, for the apps and for a choice of face later | — |
+| Q10 | What style is the weavetime face? | The web: a weavespider ties a knot for each pulse, in a pale room with the mesh outside. One design, not a choice of several | — |
 | Q8 | Does the MIT licence cover the setting's names and text? | No, only the code. The rest is © Alistair Young, claimed but not so strictly as to deter fan writers | Its first lines |
 
 ## Phase 0: the repository
@@ -165,30 +170,98 @@ the marks against accidental publishing are taken out, in step 6.2.
 
 **6.2 Publish.** Version 1.0 of the three packages from one tag, and the page
 with its links to them. The libraries share a version number, tied to the
-spec's.
+spec's. It was released as soon as it was ready and not held for Midyear's Day,
+by Alistair's choice.
+
+## Phase 7: the weavetime face
+
+Phases 7 to 9, and their order, are Alistair's, of 2026-12-28.
+
+The first three faces are all Imperial Standard Time clocks, with weavetime
+among the readouts beneath. This one turns that round: weavetime is what the
+face shows, and IST is one of the readouts. The style is digital and of
+cyberspace, but still elegant, for those who live on the dataweave rather more
+than in the physical world. This is Alistair's idea, of 2026-12-22.
+
+**7.1 Style.** Settled with Alistair on 2026-12-28 (Q10), out of three ideas
+that became one. It keeps away from neon on black, which has become a cliché.
+
+**7.2 Drawing.** First a still picture, for Alistair to judge the look, and then
+a working clock, beside the first three in
+[`docs/designs/clock-faces`](designs/clock-faces/README.md) and read back against
+the library. The spec asks for an analogue face showing IST (section 7), so it
+gains a section on this one, marked **[project]**, before the page does.
+
+What moves, once it does:
+
+- The ripple in the mesh arrives as the spider ties its knot.
+- A finished web is rolled up, carried along the thread to the next window, and
+  tied on there as one knot.
+- After a sleep the figures are right at once, and the spider hurries to catch
+  up. With reduced motion the web is simply there.
+
+Notes for the designer:
+
+- Weavetime has a rhythm of its own (section 4.4). Each group counts 1,728,
+  which is 12 × 12 × 12, so any group can be drawn as three steps of twelve.
+
+  | | Earth time | Imperial time |
+  |---|---|---|
+  | 12 pulses | 9 seconds | |
+  | 144 pulses | 1 minute 48 seconds | 2 minutes |
+  | Kilopulse | 21 minutes 40 seconds | a third of an hour, a sixth of a watch |
+  | 12 kilopulses | 4 hours 20 minutes | a sixth of a cycle |
+  | 144 kilopulses | 52 hours | 2 cycles |
+  | Megapulse | 26 days | 24 cycles |
+  | Gigapulse | about 123 years | about 124 years |
+
+- Kilopulses keep step with the cycle: one begins at every dawn and every dusk.
+- It has no day or night, no rising or falling, and no calendar, so nothing on
+  the face needs to show them. The one exception is a quiet mark at every 72
+  kilopulses, by Alistair's wish: the 'weave is not tied to the cycles of
+  physical life, but the two do meet.
+- The numerals stay in base 10, as the spec writes them, whatever the drawing
+  counts in. Base 12 is out of scope (section 8).
+
+## Phase 8: a choice of face on the web page
+
+The page takes on the manner of the face: its colours, lettering, key to the
+face and order of readouts, as well as the clock itself. What it says about the
+Empire's time stays the same.
+
+**8.1 The other Imperial faces.** The lift lobby and the wireless, brought from
+the designs into `apps/web` behind the same small interface as the water garden,
+with the same tests on every cycle of an ordinary year and a leap year.
+
+**8.2 The weavetime face.** The same for the one chosen in 7.2. The readouts
+now depend on the face, since the page has always put IST first.
+
+**8.3 Choosing.** A control that works by keyboard and screen reader; the choice
+remembered on the reader's own device; and an address for each face, so that one
+can be linked to. The water garden stays the first that a new reader sees.
+
+**8.4 On a phone.** If Q11 is agreed: an icon, a web app manifest, and a copy
+kept on the device so that the clock runs without a connection. A reader adds
+the page to the Home Screen and it opens like an app, on an iPhone or on
+Android.
+
+## Phase 9: the Windows desktop app
+
+**9.1 Shape.** What it is: a window for the desktop, an icon by the system
+clock, a card on the Widgets board, or more than one of these. The board takes
+cards made from a template and not a live drawing, so a moving face needs a
+window of its own. Settles Q12.
+
+**9.2 The app.** In C#, on the C# library, with all four faces.
+
+**9.3 Release.** How readers get it and how it is kept up to date, including
+whether to sign it, which can cost money.
 
 ## Later
 
-**A choice of face:** the lift lobby and the wireless in the desktop and phone
-apps, and then as an option on the web page.
-
-**A weavetime face:** a fourth choice, to be designed when the apps get their
-themes. This is Alistair's idea, of 2026-12-22. The first three faces are all
-Imperial Standard Time clocks, with weavetime among the readouts beneath. This
-one turns that round: weavetime is what the face shows, and IST is one of the
-readouts. The style is digital and of cyberspace, but still elegant, for those
-who live on the dataweave rather more than in the physical world.
-
-Notes for whoever designs it:
-
-- Weavetime has a rhythm of its own (section 4.4). A kilopulse is 21 minutes
-  40 seconds, a megapulse is 24 cycles, and a gigapulse is about 124 Imperial
-  years. A cycle is 72 kilopulses. Each group counts 1,728, which is 12³.
-- It has no day or night, no rising or falling, and no calendar, so nothing on
-  the face needs to show them.
-- The readouts must then depend on the face. The page now always puts IST
-  first.
+**A native phone app** is not planned. For an iPhone, giving one to readers
+needs a paid Apple developer account. Without one, an app can be put only on
+one's own phone, and must be signed again every 7 days.
 
 Out of scope for now (section 8): holidays, when the list is complete;
-Eldraeic script and ideographs; other worlds' calendars; the Windows widget
-and the phone app, both on the C# library.
+Eldraeic script and ideographs; other worlds' calendars.

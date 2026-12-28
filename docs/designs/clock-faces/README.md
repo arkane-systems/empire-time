@@ -1,7 +1,8 @@
 # The clock faces
 
 Three working designs for an Imperial clock, drawn for step 5.1 of
-[the plan](../../plan.md) on 2026-12-22. **All three are to be kept.**
+[the plan](../../plan.md) on 2026-12-22, and a fourth for weavetime, begun
+since. **All are to be kept.**
 Alistair chose the water garden for the first web clock, and can see all of
 them existing in different places in the setting. The others are meant for
 the desktop and phone apps, and for a choice of face on the web page later.
@@ -50,6 +51,37 @@ comes down tail first. The date is tuned in on a straight scale of the year,
 where the days outside the months fall at both ends and in the middle. That
 scale departs from section 7.1 of the spec. The moon's phase shows only at
 night.
+
+## The web
+
+A weavetime clock, drawn for step 7.2 on 2026-12-28. **A still picture so far**:
+the look is for Alistair to judge before it is made to move. It shows
+65.1022.1168.1063.
+
+![The web](pictures/web.jpg)
+
+A pale stone room, as somebody might keep it on the dataweave. Outside its
+windows is the mesh of beacons that agree on the time. A weavespider hears each
+pulse and ties one knot for it, in glass, on the web in the great window. The
+hourglass on its back shows that this one keeps the time.
+
+Every web holds 1,728 knots, which is one group of weavetime. It is spun from the
+rim inwards, clockwise from the top: 12 knots to a scallop, 12 scallops to a
+turn, 12 turns to a web. The colour runs from infra at the rim to ultra at the
+hub. The great window counts pulses, the right-hand one kilopulses and the
+left-hand one megapulses. A finished web is carried along the thread to the next
+window, where it becomes a single knot. Gigapulses are only a figure.
+
+Dew settles on the kilopulse web at every Imperial dawn. A cycle is 72
+kilopulses, which is exactly half a turn, so the drops all fall on the one
+upright spoke.
+
+It was read back against the library at 157 times, from the places of the spider,
+the newest knots and the dew.
+
+`weavetime.html` shows it, at the time after `?at=`, such as
+`weavetime.html?at=now`. Unlike the others it is given only the four groups of
+weavetime.
 
 ## How they are made
 
