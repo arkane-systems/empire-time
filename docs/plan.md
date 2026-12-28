@@ -266,6 +266,11 @@ whole version. A reader who returns after an update sees the old one until the
 page is next out of sight, or opened again. No copy is kept on a local server,
 where it would get in the way of work on the page.
 
+Alistair tried the four clocks on an iPhone 13 mini on 2026-12-28. The small
+lettering is readable. The page lost their place while they read below the
+clock, in every browser there, because Safari does not lay out a size container
+(`container-type`) well while its text is changing. The page no longer has any.
+
 ## Phase 9: the Windows desktop app
 
 **9.1 Shape.** What it is: a window for the desktop, an icon by the system

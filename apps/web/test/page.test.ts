@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { FACES } from "../src/faces/index.ts";
+import { readouts } from "../src/readouts.ts";
+import { stateAt } from "../src/state.ts";
 
 const page = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../public/style.css", import.meta.url), "utf8");
@@ -19,6 +21,17 @@ test("every face can be chosen, and has a key and colours of its own", () => {
     assert.ok(styles.includes(`[data-theme="${id}"] [data-face]:not([data-face~="${id}"])`), `${id} hides the rest`);
     assert.ok(id === ids[0] || styles.includes(`:root[data-theme="${id}"] {`), `${id} has colours`);
   }
+});
+
+test("every readout has a place on the page, and every place a readout", () => {
+  const local = { date: new Intl.DateTimeFormat("en"), time: new Intl.DateTimeFormat("en") };
+  const written = Object.keys(readouts(stateAt(0), local));
+  assert.deepEqual(sorted([...new Set(all(/data-readout="([^"]+)"/g))]), sorted(written));
+});
+
+test("nothing on the page is a size container", () => {
+  // Safari loses the reader's place when text in one changes, and the clock changes its text every pulse.
+  assert.doesNotMatch(styles, /container(-type|-name)?\s*:|@container|\dcq[a-z]+/);
 });
 
 test("the page names no face that there is not", () => {

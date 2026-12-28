@@ -15,8 +15,14 @@ const element = (id: string): Element => {
   }
   return found;
 };
+/** Changes the words of an element. The text that is there is kept and altered, so that there is always some. */
 const setText = (node: Element, text: string): void => {
-  if (node.textContent !== text) {
+  const [only, ...others] = node.childNodes;
+  if (only instanceof Text && others.length === 0) {
+    if (only.data !== text) {
+      only.data = text;
+    }
+  } else {
     node.textContent = text;
   }
 };
@@ -27,7 +33,10 @@ const isSelected = (node: Element): boolean => {
 };
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const local = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "medium" });
+const local = {
+  date: new Intl.DateTimeFormat(undefined, { dateStyle: "long" }),
+  time: new Intl.DateTimeFormat(undefined, { timeStyle: "medium" }),
+};
 
 const root = document.documentElement;
 const box = document.getElementById("face");
