@@ -186,13 +186,13 @@ than in the physical world. This is Alistair's idea, of 2026-12-22.
 **7.1 Style.** Settled with Alistair on 2026-12-28 (Q10), out of three ideas
 that became one. It keeps away from neon on black, which has become a cliché.
 
-**7.2 Drawing.** First a still picture, for Alistair to judge the look, and then
-a working clock, beside the first three in
+**7.2 Drawing.** First a still picture, whose look Alistair approved on
+2026-12-28, and then a working clock, beside the first three in
 [`docs/designs/clock-faces`](designs/clock-faces/README.md) and read back against
-the library. The spec asks for an analogue face showing IST (section 7), so it
-gains a section on this one, marked **[project]**, before the page does.
+the library. The spec asked only for an analogue face showing IST, so it gains
+section 7.2 on this one, marked **[project]**.
 
-What moves, once it does:
+What moves:
 
 - The ripple in the mesh arrives as the spider ties its knot.
 - A finished web is rolled up, carried along the thread to the next window, and
@@ -234,7 +234,9 @@ the designs into `apps/web` behind the same small interface as the water garden,
 with the same tests on every cycle of an ordinary year and a leap year.
 
 **8.2 The weavetime face.** The same for the one chosen in 7.2. The readouts
-now depend on the face, since the page has always put IST first.
+now depend on the face, since the page has always put IST first. So must the
+interface: this face needs an element for its four sheets and not one SVG, and
+the part of a pulse that has passed.
 
 **8.3 Choosing.** A control that works by keyboard and screen reader; the choice
 remembered on the reader's own device; and an address for each face, so that one
