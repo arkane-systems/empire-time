@@ -6,7 +6,10 @@ import { moonPath } from "../src/moon.ts";
 import { readouts } from "../src/readouts.ts";
 import { stateOf } from "../src/state.ts";
 
-const local = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "medium", timeZone: "UTC" });
+const local = {
+  date: new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }),
+  time: new Intl.DateTimeFormat("en-GB", { timeStyle: "medium", timeZone: "UTC" }),
+};
 const read = (text: string) => readouts(stateOf(ImperialInstant.parseLong(text)), local);
 
 test("the readouts of an ordinary day", () => {
@@ -17,7 +20,8 @@ test("the readouts of an ordinary day", () => {
     underside: "Wineglass←0:00",
     weavetime: "65.1022.1368.0000",
     compact: "8161:167:MST←00:00",
-    local: "25 December 2026 at 15:04:33",
+    localDate: "25 December 2026",
+    localTime: "15:04:33",
     moon: "waxing crescent, 20% lit",
   });
 });

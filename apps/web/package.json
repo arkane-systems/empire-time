@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node build.mjs",
+    "build": "node build.mjs clean && tsc -p tsconfig.build.json && node build.mjs",
     "test": "tsc --noEmit && node --test \"test/*.test.ts\""
   },
   "dependencies": {

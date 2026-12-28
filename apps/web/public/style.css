@@ -230,9 +230,6 @@ a:hover {
   font-family: Yellowtail, "Brush Script MT", cursive;
 }
 
-#faces {
-  container-type: inline-size;
-}
 #faces fieldset {
   display: grid;
   grid-template-columns: repeat(4, minmax(max-content, 136px));
@@ -242,7 +239,8 @@ a:hover {
   padding: 0;
   border: 0;
 }
-@container (max-width: 560px) {
+/* Where the clock's column is too narrow for four in a row: on a phone, and beside the readouts in a small window. */
+@media (max-width: 620px), (min-width: 861px) and (max-width: 1110px) {
   #faces fieldset {
     grid-template-columns: repeat(2, minmax(0, 200px));
   }
@@ -293,14 +291,15 @@ a:hover {
   outline-offset: 3px;
 }
 
-.reading {
-  container-type: inline-size;
-}
+/*
+ * No part of this page may be a size container. Safari lays a page out twice when text in one changes, the first time
+ * without the text, and so loses the reader's place whenever the clock ticks above them. Measure by the window instead.
+ */
 .time {
   margin: 0.35em 0 0;
   color: var(--accent);
-  /* Sized to its column, so that the longest name fits on one line. */
-  font: var(--display-weight) clamp(1.3rem, 10cqi, 3.1rem) / 1.1 var(--display);
+  /* A tenth of its column, so that the longest name fits on one line. */
+  font: var(--display-weight) clamp(1.3rem, 3.6vw, 2.95rem) / 1.1 var(--display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -329,6 +328,12 @@ a:hover {
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+/* A box that holds any time of day, so that no second is long enough to start a new line and move all that follows. */
+.ticking {
+  display: inline-block;
+  width: 7.5em;
+  white-space: nowrap;
 }
 .moon {
   display: flex;
@@ -444,6 +449,12 @@ a:hover {
 .facts.four {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
 }
+/* A reader who has it already need not be told how to get it. */
+@media (display-mode: standalone) {
+  .keep {
+    display: none;
+  }
+}
 .libraries {
   background: var(--deep);
 }
@@ -483,6 +494,9 @@ footer {
   .clock {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 12px;
+  }
+  .time {
+    font-size: clamp(1.3rem, 9vw, 2.95rem);
   }
   .arrows {
     grid-template-columns: minmax(0, 1fr);

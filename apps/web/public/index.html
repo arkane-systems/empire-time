@@ -8,6 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d2f33">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Empire Time">
 <link rel="preload" href="./fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <script>
@@ -63,7 +66,7 @@
         <div><dt>On Underside</dt><dd data-readout="underside"></dd></div>
         <div data-face="water-garden lift-lobby wireless"><dt>In weavetime</dt><dd data-readout="weavetime"></dd></div>
         <div><dt>In short</dt><dd data-readout="compact"></dd></div>
-        <div><dt>Where you are</dt><dd data-readout="local"></dd></div>
+        <div><dt>Where you are</dt><dd><span data-readout="localDate"></span> <span class="ticking" data-readout="localTime"></span></dd></div>
       </dl>
       <div class="moon">
         <svg viewBox="-46 -46 92 92" aria-hidden="true"><circle r="43" fill="#c1913c"/><circle r="40" fill="#1a2858"/><path id="moon-lit" fill="#eef2f6"/></svg>
@@ -138,7 +141,7 @@
 
   <section class="face-key" data-face="wireless" aria-labelledby="wireless-title">
     <h2 id="wireless-title">Tune in the date, and watch the minute fly</h2>
-    <p>This is a clock for the kitchen shelf, in chrome and Bakelite, from an age when the future was going to arrive by rocket.</p>
+    <p>This is a clock for the kitchen shelf, in chrome and Bakelite, from an age when the future was going to arrive by rocket. The Spaceflight Initiative sponsored a good many like it.</p>
     <dl>
       <div><dt>The rocket</dt><dd>Is the minute. It climbs from its pad to the name of the hour, turns over, and comes down tail first, as a proper rocket should.</dd></div>
       <div><dt>The red pointer</dt><dd>Goes round once for the day and once for the night, setting out from the top. The hour or watch it points to lights up.</dd></div>
@@ -159,6 +162,15 @@
     <div><h3>A cycle is 26 of our hours</h3><p>Twelve hours of daylight, then six watches of the night. The date changes at dawn, not at midnight, so Imperial dawn comes two hours later by your clock each day.</p></div>
     <div><h3>A year is 333 cycles</h3><p>Twelve months of 27, with nine days outside the months at the turn of the year and at midsummer. Leap years add Calibration Day, which has no weekday either.</p></div>
     <div><h3>Underside is the other face of the world</h3><p>Its day is Upperside’s night. The date is the same, and the names are exchanged: when it is Mistful above, it is Wineglass below.</p></div>
+  </section>
+
+  <section class="keep" aria-labelledby="keep-title">
+    <h2 id="keep-title">Keep this clock on your phone</h2>
+    <p>It opens like an app, remembers the face you choose, and runs without a connection.</p>
+    <ul>
+      <li><b>On an iPhone or iPad:</b> open this page in Safari, tap Share, then Add to Home Screen.</li>
+      <li><b>On Android:</b> open the browser’s menu, then tap Install or Add to Home screen.</li>
+    </ul>
   </section>
 
   <section class="libraries" aria-labelledby="libraries-title">
