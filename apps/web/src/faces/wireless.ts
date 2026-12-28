@@ -4,7 +4,7 @@ import { HOURS, MONTHS, WATCHES, WEEKDAYS } from "@arkane-systems/empire-time";
 import { moonPath } from "../moon.ts";
 import type { ClockState } from "../state.ts";
 import { describe, YEAR } from "../year.ts";
-import type { Face, MoveFace } from "./face.ts";
+import { type MoveFace, svgFace } from "./face.ts";
 import {
   arcText,
   at,
@@ -291,7 +291,6 @@ const badge = (): string =>
   `<text x="434" y="299" font-size="24" text-anchor="end" fill="${CREAM}" data-part="year"></text>`;
 
 const draw = (svg: SVGSVGElement): MoveFace => {
-  svg.setAttribute("viewBox", "-500 -500 1000 1000");
   svg.innerHTML = [
     definitions(),
     body(),
@@ -388,4 +387,4 @@ const draw = (svg: SVGSVGElement): MoveFace => {
   };
 };
 
-export const wireless: Face = { id: "wireless", draw };
+export const wireless = svgFace("wireless", draw);

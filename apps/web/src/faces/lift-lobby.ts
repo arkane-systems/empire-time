@@ -4,7 +4,7 @@ import { HOURS, WATCHES } from "@arkane-systems/empire-time";
 import { moonPath } from "../moon.ts";
 import type { ClockState } from "../state.ts";
 import { describe, YEAR } from "../year.ts";
-import type { Face, MoveFace } from "./face.ts";
+import { type MoveFace, svgFace } from "./face.ts";
 import {
   arcText,
   at,
@@ -282,7 +282,6 @@ const LINE_SIZES: readonly ((text: string) => number)[] = [
 const LINE_MIDDLES = [-454, -410, -366] as const;
 
 const draw = (svg: SVGSVGElement): MoveFace => {
-  svg.setAttribute("viewBox", "-500 -500 1000 1000");
   svg.innerHTML = [
     definitions(),
     box(),
@@ -370,4 +369,4 @@ const draw = (svg: SVGSVGElement): MoveFace => {
   };
 };
 
-export const liftLobby: Face = { id: "lift-lobby", draw };
+export const liftLobby = svgFace("lift-lobby", draw);

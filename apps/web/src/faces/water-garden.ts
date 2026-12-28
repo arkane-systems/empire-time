@@ -4,7 +4,7 @@ import { HOURS, MONTHS, WATCHES, WEEKDAYS } from "@arkane-systems/empire-time";
 import { moonPath } from "../moon.ts";
 import type { ClockState } from "../state.ts";
 import { describe, YEAR } from "../year.ts";
-import type { Face, MoveFace } from "./face.ts";
+import { type MoveFace, svgFace } from "./face.ts";
 import {
   arcText,
   at,
@@ -373,7 +373,6 @@ const hands = (): string => {
 };
 
 const draw = (svg: SVGSVGElement): MoveFace => {
-  svg.setAttribute("viewBox", "-500 -500 1000 1000");
   svg.innerHTML = [
     definitions(),
     ...["scale(1 1)", "scale(-1 1)", "scale(1 -1)", "scale(-1 -1)"].map(corner),
@@ -475,4 +474,4 @@ const draw = (svg: SVGSVGElement): MoveFace => {
   };
 };
 
-export const waterGarden: Face = { id: "water-garden", draw };
+export const waterGarden = svgFace("water-garden", draw);

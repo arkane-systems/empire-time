@@ -1,9 +1,9 @@
-import { ImperialInstant, MOMENTS_PER_PULSE } from "@arkane-systems/empire-time";
-import { waterGarden } from "./faces/water-garden.ts";
+import type { Face } from "./faces/face.ts";
+import { FACES } from "./faces/index.ts";
 import { hourStrip } from "./hour-strip.ts";
 import { moonPath } from "./moon.ts";
 import { readouts } from "./readouts.ts";
-import { type ClockState, stateOf } from "./state.ts";
+import { type ClockState, stateAt } from "./state.ts";
 import { showTips } from "./tips.ts";
 import { YEAR } from "./year.ts";
 
@@ -27,16 +27,36 @@ const isSelected = (node: Element): boolean => {
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const local = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "medium" });
-const findFace = (): SVGSVGElement => {
-  const found = document.querySelector<SVGSVGElement>("svg#face");
-  if (found === null) {
+
+/** The parts of the page that belong to some faces and not to others. */
+const partsOfFaces = [...document.querySelectorAll<HTMLElement>("[data-face]")];
+const belongsTo = (part: HTMLElement, { id }: Face): boolean => part.dataset.face?.split(" ").includes(id) ?? false;
+
+/** The face that the address asks for, such as `?face=weavespider`, if the page has a key to it. */
+const chooseFace = (): Face => {
+  const asked = new URLSearchParams(location.search).get("face");
+  const explained = FACES.filter((each) =>
+    partsOfFaces.some((part) => part.classList.contains("face-key") && belongsTo(part, each)),
+  );
+  const chosen = explained.find(({ id }) => id === asked) ?? explained[0];
+  if (chosen === undefined) {
     throw new Error("The page has no clock face.");
   }
-  return found;
+  return chosen;
 };
-const face = findFace();
-face.classList.add(waterGarden.id);
-const moveFace = waterGarden.draw(face);
+const chosen = chooseFace();
+document.documentElement.dataset.theme = chosen.id;
+for (const part of partsOfFaces) {
+  part.hidden = !belongsTo(part, chosen);
+}
+
+const face = document.getElementById("face");
+if (face === null) {
+  throw new Error("The page has no place for a clock face.");
+}
+face.classList.add(chosen.id);
+const moveFace = chosen.draw(face);
+const readoutPlaces = [...document.querySelectorAll<HTMLElement>("[data-readout]")];
 const tip = document.getElementById("tip");
 if (tip !== null) {
   showTips(face, tip);
@@ -70,13 +90,13 @@ const drawFace = (state: ClockState, now: number): void => {
 
 /** Everything in words, and the smaller drawings, which change no more than once a pulse. */
 const drawText = (state: ClockState): void => {
-  for (const [name, text] of Object.entries(readouts(state, local))) {
-    const readout = element(name);
-    if (!isSelected(readout)) {
-      setText(readout, text);
+  const texts = readouts(state, local);
+  for (const place of readoutPlaces) {
+    if (!isSelected(place)) {
+      setText(place, texts[place.dataset.readout ?? ""] ?? "");
     }
   }
-  const label = `An ornate clock face showing ${state.instant.toLongString({ weekday: true, precision: "minute" })}`;
+  const label = chosen.describe(state);
   if (face.getAttribute("aria-label") !== label) {
     face.setAttribute("aria-label", label);
   }
@@ -89,17 +109,16 @@ const drawText = (state: ClockState): void => {
 
 const draw = (now: number): void => {
   // The time comes from the system clock on every repaint, never from counting, so it cannot drift.
-  const instant = ImperialInstant.now();
-  const pulse = Math.floor(instant.moments / MOMENTS_PER_PULSE);
-  const moved = !still.matches && (instant.moments !== lastMoment || settling);
-  if (moved || pulse !== lastPulse) {
-    const state = stateOf(instant);
+  const state = stateAt(Date.now());
+  const { moments } = state.instant;
+  const { pulses } = state.weave;
+  if (pulses !== lastPulse || (!still.matches && (moments !== lastMoment || settling))) {
     drawFace(state, now);
-    if (pulse !== lastPulse) {
+    if (pulses !== lastPulse) {
       drawText(state);
     }
-    lastMoment = instant.moments;
-    lastPulse = pulse;
+    lastMoment = moments;
+    lastPulse = pulses;
   }
   requestAnimationFrame(draw);
 };

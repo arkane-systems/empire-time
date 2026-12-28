@@ -16,24 +16,53 @@
 <body>
 <main>
   <section class="clock">
-    <svg id="face" viewBox="-500 -500 1000 1000" role="img" aria-label="An ornate clock face"></svg>
+    <div id="face" role="img" aria-label="An ornate clock face"></div>
     <div class="reading">
       <h1>The time in the Empire of the Star</h1>
-      <p class="time" id="time">&nbsp;</p>
-      <p class="date" id="date">&nbsp;</p>
-      <p class="season" id="season">&nbsp;</p>
+      <!-- What belongs to some faces only says which. The page shows the parts of the face it has. -->
+      <div data-face="water-garden lift-lobby wireless">
+        <p class="time" data-readout="time">&nbsp;</p>
+        <p class="date" data-readout="date">&nbsp;</p>
+        <p class="season" data-readout="season">&nbsp;</p>
+      </div>
+      <div data-face="weavespider" hidden>
+        <p class="time" data-readout="weavetime">&nbsp;</p>
+        <p class="date">in weavetime, the time of the dataweave</p>
+      </div>
       <dl>
-        <div><dt>On Underside</dt><dd id="underside"></dd></div>
-        <div><dt>In weavetime</dt><dd id="weavetime"></dd></div>
-        <div><dt>In short</dt><dd id="compact"></dd></div>
-        <div><dt>Where you are</dt><dd id="local"></dd></div>
+        <div data-face="weavespider" hidden><dt>In Imperial Standard Time</dt><dd data-readout="time"></dd></div>
+        <div data-face="weavespider" hidden><dt>The date</dt><dd data-readout="date"></dd></div>
+        <div><dt>On Underside</dt><dd data-readout="underside"></dd></div>
+        <div data-face="water-garden lift-lobby wireless"><dt>In weavetime</dt><dd data-readout="weavetime"></dd></div>
+        <div><dt>In short</dt><dd data-readout="compact"></dd></div>
+        <div><dt>Where you are</dt><dd data-readout="local"></dd></div>
       </dl>
       <div class="moon">
         <svg viewBox="-46 -46 92 92" aria-hidden="true"><circle r="43" fill="#c1913c"/><circle r="40" fill="#1a2858"/><path id="moon-lit" fill="#eef2f6"/></svg>
-        <p><b>Seléne</b> <span id="moon"></span></p>
+        <p><b>Seléne</b> <span data-readout="moon"></span></p>
       </div>
       <noscript><p>The clock is worked out in your browser, and needs JavaScript to run.</p></noscript>
     </div>
+  </section>
+
+  <section class="face-key" data-face="weavespider" aria-labelledby="web-title" hidden>
+    <h2 id="web-title">One way of seeing it</h2>
+    <p>The dataweave is the Empire’s network, which joins every home, ship and world in it. Some people live there altogether. It does not look like anything: memory has no distances in it, and a network has no scenery. Whatever anyone sees there is somebody’s idea of it. This room belongs to one of those who live there, and the spider at the window is how they picture the small, faithful program that keeps their clock right.</p>
+    <dl>
+      <div><dt>The weavespider</dt><dd>Weavespiders are the caretakers of virtual places. Where something must be mended, one comes and mends it, so that nothing is ever seen to change by itself. This one has a single task, and wears an hourglass to show it.</dd></div>
+      <div><dt>The mesh</dt><dd>Outside the windows is the network, and the beacons in it that keep the time between them. It has no centre. Each pulse, a ripple of agreement crosses the mesh, and the spider ties a knot as it arrives.</dd></div>
+      <div><dt>The great web</dt><dd>Holds a kilopulse, spun from the rim inwards. Twelve knots make a scallop, twelve scallops a turn, and twelve turns a web. Its colours run from infra to ultra.</dd></div>
+      <div><dt>The smaller webs</dt><dd>On the right each knot is a kilopulse, and on the left a megapulse. The spider rolls up a finished web, carries it along the thread and ties it on to the next as one knot. Then it hurries back, because the time has not waited.</dd></div>
+      <div><dt>The dew</dt><dd>Settles on the right-hand web at every Imperial (Eliéran Upperside) dawn. A cycle is 72 kilopulses, exactly half a turn, so the drops all hang on one upright spoke. The ’weave does not live by the sun, but the two do meet.</dd></div>
+      <div><dt>The figures</dt><dd>Are cut into the wall, and are always exact. Read them when the spider is away.</dd></div>
+    </dl>
+  </section>
+
+  <section class="facts four" data-face="weavespider" aria-label="About weavetime" hidden>
+    <div><h3>Weavetime belongs to no world</h3><p>It counts pulses from the dawn that began Year Zero, and nothing else. It has no days or seasons. It was made for people in habitats, on asteroids and between the stars, where there is no dawn but the one you choose.</p></div>
+    <div><h3>A pulse is a heartbeat</h3><p>It is the beat of a heart at rest, about three quarters of a second. From there everything goes by twelves. 1,728 pulses, which is 12 × 12 × 12, make a kilopulse: 21 minutes 40 seconds, or a third of an Imperial hour.</p></div>
+    <div><h3>Every stargate keeps it</h3><p>No one clock is the right one. There is a beacon in every stargate, and the time is what they agree on together. Ships that travel near the speed of light must work out how far their own clocks have strayed from it.</p></div>
+    <div><h3>How to read it</h3><p>The four numbers are gigapulses, megapulses, kilopulses and pulses, and all but the first run from 0 to 1,727. A megapulse is 24 cycles, or 26 of our days. A gigapulse is about 124 Imperial years. Nobody has hung a web for those: it is a long time to wait for a knot.</p></div>
   </section>
 
   <section class="arrows" aria-labelledby="arrows-title">
@@ -49,12 +78,12 @@
     <svg viewBox="-20 0 680 216" role="img" aria-label="A hill. Minutes rise from 0 at its left foot to the name of the hour at the top, then fall to 0 at its right foot.">
       <path d="M0 170L320 50V170Z" fill="#2f7350"/><path d="M640 170L320 50V170Z" fill="#93431f"/>
       <path d="M0 170L320 50L640 170" fill="none" stroke="#e9c56c" stroke-width="5" stroke-linejoin="round"/>
-      <g fill="#fdf3d8" text-anchor="middle"><text id="strip-name" x="320" y="30" font-size="32"></text><text x="0" y="205" font-size="26">0</text><text id="strip-peak" x="320" y="205" font-size="26"></text><text x="640" y="205" font-size="26">0</text><text x="225" y="152" font-size="28">← rising</text><text x="415" y="152" font-size="28">falling →</text></g>
+      <g fill="currentColor" text-anchor="middle"><text id="strip-name" x="320" y="30" font-size="32"></text><text x="0" y="205" font-size="26">0</text><text id="strip-peak" x="320" y="205" font-size="26"></text><text x="640" y="205" font-size="26">0</text></g><g fill="#fdf3d8" text-anchor="middle"><text x="225" y="152" font-size="28">← rising</text><text x="415" y="152" font-size="28">falling →</text></g>
       <circle id="strip-now" r="13" fill="#ffd257" stroke="#33230b" stroke-width="4"/>
     </svg>
   </section>
 
-  <section class="face-key" aria-labelledby="key-title">
+  <section class="face-key" data-face="water-garden" aria-labelledby="key-title">
     <h2 id="key-title">Everything on this clock rises from the foot</h2>
     <dl>
       <div><dt>The main hand</dt><dd>Goes round once for the day, carrying the sun, and once for the night, carrying the moon. Noon and midnight are at the top.</dd></div>
@@ -89,7 +118,8 @@
 <footer>
   <p>The Empire of the Star belongs to the <a href="https://eldraeverse.com/">Associated Worlds</a>, a setting by Alistair Young.</p>
   <p>The time system is Alistair’s. The clock face, this page and the libraries were designed and written by Claude, Anthropic’s AI model, working with Alistair.</p>
-  <p>Lettering in Federo, by Olexa Volochay, and Josefin Sans, by Santiago Orozco.</p>
+  <p data-face="water-garden">Lettering in Federo, by Olexa Volochay, and Josefin Sans, by Santiago Orozco.</p>
+  <p data-face="weavespider" hidden>Lettering in Jura, by Daniel Johnson.</p>
 </footer>
 <div id="tip" role="tooltip" hidden></div>
 </body>
