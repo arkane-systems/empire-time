@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="water-garden">
 <head>
 <meta charset="utf-8">
 <title>The time in the Empire of the Star</title>
@@ -10,28 +10,56 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
+<script>
+  // Which face to show, before anything is painted: the one the address asks for, or the one this reader chose last.
+  (() => {
+    const faces = ["water-garden", "lift-lobby", "wireless", "weavespider"];
+    let chosen = null;
+    try {
+      chosen = localStorage.getItem("empire-time-face");
+    } catch {
+      // The reader keeps no storage, so nothing is remembered.
+    }
+    const asked = new URLSearchParams(location.search).get("face");
+    const face = [asked, chosen].find((each) => faces.includes(each));
+    if (face !== undefined) {
+      document.documentElement.dataset.theme = face;
+    }
+  })();
+</script>
 <script type="importmap">{"imports": {"@arkane-systems/empire-time": "./empire-time/index.js"}}</script>
 <script type="module" src="./js/main.js"></script>
 </head>
 <body>
 <main>
   <section class="clock">
-    <div id="face" role="img" aria-label="An ornate clock face"></div>
+    <div>
+      <div id="face" role="img" aria-label="An ornate clock face"></div>
+      <form id="faces" hidden>
+        <fieldset>
+          <legend>Choose a clock</legend>
+          <label><input type="radio" name="face" value="water-garden"><span>The water garden</span></label>
+          <label><input type="radio" name="face" value="lift-lobby"><span>The lift lobby</span></label>
+          <label><input type="radio" name="face" value="wireless"><span>The wireless</span></label>
+          <label><input type="radio" name="face" value="weavespider"><span>The web <small>for weavetime</small></span></label>
+        </fieldset>
+      </form>
+    </div>
     <div class="reading">
       <h1>The time in the Empire of the Star</h1>
-      <!-- What belongs to some faces only says which. The page shows the parts of the face it has. -->
+      <!-- What belongs to some faces only says which. The style sheet shows the parts of the face it has. -->
       <div data-face="water-garden lift-lobby wireless">
         <p class="time" data-readout="time">&nbsp;</p>
         <p class="date" data-readout="date">&nbsp;</p>
         <p class="season" data-readout="season">&nbsp;</p>
       </div>
-      <div data-face="weavespider" hidden>
+      <div data-face="weavespider">
         <p class="time" data-readout="weavetime">&nbsp;</p>
         <p class="date">in weavetime, the time of the dataweave</p>
       </div>
       <dl>
-        <div data-face="weavespider" hidden><dt>In Imperial Standard Time</dt><dd data-readout="time"></dd></div>
-        <div data-face="weavespider" hidden><dt>The date</dt><dd data-readout="date"></dd></div>
+        <div data-face="weavespider"><dt>In Imperial Standard Time</dt><dd data-readout="time"></dd></div>
+        <div data-face="weavespider"><dt>The date</dt><dd data-readout="date"></dd></div>
         <div><dt>On Underside</dt><dd data-readout="underside"></dd></div>
         <div data-face="water-garden lift-lobby wireless"><dt>In weavetime</dt><dd data-readout="weavetime"></dd></div>
         <div><dt>In short</dt><dd data-readout="compact"></dd></div>
@@ -45,7 +73,7 @@
     </div>
   </section>
 
-  <section class="face-key" data-face="weavespider" aria-labelledby="web-title" hidden>
+  <section class="face-key" data-face="weavespider" aria-labelledby="web-title">
     <h2 id="web-title">One way of seeing it</h2>
     <p>The dataweave is the Empire’s network, which joins every home, ship and world in it. Some people live there altogether. It does not look like anything: memory has no distances in it, and a network has no scenery. Whatever anyone sees there is somebody’s idea of it. This room belongs to one of those who live there, and the spider at the window is how they picture the small, faithful program that keeps their clock right.</p>
     <dl>
@@ -58,7 +86,7 @@
     </dl>
   </section>
 
-  <section class="facts four" data-face="weavespider" aria-label="About weavetime" hidden>
+  <section class="facts four" data-face="weavespider" aria-label="About weavetime">
     <div><h3>Weavetime belongs to no world</h3><p>It counts pulses from the dawn that began Year Zero, and nothing else. It has no days or seasons. It was made for people in habitats, on asteroids and between the stars, where there is no dawn but the one you choose.</p></div>
     <div><h3>A pulse is a heartbeat</h3><p>It is the beat of a heart at rest, about three quarters of a second. From there everything goes by twelves. 1,728 pulses, which is 12 × 12 × 12, make a kilopulse: 21 minutes 40 seconds, or a third of an Imperial hour.</p></div>
     <div><h3>Every stargate keeps it</h3><p>No one clock is the right one. There is a beacon in every stargate, and the time is what they agree on together. Ships that travel near the speed of light must work out how far their own clocks have strayed from it.</p></div>
@@ -93,8 +121,37 @@
       <div><dt>The brass window</dt><dd>Shows the weekday and the week of the month. Its lily points at the date on the outer ring, where each small mark is a day.</dd></div>
       <div><dt>The pearls</dt><dd>Are the nine days outside the months. In leap years a tenth jewel stands on the rim for Calibration Day.</dd></div>
     </dl>
-    <h3 id="year-title">The year in order</h3>
-    <p>The months, with what their names mean, and the days outside them. Point at a month or a pearl on the clock, or tap it, to see the same there.</p>
+  </section>
+
+  <section class="face-key" data-face="lift-lobby" aria-labelledby="lobby-title">
+    <h2 id="lobby-title">Whatever you need is at the top</h2>
+    <p>This is a clock for a public hall, over the lifts, to be read by people on their way past. Three rings turn behind one window, so the date is always upright.</p>
+    <dl>
+      <div><dt>The broad hand</dt><dd>Goes round once for the day and once for the night, setting out from the top at dawn and at dusk. The hour or watch it points to is filled in.</dd></div>
+      <div><dt>The slender hand</dt><dd>Counts the minutes. They rise on the way down the right-hand side, to the name of the hour at the foot, and fall on the way up the left, where the figures are red.</dd></div>
+      <div><dt>The dial</dt><dd>Is ivory by day and black lacquer by night, when twelve hours give way to six watches. The boss in the middle is a sun or a moon to match.</dd></div>
+      <div><dt>The stepped window</dt><dd>Shows the date, the week of the month and the weekday, one above another.</dd></div>
+      <div><dt>The narrow plates</dt><dd>On the outer ring are the days outside the months. Calibration Day has the red one, which ordinary years pass over.</dd></div>
+      <div><dt>The corners</dt><dd>Hold Seléne, the pulses, the year, and an arrow that says whether the minutes are rising or falling.</dd></div>
+    </dl>
+  </section>
+
+  <section class="face-key" data-face="wireless" aria-labelledby="wireless-title">
+    <h2 id="wireless-title">Tune in the date, and watch the minute fly</h2>
+    <p>This is a clock for the kitchen shelf, in chrome and Bakelite, from an age when the future was going to arrive by rocket.</p>
+    <dl>
+      <div><dt>The rocket</dt><dd>Is the minute. It climbs from its pad to the name of the hour, turns over, and comes down tail first, as a proper rocket should.</dd></div>
+      <div><dt>The red pointer</dt><dd>Goes round once for the day and once for the night, setting out from the top. The hour or watch it points to lights up.</dd></div>
+      <div><dt>The porthole</dt><dd>Looks out over a city. The sun crosses the sky by day, and Seléne by night, in her true phase. The lights come on at dusk.</dd></div>
+      <div><dt>The lamps</dt><dd>Count the pulses, one lamp for each of the 72 in a minute.</dd></div>
+      <div><dt>The chrome window</dt><dd>Shows the weekday and the week of the month. On a day outside the months it gives the name of the day, and three sparks stand for no weekday.</dd></div>
+      <div><dt>The tuning scale</dt><dd>Is the whole year in a line, with its needle at the date. The dots are the days outside the months. A lamp on the left lights in a year that has a Calibration Day.</dd></div>
+    </dl>
+  </section>
+
+  <section class="year" data-face="water-garden lift-lobby wireless" aria-labelledby="year-title">
+    <h2 id="year-title">The year in order</h2>
+    <p>The months, with what their names mean, and the days outside them. Point at any of these on the clock, or tap it, to see the same there.</p>
     <ol id="year" aria-labelledby="year-title"></ol>
   </section>
 
@@ -119,7 +176,9 @@
   <p>The Empire of the Star belongs to the <a href="https://eldraeverse.com/">Associated Worlds</a>, a setting by Alistair Young.</p>
   <p>The time system is Alistair’s. The clock face, this page and the libraries were designed and written by Claude, Anthropic’s AI model, working with Alistair.</p>
   <p data-face="water-garden">Lettering in Federo, by Olexa Volochay, and Josefin Sans, by Santiago Orozco.</p>
-  <p data-face="weavespider" hidden>Lettering in Jura, by Daniel Johnson.</p>
+  <p data-face="lift-lobby">Lettering in Poiret One, by Denis Masharov, and Josefin Sans, by Santiago Orozco.</p>
+  <p data-face="wireless">Lettering in Righteous and Yellowtail, by Astigmatic, and Josefin Sans, by Santiago Orozco.</p>
+  <p data-face="weavespider">Lettering in Jura, by Daniel Johnson.</p>
 </footer>
 <div id="tip" role="tooltip" hidden></div>
 </body>

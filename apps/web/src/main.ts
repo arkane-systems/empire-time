@@ -1,4 +1,4 @@
-import type { Face } from "./faces/face.ts";
+import type { Face, MoveFace } from "./faces/face.ts";
 import { FACES } from "./faces/index.ts";
 import { hourStrip } from "./hour-strip.ts";
 import { moonPath } from "./moon.ts";
@@ -28,38 +28,24 @@ const isSelected = (node: Element): boolean => {
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const local = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "medium" });
 
-/** The parts of the page that belong to some faces and not to others. */
-const partsOfFaces = [...document.querySelectorAll<HTMLElement>("[data-face]")];
-const belongsTo = (part: HTMLElement, { id }: Face): boolean => part.dataset.face?.split(" ").includes(id) ?? false;
-
-/** The face that the address asks for, such as `?face=weavespider`, if the page has a key to it. */
-const chooseFace = (): Face => {
-  const asked = new URLSearchParams(location.search).get("face");
-  const explained = FACES.filter((each) =>
-    partsOfFaces.some((part) => part.classList.contains("face-key") && belongsTo(part, each)),
-  );
-  const chosen = explained.find(({ id }) => id === asked) ?? explained[0];
-  if (chosen === undefined) {
-    throw new Error("The page has no clock face.");
-  }
-  return chosen;
-};
-const chosen = chooseFace();
-document.documentElement.dataset.theme = chosen.id;
-for (const part of partsOfFaces) {
-  part.hidden = !belongsTo(part, chosen);
-}
-
-const face = document.getElementById("face");
-if (face === null) {
+const root = document.documentElement;
+const box = document.getElementById("face");
+const choices = document.querySelector<HTMLFormElement>("#faces");
+if (box === null || choices === null) {
   throw new Error("The page has no place for a clock face.");
 }
-face.classList.add(chosen.id);
-const moveFace = chosen.draw(face);
 const readoutPlaces = [...document.querySelectorAll<HTMLElement>("[data-readout]")];
+const faceCalled = (id: string | undefined): Face => {
+  const found = FACES.find((each) => each.id === id) ?? FACES[0];
+  if (found === undefined) {
+    throw new Error("There are no clock faces.");
+  }
+  return found;
+};
+
 const tip = document.getElementById("tip");
 if (tip !== null) {
-  showTips(face, tip);
+  showTips(box, tip);
 }
 
 element("year").replaceChildren(
@@ -81,6 +67,24 @@ let lastPulse = -1;
 let settling = false;
 let before = 0;
 
+let face = faceCalled(root.dataset.theme);
+let moveFace: MoveFace = () => false;
+/** Puts a face on the page, with its own words and colours. The style sheet does the rest. */
+const showFace = (next: Face): void => {
+  box.classList.replace(face.id, next.id) || box.classList.add(next.id);
+  face = next;
+  root.dataset.theme = face.id;
+  box.replaceChildren();
+  moveFace = face.draw(box);
+  if (tip !== null) {
+    tip.hidden = true;
+  }
+  const page = getComputedStyle(root).getPropertyValue("--page").trim();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", page);
+  // So that the next repaint draws everything, whatever was there before.
+  lastPulse = -1;
+};
+
 /** The face, which moves by moments, or by pulses when motion is reduced. */
 const drawFace = (state: ClockState, now: number): void => {
   const ease = still.matches ? 1 : 1 - Math.exp(-Math.min(250, now - before) / SETTLING);
@@ -96,9 +100,9 @@ const drawText = (state: ClockState): void => {
       setText(place, texts[place.dataset.readout ?? ""] ?? "");
     }
   }
-  const label = chosen.describe(state);
-  if (face.getAttribute("aria-label") !== label) {
-    face.setAttribute("aria-label", label);
+  const label = face.describe(state);
+  if (box.getAttribute("aria-label") !== label) {
+    box.setAttribute("aria-label", label);
   }
   element("moon-lit").setAttribute("d", moonPath(state.moon.phase, 40));
   const strip = hourStrip(state);
@@ -122,5 +126,26 @@ const draw = (now: number): void => {
   }
   requestAnimationFrame(draw);
 };
+
+showFace(face);
+for (const choice of choices.querySelectorAll<HTMLInputElement>("input")) {
+  choice.checked = choice.value === face.id;
+}
+choices.hidden = false;
+choices.addEventListener("change", (event) => {
+  if (!(event.target instanceof HTMLInputElement)) {
+    return;
+  }
+  showFace(faceCalled(event.target.value));
+  // The address now leads here, for whoever is sent it. It takes the place of the old one, so that Back leaves the page.
+  const address = new URL(location.href);
+  address.searchParams.set("face", face.id);
+  history.replaceState(history.state, "", address);
+  try {
+    localStorage.setItem("empire-time-face", face.id);
+  } catch {
+    // The reader keeps no storage. The choice lasts as long as the page.
+  }
+});
 // At once, rather than on the next repaint, which a page in the background may not have for some time.
 draw(performance.now());
