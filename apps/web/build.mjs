@@ -23,6 +23,9 @@ const FONTS = [
   ["josefin-sans", "josefin-sans-latin-600-normal"],
   ["righteous", "righteous-latin-400-normal"],
   ["yellowtail", "yellowtail-latin-400-normal"],
+  ["jura", "jura-latin-400-normal"],
+  ["jura", "jura-latin-500-normal"],
+  ["jura", "jura-latin-600-normal"],
 ];
 for (const [family, file] of FONTS) {
   const folder = fileURLToPath(new URL(".", import.meta.resolve(`@fontsource/${family}/package.json`)));

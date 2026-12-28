@@ -25,12 +25,54 @@
   src: url("./fonts/yellowtail-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: Jura;
+  src: url("./fonts/jura-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Jura;
+  src: url("./fonts/jura-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Jura;
+  src: url("./fonts/jura-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
+  --page: #0d2f33;
+  --panel: #14264f;
+  --deep: #0a2023;
   --ink: #f9f0d9;
-  --gold: #f0cd78;
+  --soft: #c5d9d3;
+  --accent: #f0cd78;
+  --on-accent: #231a08;
+  --bright: #fff;
+  --line: #3b6466;
   --display: Federo, "Gill Sans", "Trebuchet MS", sans-serif;
+  --body: "Josefin Sans", "Century Gothic", sans-serif;
+}
+/* The weavetime clock hangs in a pale stone room, and so does its page. */
+:root[data-theme="weavespider"] {
+  color-scheme: light;
+  --page: #e9e6e1;
+  --panel: #2f3a50;
+  --deep: #dcdde2;
+  --ink: #2b3448;
+  --soft: #55607a;
+  --accent: #3c4f9f;
+  --on-accent: #fff;
+  --bright: #1b2340;
+  --line: #bfc4cf;
+  --display: Jura, "Century Gothic", sans-serif;
+  --body: Jura, "Century Gothic", sans-serif;
+  font-weight: 500;
 }
 * {
   box-sizing: border-box;
@@ -42,12 +84,11 @@ html {
 }
 body {
   margin: 0;
-  background: #0d2f33;
+  background: var(--page);
   color: var(--ink);
-  font:
-    1.0625rem / 1.55 "Josefin Sans",
-    "Century Gothic",
-    sans-serif;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 section,
 footer {
@@ -69,7 +110,7 @@ h2 {
   font-size: clamp(1.8rem, 3.6vw, 2.6rem);
 }
 h3 {
-  color: var(--gold);
+  color: var(--accent);
   font-size: 1.45rem;
 }
 p {
@@ -80,14 +121,14 @@ b {
   font-weight: 600;
 }
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-underline-offset: 0.2em;
 }
 a:hover {
-  color: #fff;
+  color: var(--bright);
 }
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -98,14 +139,14 @@ a:hover {
   align-items: center;
 }
 #face {
-  display: block;
+  position: relative;
   width: 100%;
   max-width: calc(100vh - 56px);
   margin: auto;
   aspect-ratio: 1;
 }
 .water-garden {
-  font-family: var(--display);
+  font-family: Federo, "Gill Sans", "Trebuchet MS", sans-serif;
 }
 .water-garden .cream {
   fill: #fdf3d8;
@@ -120,6 +161,14 @@ a:hover {
 .wireless {
   font-family: Righteous, Futura, "Century Gothic", sans-serif;
 }
+.weavespider {
+  font-family: Jura, "Century Gothic", sans-serif;
+  font-weight: 400;
+}
+.weavespider .unit {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
 .wireless .script {
   font-family: Yellowtail, "Brush Script MT", cursive;
 }
@@ -129,7 +178,7 @@ a:hover {
 }
 .time {
   margin: 0.35em 0 0;
-  color: var(--gold);
+  color: var(--accent);
   /* Sized to its column, so that the longest name fits on one line. */
   font: 400 clamp(1.3rem, 10cqi, 3.1rem) / 1.1 var(--display);
   font-variant-numeric: tabular-nums;
@@ -138,6 +187,7 @@ a:hover {
 .date {
   margin: 0.25em 0 0;
   font: 400 clamp(1.25rem, 4.4vw, 1.7rem) / 1.25 var(--display);
+  text-wrap: balance;
 }
 .season {
   margin: 0.2em 0 0;
@@ -145,15 +195,15 @@ a:hover {
 .reading dl {
   margin: 1.4em 0 0;
 }
-.reading dl div {
+.reading dl div:not([hidden]) {
   display: grid;
   grid-template-columns: 7.6em minmax(0, 1fr);
   gap: 12px;
   padding: 9px 0 6px;
-  border-top: 1px solid #3b6466;
+  border-top: 1px solid var(--line);
 }
 .reading dt {
-  color: #c5d9d3;
+  color: var(--soft);
 }
 .reading dd {
   margin: 0;
@@ -165,7 +215,7 @@ a:hover {
   gap: 16px;
   align-items: center;
   padding-top: 14px;
-  border-top: 1px solid #3b6466;
+  border-top: 1px solid var(--line);
 }
 .moon svg {
   flex: none;
@@ -180,12 +230,17 @@ a:hover {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: clamp(24px, 4vw, 64px);
   align-items: center;
-  background: #14264f;
+  background: var(--panel);
 }
 .arrows svg {
   display: block;
   width: 100%;
   font-family: var(--display);
+}
+#face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .arrows ul {
   padding: 0;
@@ -197,10 +252,10 @@ a:hover {
 .arrows i {
   font-style: normal;
   white-space: nowrap;
-  color: var(--gold);
+  color: var(--accent);
 }
 .arrow {
-  color: var(--gold);
+  color: var(--accent);
   font-size: 1.3em;
 }
 .face-key dl {
@@ -210,7 +265,7 @@ a:hover {
   margin: 26px 0 0;
 }
 .face-key dt {
-  color: var(--gold);
+  color: var(--accent);
   font: 400 1.45rem / 1.2 var(--display);
 }
 .face-key dd {
@@ -251,15 +306,18 @@ a:hover {
   pointer-events: none;
 }
 .facts {
-  background: #14264f;
+  background: var(--panel);
 }
-.facts {
+.facts:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 24px 48px;
 }
+.facts.four {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
 .libraries {
-  background: #0a2023;
+  background: var(--deep);
 }
 .libraries ul {
   display: flex;
@@ -272,18 +330,29 @@ a:hover {
 .libraries li a {
   display: block;
   padding: 14px 20px 10px;
-  background: var(--gold);
-  color: #231a08;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
 }
 .libraries li a:hover {
-  background: #fff3cf;
+  background: var(--bright);
+  color: var(--page);
 }
 footer {
   padding-block: 20px;
-  background: #0a2023;
-  border-top: 1px solid #3b6466;
+  background: var(--deep);
+  border-top: 1px solid var(--line);
+}
+
+[data-theme="weavespider"] .arrows {
+  background: var(--page);
+}
+[data-theme="weavespider"] .facts {
+  --ink: #eef0f5;
+  --accent: #f0cd78;
+  --bright: #fff;
+  color: var(--ink);
 }
 
 @media (max-width: 860px) {
@@ -302,7 +371,7 @@ footer {
   .reading {
     padding-inline: 8px;
   }
-  .reading dl div {
+  .reading dl div:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }

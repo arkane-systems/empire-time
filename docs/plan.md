@@ -4,8 +4,8 @@ The order of work, from the specification to a published clock. The
 specification is [`spec/empire-time-spec.md`](../spec/empire-time-spec.md);
 section numbers below refer to it.
 
-**Now:** step 8.1, the other Imperial faces. **Next:** step 8.2, the weavetime
-face on the page. Version 1.0.0 was tagged on 2026-12-22.
+**Now:** step 8.2, the weavetime face on the page. **Next:** step 8.3, choosing a
+face. Version 1.0.0 was tagged on 2026-12-22.
 
 Each step is one branch and one pull request, and ends with its checks
 passing in CI. The order of the libraries is the spec's (section 6), and
@@ -243,6 +243,11 @@ Alistair's wish: what weavetime is and who keeps it, how the web counts, and the
 ideas behind the picture. Those are the weavespider and what it stands for, the
 hourglass, the mesh and its agreement on the time, the web carried from window to
 window, and the dew at dawn. He reads the words before they are published.
+
+Until 8.3 the face is found only at its address, `?face=weavespider`. An address
+works for a face once the page has a key to it. What belongs to some faces and
+not others says so in `index.html`, and colours are named once in the style
+sheet, so that a face can bring its own.
 
 **8.3 Choosing.** A control that works by keyboard and screen reader; the choice
 remembered on the reader's own device; and an address for each face, so that one
